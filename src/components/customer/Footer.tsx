@@ -34,7 +34,7 @@ export function CustomerFooter() {
 
   return (
     <footer className="relative bg-[#1a1a1c] text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-8 lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 sm:py-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8 lg:px-8 lg:py-12">
         {/* Brand + social */}
         <div>
           {restaurant?.logo ? (

@@ -24,7 +24,7 @@ export function CustomerLayout() {
     <div className="flex min-h-screen flex-col">
       <ScrollToTop />
       <CustomerNavbar />
-      <main className="flex-1 pt-16 pb-24">
+      <main className="flex-1 pt-16 pb-20 sm:pb-24">
         <Outlet />
       </main>
       <CustomerFooter />
