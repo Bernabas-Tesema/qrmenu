@@ -1,155 +1,199 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Clock, ArrowRight } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { useRestaurant } from '@/contexts/RestaurantContext';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useCategories } from '@/hooks';
-import { CategoryCard } from '@/components/customer/CategoryCard';
 import { PageLoader } from '@/components/ui/Loading';
 import { getImageUrl } from '@/utils';
+import {
+  ABOUT_COLLAGE_IMAGES,
+  ABOUT_COMPANY_HEADING,
+  ABOUT_COMPANY_TEXT,
+  HERO_SLIDE_IMAGES,
+  HOTEL_WEBSITE_URL,
+  RESERVATION_TABLE_IMAGES,
+} from '@/data/hero-slides';
 
 export function HomePage() {
   const { restaurant, slug } = useRestaurant();
   const { t } = useLanguage();
-  const { categories, loading } = useCategories(restaurant?.id, true);
   const basePath = `/r/${slug}`;
+  const [slideIndex, setSlideIndex] = useState(0);
+
+  const bannerFallback = getImageUrl(restaurant?.banner, HERO_SLIDE_IMAGES[0]);
+  const slides = [
+    bannerFallback,
+    ...HERO_SLIDE_IMAGES.filter((src) => src !== bannerFallback && src !== restaurant?.banner),
+  ];
+
+  useEffect(() => {
+    if (slides.length < 2) return;
+    const id = window.setInterval(() => {
+      setSlideIndex((i) => (i + 1) % slides.length);
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [slides.length]);
 
   if (!restaurant) return <PageLoader />;
 
-  const bannerUrl = getImageUrl(
-    restaurant.banner,
-    'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400&h=500&fit=crop'
-  );
+  const collageMain = ABOUT_COLLAGE_IMAGES[0];
+  const collageSecondary = ABOUT_COLLAGE_IMAGES[1];
 
   return (
     <div>
-      <section className="relative h-[50vh] min-h-[400px] overflow-hidden">
-        <img
-          src={bannerUrl}
-          alt={restaurant.name}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/10" />
-        <div className="relative flex h-full items-end">
-          <div className="mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
+      {/* Hero slideshow */}
+      <section className="relative h-[70vh] min-h-[480px] overflow-hidden bg-[#1a1510]">
+        {slides.map((src, i) => (
+          <img
+            key={src}
+            src={src}
+            alt=""
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
+              i === slideIndex ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        ))}
+        <div className="absolute inset-0 bg-black/55" />
+        <div className="relative flex h-full items-center justify-center">
+          <div className="mx-auto w-full max-w-3xl px-4 text-center sm:px-6 lg:px-8">
             <div className="animate-slide-up">
-              {restaurant.logo && (
-                <img
-                  src={restaurant.logo}
-                  alt=""
-                  className="mb-4 h-20 w-20 rounded-full object-contain bg-white/90 p-1 ring-4 ring-white/30 shadow-lg"
-                />
-              )}
-              <h1 className="font-display text-4xl font-bold text-white sm:text-5xl lg:text-6xl">
+              <p className="text-sm font-medium uppercase tracking-[0.2em] text-white sm:text-base">
+                {t('welcomeTo')}
+              </p>
+              <h1 className="mt-2 whitespace-nowrap font-sans text-2xl font-bold uppercase tracking-wide text-white sm:text-4xl md:text-5xl lg:text-6xl">
                 {restaurant.name}
               </h1>
               {restaurant.welcome_message && (
-                <p className="mt-3 max-w-xl text-lg text-white/90">
+                <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base">
                   {restaurant.welcome_message}
                 </p>
               )}
+              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+                <Link
+                  to={`${basePath}/menu`}
+                  className="inline-flex min-w-[160px] items-center justify-center bg-primary px-6 py-3 text-xs font-semibold uppercase tracking-wider text-text-primary transition-colors hover:bg-primary-hover"
+                >
+                  {t('viewMenus')}
+                </Link>
+                <Link
+                  to={`${basePath}/reservation`}
+                  className="inline-flex min-w-[160px] items-center justify-center border border-primary bg-transparent px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-primary/10"
+                >
+                  {t('findATable')}
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-4 sm:grid-cols-3">
-          {restaurant.address && (
-            <div className="flex items-start gap-3 rounded-2xl border border-border bg-white p-5 shadow-sm">
-              <div className="rounded-xl bg-primary/10 p-2.5">
-                <MapPin className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold text-text-primary">{t('address')}</h3>
-                <p className="mt-1 text-sm text-text-secondary">{restaurant.address}</p>
-              </div>
-            </div>
-          )}
-          {restaurant.phone && (
-            <div className="flex items-start gap-3 rounded-2xl border border-border bg-white p-5 shadow-sm">
-              <div className="rounded-xl bg-primary/10 p-2.5">
-                <Phone className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold text-text-primary">{t('phone')}</h3>
-                <a href={`tel:${restaurant.phone}`} className="mt-1 text-sm text-text-secondary hover:text-primary">
-                  {restaurant.phone}
-                </a>
-              </div>
-            </div>
-          )}
-          {restaurant.opening_hours?.monday && (
-            <div className="flex items-start gap-3 rounded-2xl border border-border bg-white p-5 shadow-sm">
-              <div className="rounded-xl bg-primary/10 p-2.5">
-                <Clock className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold text-text-primary">{t('openToday')}</h3>
-                <p className="mt-1 text-sm text-text-secondary">
-                  {restaurant.opening_hours.monday}
+      {/* About our company — previous collage layout */}
+      <section className="relative overflow-hidden bg-white py-16 sm:py-20">
+        <div
+          className="pointer-events-none absolute left-0 top-12 h-40 w-40 opacity-40"
+          style={{
+            backgroundImage: 'radial-gradient(circle, #d1d5db 1.5px, transparent 1.5px)',
+            backgroundSize: '14px 14px',
+          }}
+        />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+          <div className="relative mx-auto w-full max-w-lg lg:mx-0">
+            <div className="relative">
+              <img
+                src={collageMain}
+                alt=""
+                className="aspect-[4/3] w-full object-cover shadow-lg"
+              />
+              <img
+                src={collageSecondary}
+                alt=""
+                className="absolute -bottom-6 -right-4 hidden w-[55%] border-4 border-white object-cover shadow-xl sm:block sm:-right-8"
+              />
+              <div className="absolute bottom-4 left-0 bg-[#2a2a2a] px-5 py-3 sm:bottom-8">
+                <p className="max-w-[10rem] text-sm font-medium leading-snug text-white sm:max-w-[12rem] sm:text-base">
+                  {t('vastExperience')}
                 </p>
               </div>
             </div>
-          )}
+          </div>
+
+          <div className="lg:pl-4">
+            <p className="font-display text-base italic text-primary sm:text-lg">
+              {t('aboutOurCompany')}
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold text-[#1e3a5f] sm:text-4xl">
+              {ABOUT_COMPANY_HEADING}
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-text-secondary">
+              {ABOUT_COMPANY_TEXT}
+            </p>
+            <a
+              href={HOTEL_WEBSITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2 bg-primary px-8 py-3 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-primary-hover"
+            >
+              {t('discoverMore')}
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
         </div>
       </section>
 
-      {restaurant.description && (
-        <section className="bg-gray-50 py-16">
-          <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-            <h2 className="font-display text-3xl font-semibold text-text-primary">
-              {t('aboutRestaurant')}
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-text-secondary">
-              {restaurant.description}
-            </p>
-          </div>
-        </section>
-      )}
+      {/* Reservation — larger box + stacked table images */}
+      <section className="relative bg-white py-12 sm:py-16 lg:py-20">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="relative grid items-center gap-8 lg:grid-cols-12 lg:gap-0">
+            {/* Larger reservation text box */}
+            <div className="relative z-20 lg:col-span-5 lg:pr-0">
+              <div className="bg-white px-8 py-12 text-center shadow-md sm:px-10 sm:py-14 lg:-mr-10 lg:px-12 lg:py-16">
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+                  {t('bookATable')}
+                </p>
+                <h2 className="mt-4 font-display text-3xl font-bold text-[#1e3a5f] sm:text-4xl">
+                  {t('reservation')}
+                </h2>
+                <p className="mt-5 text-sm leading-relaxed text-text-secondary sm:text-base">
+                  {t('reservationIntro')}
+                </p>
+                <div className="mt-6 space-y-3 text-sm text-text-secondary">
+                  <p>
+                    <span className="font-semibold text-[#1e3a5f]">{t('lunch')}</span>
+                    <br />
+                    {t('lunchHours')}
+                  </p>
+                  <p>
+                    <span className="font-semibold text-[#1e3a5f]">{t('dinner')}</span>
+                    <br />
+                    {t('dinnerHours')}
+                  </p>
+                </div>
+                <Link
+                  to={`${basePath}/reservation`}
+                  className="mt-8 inline-flex min-w-[180px] items-center justify-center bg-primary px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-primary-hover"
+                >
+                  {t('findATable')}
+                </Link>
+              </div>
+            </div>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="font-display text-3xl font-semibold text-text-primary">
-              {t('menuCategories')}
-            </h2>
-            <p className="mt-1 text-text-secondary">{t('exploreOfferings')}</p>
+            {/* Table images: base + overlay top-right */}
+            <div className="relative z-10 lg:col-span-7">
+              <div className="relative aspect-[4/3] w-full sm:aspect-[16/10]">
+                <img
+                  src={RESERVATION_TABLE_IMAGES.base}
+                  alt=""
+                  className="h-full w-full object-cover shadow-lg"
+                />
+                <img
+                  src={RESERVATION_TABLE_IMAGES.overlay}
+                  alt=""
+                  className="absolute -top-4 right-0 w-[42%] border-4 border-white object-cover shadow-xl sm:-top-6 sm:right-4 sm:w-[38%] lg:-top-8 lg:right-6"
+                />
+              </div>
+            </div>
           </div>
-          <Link
-            to={`${basePath}/categories`}
-            className="hidden items-center gap-1 text-sm font-medium text-primary hover:text-primary-hover sm:flex"
-          >
-            {t('viewAll')} <ArrowRight className="h-4 w-4" />
-          </Link>
         </div>
-
-        {loading ? (
-          <PageLoader />
-        ) : (
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {categories.map((cat, i) => (
-              <CategoryCard
-                key={cat.id}
-                category={cat}
-                style={{ animationDelay: `${i * 80}ms` }}
-                className="animate-slide-up"
-              />
-            ))}
-          </div>
-        )}
-
-        <div className="mt-8 text-center sm:hidden">
-          <Link
-            to={`${basePath}/menu`}
-            className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-medium text-white hover:bg-primary-hover transition-colors"
-          >
-            {t('browseFullMenu')} <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <p className="mt-10 text-center text-sm text-text-secondary italic">
-          {t('priceNote')}
-        </p>
       </section>
     </div>
   );

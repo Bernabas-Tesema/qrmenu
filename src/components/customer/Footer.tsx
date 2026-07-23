@@ -1,17 +1,9 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  MapPin,
-  Phone,
-  Mail,
-  Clock,
-  Facebook,
-  Instagram,
-  Youtube,
-  MessageCircle,
-} from 'lucide-react';
+import { ArrowUp, Facebook, Instagram, MessageCircle, Youtube } from 'lucide-react';
 import { useRestaurant } from '@/contexts/RestaurantContext';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { capitalizeDay } from '@/utils';
+import { HOTEL_WEBSITE_URL } from '@/data/hero-slides';
 
 function TikTokIcon({ className }: { className?: string }) {
   return (
@@ -25,173 +17,214 @@ export function CustomerFooter() {
   const { restaurant, slug } = useRestaurant();
   const { t } = useLanguage();
   const basePath = `/r/${slug}`;
-  const hours = restaurant?.opening_hours;
   const social = restaurant?.social_links;
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 400);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const bookPhones = ['+251 901 725 572', '+251 461 810 518 / 19'];
+  const bookEmails = [
+    'reservation@darosinternationalhotel.com',
+    restaurant?.email || 'info@darosinternationalhotel.com',
+  ];
 
   return (
-    <footer className="border-t border-border bg-gray-50">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <h3 className="font-display text-lg font-semibold text-text-primary">
-              {restaurant?.name}
-            </h3>
-            {restaurant?.description && (
-              <p className="mt-2 text-sm text-text-secondary line-clamp-3">
-                {restaurant.description}
-              </p>
+    <footer className="relative bg-[#1a1a1c] text-white">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-8 lg:px-8">
+        {/* Brand + social */}
+        <div>
+          {restaurant?.logo ? (
+            <img
+              src={restaurant.logo}
+              alt={restaurant.name}
+              className="h-16 w-16 rounded-full object-contain bg-white/5 p-1"
+            />
+          ) : (
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#1e3a5f] font-display text-2xl font-bold text-primary">
+              DH
+            </div>
+          )}
+          <p className="mt-4 text-sm text-white/45">{t('connectSocial')}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {social?.facebook && (
+              <a
+                href={social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-9 w-9 items-center justify-center bg-white/10 text-white transition-colors hover:bg-primary hover:text-text-primary"
+                aria-label="Facebook"
+              >
+                <Facebook className="h-4 w-4" />
+              </a>
+            )}
+            {social?.instagram && (
+              <a
+                href={social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-9 w-9 items-center justify-center bg-white/10 text-white transition-colors hover:bg-primary hover:text-text-primary"
+                aria-label="Instagram"
+              >
+                <Instagram className="h-4 w-4" />
+              </a>
+            )}
+            {social?.tiktok && (
+              <a
+                href={social.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-9 w-9 items-center justify-center bg-white/10 text-white transition-colors hover:bg-primary hover:text-text-primary"
+                aria-label="TikTok"
+              >
+                <TikTokIcon className="h-4 w-4" />
+              </a>
+            )}
+            {social?.youtube && (
+              <a
+                href={social.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-9 w-9 items-center justify-center bg-white/10 text-white transition-colors hover:bg-primary hover:text-text-primary"
+                aria-label="YouTube"
+              >
+                <Youtube className="h-4 w-4" />
+              </a>
+            )}
+            {social?.whatsapp && (
+              <a
+                href={social.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-9 w-9 items-center justify-center bg-white/10 text-white transition-colors hover:bg-primary hover:text-text-primary"
+                aria-label="WhatsApp"
+              >
+                <MessageCircle className="h-4 w-4" />
+              </a>
             )}
           </div>
-
-          <div>
-            <h4 className="text-sm font-semibold text-text-primary">{t('contactTitle')}</h4>
-            <ul className="mt-3 space-y-2">
-              {restaurant?.address && (
-                <li className="flex items-start gap-2 text-sm text-text-secondary">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                  {restaurant.address}
-                </li>
-              )}
-              {restaurant?.phone && (
-                <li className="flex items-center gap-2 text-sm text-text-secondary">
-                  <Phone className="h-4 w-4 shrink-0 text-primary" />
-                  <a href={`tel:${restaurant.phone}`} className="hover:text-primary">
-                    {restaurant.phone}
-                  </a>
-                </li>
-              )}
-              {restaurant?.email && (
-                <li className="flex items-center gap-2 text-sm text-text-secondary">
-                  <Mail className="h-4 w-4 shrink-0 text-primary" />
-                  <a href={`mailto:${restaurant.email}`} className="hover:text-primary">
-                    {restaurant.email}
-                  </a>
-                </li>
-              )}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-sm font-semibold text-text-primary">{t('openingHours')}</h4>
-            <ul className="mt-3 space-y-1.5">
-              {hours &&
-                Object.entries(hours).map(([day, time]) => (
-                  <li key={day} className="flex items-center gap-2 text-sm text-text-secondary">
-                    <Clock className="h-3.5 w-3.5 shrink-0 text-primary" />
-                    <span className="w-24 font-medium text-text-primary">{capitalizeDay(day)}</span>
-                    <span>{time}</span>
-                  </li>
-                ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-sm font-semibold text-text-primary">{t('quickLinks')}</h4>
-            <ul className="mt-3 space-y-2">
-              <li>
-                <Link to={basePath} className="text-sm text-text-secondary hover:text-primary">
-                  {t('home')}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to={`${basePath}/menu`}
-                  className="text-sm text-text-secondary hover:text-primary"
-                >
-                  {t('menu')}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to={`${basePath}/categories`}
-                  className="text-sm text-text-secondary hover:text-primary"
-                >
-                  {t('categories')}
-                </Link>
-              </li>
-            </ul>
-
-            <h4 className="mt-5 text-sm font-semibold text-text-primary">{t('followUs')}</h4>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {social?.facebook && (
-                <a
-                  href={social.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full bg-white p-2 shadow-sm text-text-secondary hover:text-primary"
-                  aria-label="Facebook"
-                >
-                  <Facebook className="h-4 w-4" />
-                </a>
-              )}
-              {social?.instagram && (
-                <a
-                  href={social.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full bg-white p-2 shadow-sm text-text-secondary hover:text-primary"
-                  aria-label="Instagram"
-                >
-                  <Instagram className="h-4 w-4" />
-                </a>
-              )}
-              {social?.tiktok && (
-                <a
-                  href={social.tiktok}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full bg-white p-2 shadow-sm text-text-secondary hover:text-primary"
-                  aria-label="TikTok"
-                >
-                  <TikTokIcon className="h-4 w-4" />
-                </a>
-              )}
-              {social?.youtube && (
-                <a
-                  href={social.youtube}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full bg-white p-2 shadow-sm text-text-secondary hover:text-primary"
-                  aria-label="YouTube"
-                >
-                  <Youtube className="h-4 w-4" />
-                </a>
-              )}
-              {social?.whatsapp && (
-                <a
-                  href={social.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full bg-white p-2 shadow-sm text-text-secondary hover:text-primary"
-                  aria-label="WhatsApp"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                </a>
-              )}
-            </div>
-          </div>
         </div>
 
-        <div className="mt-10 border-t border-border pt-6 text-center text-sm text-text-secondary">
-          <p className="italic">{t('priceNote')}</p>
-          <p className="mt-2">
-            &copy; {new Date().getFullYear()} {restaurant?.name}. All rights reserved.
+        {/* Quick links */}
+        <div>
+          <h4 className="text-base font-bold text-white">{t('quickLinks')}</h4>
+          <ul className="mt-4 space-y-2.5 font-display text-sm text-white/55">
+            <li>
+              <Link to={`${basePath}/about`} className="hover:text-primary">
+                {t('aboutDaros')}
+              </Link>
+            </li>
+            <li>
+              <a
+                href={`${HOTEL_WEBSITE_URL}#rooms`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-primary"
+              >
+                {t('ourBestRooms')}
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.darosinternationalhotel.com/gallery"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-primary"
+              >
+                {t('photoGallery')}
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://darosinternationalhotel.com/service"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-primary"
+              >
+                {t('service')}
+              </a>
+            </li>
+            <li>
+              <Link to={`${basePath}/menu`} className="hover:text-primary">
+                {t('menu')}
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        {/* Book online or call */}
+        <div>
+          <h4 className="text-base font-bold text-white">{t('bookOnlineOrCall')}</h4>
+          <ul className="mt-4 space-y-2.5 font-display text-sm text-white/55">
+            {bookPhones.map((p) => (
+              <li key={p}>
+                <a href={`tel:${p.replace(/\s|\//g, '')}`} className="hover:text-primary">
+                  {p}
+                </a>
+              </li>
+            ))}
+            {restaurant?.phone && (
+              <li>
+                <a href={`tel:${restaurant.phone}`} className="hover:text-primary">
+                  {restaurant.phone}
+                </a>
+              </li>
+            )}
+            {bookEmails.map((em) => (
+              <li key={em}>
+                <a href={`mailto:${em}`} className="break-all hover:text-primary">
+                  {em}
+                </a>
+              </li>
+            ))}
+            <li>
+              <Link to={`${basePath}/reservation`} className="text-primary hover:underline">
+                {t('findATable')}
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        {/* Location */}
+        <div>
+          <h4 className="text-base font-bold text-white">{t('ourLocation')}</h4>
+          <p className="mt-4 font-display text-sm leading-relaxed text-white/55">
+            {restaurant?.address || 'Arba Minch, South Region Ethiopia'}
           </p>
-          <p className="mt-4 text-xs">
-            {t('developedBy')}{' '}
-            <span className="font-semibold text-text-primary">KOKO tech soln</span>
-          </p>
-          <p className="mt-1 text-xs">
-            <a href="tel:0979858938" className="hover:text-primary">
-              0979858938
+          {restaurant?.google_maps_url && (
+            <a
+              href={restaurant.google_maps_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-block text-xs font-semibold uppercase tracking-wider text-primary hover:underline"
+            >
+              {t('viewOnMap')}
             </a>
-            {' · '}
-            <a href="tel:0991394509" className="hover:text-primary">
-              0991394509
-            </a>
-          </p>
+          )}
         </div>
       </div>
+
+      <div className="border-t border-white/10 px-4 py-5 text-center text-xs text-white/40">
+        <p>
+          Copyright ©{new Date().getFullYear()} All rights reserved ♡{' '}
+          <span className="text-sky-400">{t('developedBy')} KOKO tech soln</span>
+        </p>
+        <p className="mt-2 italic text-white/30">{t('priceNote')}</p>
+      </div>
+
+      {showTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="fixed bottom-24 right-5 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white shadow-lg transition-transform hover:scale-105 sm:bottom-8"
+          aria-label="Back to top"
+        >
+          <ArrowUp className="h-5 w-5" />
+        </button>
+      )}
     </footer>
   );
 }

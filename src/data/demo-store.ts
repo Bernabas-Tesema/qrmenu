@@ -1,4 +1,12 @@
-import type { Category, MenuItem } from '@/types';
+import type {
+  Category,
+  MenuItem,
+  Reservation,
+  ReservationFormPayload,
+  ReservationStatus,
+  ContactMessage,
+  ContactMessagePayload,
+} from '@/types';
 import {
   SOBANA_CATEGORIES,
   SOBANA_MENU_ITEMS,
@@ -188,4 +196,183 @@ export function isDemoAdminSession(): boolean {
 export function setDemoAdminSession(active: boolean) {
   if (active) localStorage.setItem(DEMO_SESSION_KEY, '1');
   else localStorage.removeItem(DEMO_SESSION_KEY);
+}
+
+// ─── Reservations (shared so admin can see guest bookings) ───
+
+const RESERVATIONS_KEY = 'daros-reservations';
+
+function loadReservations(): Reservation[] {
+  try {
+    const raw = localStorage.getItem(RESERVATIONS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as Array<Reservation | Record<string, unknown>>;
+    return parsed
+      .map((row) => normalizeStoredReservation(row))
+      .filter((r): r is Reservation => Boolean(r));
+  } catch {
+    return [];
+  }
+}
+
+/** Accept both new Reservation shape and older booking payloads */
+function normalizeStoredReservation(row: Reservation | Record<string, unknown>): Reservation | null {
+  if (!row || typeof row !== 'object') return null;
+  if ('guest_name' in row && 'reservation_date' in row) {
+    const r = row as Reservation;
+    return {
+      ...r,
+      table_number: r.table_number ?? null,
+    };
+  }
+  // Legacy shape from earlier ReservationPage
+  const legacy = row as Record<string, unknown>;
+  if (!legacy.name && !legacy.guest_name) return null;
+  const now = (legacy.createdAt as string) || new Date().toISOString();
+  return {
+    id: (legacy.id as string) || `res-legacy-${now}`,
+    restaurant_id: (legacy.restaurant_id as string) || SOBANA_RESTAURANT_ID,
+    guest_name: String(legacy.guest_name || legacy.name || ''),
+    guest_email: String(legacy.guest_email || legacy.email || ''),
+    guest_phone: String(legacy.guest_phone || legacy.phone || ''),
+    party_size: Number(legacy.party_size || legacy.people || 1),
+    reservation_date: String(legacy.reservation_date || legacy.date || ''),
+    reservation_time: String(legacy.reservation_time || legacy.time || ''),
+    occasion: (legacy.occasion as string) || null,
+    message: (legacy.message as string) || null,
+    table_number: (legacy.table_number as string) || null,
+    status: ((legacy.status as ReservationStatus) || 'pending'),
+    created_at: now,
+    updated_at: (legacy.updated_at as string) || now,
+  };
+}
+
+function saveReservations(rows: Reservation[]) {
+  localStorage.setItem(RESERVATIONS_KEY, JSON.stringify(rows));
+}
+
+export function demoCreateReservation(payload: ReservationFormPayload): Reservation {
+  const now = new Date().toISOString();
+  const row: Reservation = {
+    id: `res-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    restaurant_id: payload.restaurant_id,
+    guest_name: payload.guest_name,
+    guest_email: payload.guest_email,
+    guest_phone: payload.guest_phone,
+    party_size: payload.party_size,
+    reservation_date: payload.reservation_date,
+    reservation_time: payload.reservation_time,
+    occasion: payload.occasion?.trim() || null,
+    message: payload.message?.trim() || null,
+    table_number: null,
+    status: 'pending',
+    created_at: now,
+    updated_at: now,
+  };
+  const all = loadReservations();
+  all.unshift(row);
+  saveReservations(all);
+  return row;
+}
+
+export function demoGetReservations(restaurantId: string): Reservation[] {
+  return loadReservations()
+    .filter((r) => r.restaurant_id === restaurantId)
+    .sort((a, b) => b.created_at.localeCompare(a.created_at));
+}
+
+export function demoUpdateReservationStatus(
+  id: string,
+  status: ReservationStatus,
+  extras?: { table_number?: string | null }
+): Reservation | null {
+  const all = loadReservations();
+  const index = all.findIndex((r) => r.id === id);
+  if (index === -1) return null;
+  const updated: Reservation = {
+    ...all[index],
+    status,
+    updated_at: new Date().toISOString(),
+  };
+  if (extras && 'table_number' in extras) {
+    updated.table_number = extras.table_number?.trim() || null;
+  }
+  all[index] = updated;
+  saveReservations(all);
+  return updated;
+}
+
+export function demoGetReservationsByEmail(
+  restaurantId: string,
+  email: string
+): Reservation[] {
+  const q = email.trim().toLowerCase();
+  if (!q) return [];
+  return demoGetReservations(restaurantId).filter(
+    (r) => r.guest_email.toLowerCase() === q
+  );
+}
+
+export function demoDeleteReservation(id: string): void {
+  saveReservations(loadReservations().filter((r) => r.id !== id));
+}
+
+export function demoPendingReservationCount(restaurantId: string): number {
+  return demoGetReservations(restaurantId).filter((r) => r.status === 'pending').length;
+}
+
+// ─── Contact messages ─────────────────────────────────────────
+
+const CONTACT_KEY = 'daros-contact-messages';
+
+function loadContactMessages(): ContactMessage[] {
+  try {
+    const raw = localStorage.getItem(CONTACT_KEY);
+    if (raw) return JSON.parse(raw) as ContactMessage[];
+  } catch {
+    /* ignore */
+  }
+  return [];
+}
+
+function saveContactMessages(rows: ContactMessage[]) {
+  localStorage.setItem(CONTACT_KEY, JSON.stringify(rows));
+}
+
+export function demoCreateContactMessage(payload: ContactMessagePayload): ContactMessage {
+  const row: ContactMessage = {
+    id: `msg-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    restaurant_id: payload.restaurant_id,
+    name: payload.name.trim(),
+    email: payload.email.trim(),
+    phone: payload.phone?.trim() || null,
+    subject: payload.subject.trim(),
+    message: payload.message.trim(),
+    status: 'new',
+    created_at: new Date().toISOString(),
+  };
+  const all = loadContactMessages();
+  all.unshift(row);
+  saveContactMessages(all);
+  return row;
+}
+
+export function demoGetContactMessages(restaurantId: string): ContactMessage[] {
+  return loadContactMessages()
+    .filter((m) => m.restaurant_id === restaurantId)
+    .sort((a, b) => b.created_at.localeCompare(a.created_at));
+}
+
+export function demoMarkContactMessageRead(id: string): ContactMessage | null {
+  const all = loadContactMessages();
+  const i = all.findIndex((m) => m.id === id);
+  if (i === -1) return null;
+  const updated = { ...all[i], status: 'read' as const };
+  all[i] = updated;
+  saveContactMessages(all);
+  return updated;
+}
+
+export function demoDeleteContactMessage(id: string): void {
+  saveContactMessages(loadContactMessages().filter((m) => m.id !== id));
 }

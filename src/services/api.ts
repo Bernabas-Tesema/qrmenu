@@ -7,6 +7,11 @@ import type {
   ActivityLog,
   OpeningHours,
   SocialLinks,
+  Reservation,
+  ReservationFormPayload,
+  ReservationStatus,
+  ContactMessage,
+  ContactMessagePayload,
 } from '@/types';
 import { resolveMenuItemImage } from '@/data/menu-images';
 import {
@@ -29,6 +34,16 @@ import {
   demoUpdateCategory,
   demoDeleteCategory,
   isDemoAdminSession,
+  demoCreateReservation,
+  demoGetReservations,
+  demoUpdateReservationStatus,
+  demoDeleteReservation,
+  demoPendingReservationCount,
+  demoGetReservationsByEmail,
+  demoCreateContactMessage,
+  demoGetContactMessages,
+  demoMarkContactMessageRead,
+  demoDeleteContactMessage,
 } from '@/data/demo-store';
 
 function useLocalData(): boolean {
@@ -348,31 +363,48 @@ function mapMenuItem(row: Record<string, unknown>): MenuItem {
 // ─── Dashboard ───────────────────────────────────────────────
 
 export async function getDashboardStats(restaurantId: string): Promise<DashboardStats> {
-  const buildStats = (categories: { length: number }, items: { availability: string }[]) => ({
+  const buildStats = (
+    categories: { length: number },
+    items: { availability: string }[],
+    pendingReservations = 0
+  ) => ({
     totalCategories: categories.length,
     totalMenuItems: items.length,
     availableItems: items.filter((i) => i.availability === 'available').length,
     unavailableItems: items.filter((i) => i.availability === 'unavailable').length,
+    pendingReservations,
   });
 
   if (useLocalData()) {
-    return buildStats(demoGetCategories(restaurantId), demoGetMenuItems(restaurantId));
+    return buildStats(
+      demoGetCategories(restaurantId),
+      demoGetMenuItems(restaurantId),
+      demoPendingReservationCount(restaurantId)
+    );
   }
 
   try {
-    const [categories, items] = await Promise.all([
+    const [categories, items, pending] = await Promise.all([
       getCategories(restaurantId),
       getMenuItems(restaurantId),
+      countPendingReservations(restaurantId),
     ]);
 
-    // Supabase not seeded yet — show built-in Sobana menu counts
     if (categories.length === 0 && items.length === 0) {
-      return buildStats(demoGetCategories(restaurantId), demoGetMenuItems(restaurantId));
+      return buildStats(
+        demoGetCategories(restaurantId),
+        demoGetMenuItems(restaurantId),
+        demoPendingReservationCount(restaurantId)
+      );
     }
 
-    return buildStats(categories, items);
+    return buildStats(categories, items, pending);
   } catch {
-    return buildStats(demoGetCategories(restaurantId), demoGetMenuItems(restaurantId));
+    return buildStats(
+      demoGetCategories(restaurantId),
+      demoGetMenuItems(restaurantId),
+      demoPendingReservationCount(restaurantId)
+    );
   }
 }
 
@@ -486,4 +518,160 @@ export async function updateProfile(
     .single();
   if (error) throw new Error(error.message);
   return data;
+}
+
+// ─── Reservations ─────────────────────────────────────────────
+
+function mapReservation(row: Record<string, unknown>): Reservation {
+  return {
+    id: row.id as string,
+    restaurant_id: row.restaurant_id as string,
+    guest_name: row.guest_name as string,
+    guest_email: row.guest_email as string,
+    guest_phone: row.guest_phone as string,
+    party_size: Number(row.party_size),
+    reservation_date: row.reservation_date as string,
+    reservation_time: row.reservation_time as string,
+    occasion: (row.occasion as string) || null,
+    message: (row.message as string) || null,
+    table_number: (row.table_number as string) || null,
+    status: row.status as ReservationStatus,
+    created_at: row.created_at as string,
+    updated_at: row.updated_at as string,
+  };
+}
+
+export async function createReservation(
+  payload: ReservationFormPayload
+): Promise<Reservation> {
+  // Always keep a local copy so demo admin can see bookings on this device
+  const local = demoCreateReservation(payload);
+
+  if (useLocalData() || isDemoMode()) return local;
+
+  try {
+    const { data, error } = await supabase
+      .from('reservations')
+      .insert({
+        restaurant_id: payload.restaurant_id,
+        guest_name: payload.guest_name,
+        guest_email: payload.guest_email,
+        guest_phone: payload.guest_phone,
+        party_size: payload.party_size,
+        reservation_date: payload.reservation_date,
+        reservation_time: payload.reservation_time,
+        occasion: payload.occasion || null,
+        message: payload.message || null,
+        status: 'pending',
+      })
+      .select()
+      .single();
+
+    if (error || !data) return local;
+    return mapReservation(data as Record<string, unknown>);
+  } catch {
+    return local;
+  }
+}
+
+export async function getReservations(restaurantId: string): Promise<Reservation[]> {
+  if (useLocalData()) return demoGetReservations(restaurantId);
+
+  try {
+    const { data, error } = await supabase
+      .from('reservations')
+      .select('*')
+      .eq('restaurant_id', restaurantId)
+      .order('created_at', { ascending: false });
+
+    if (error) return demoGetReservations(restaurantId);
+    return (data || []).map((row) => mapReservation(row as Record<string, unknown>));
+  } catch {
+    return demoGetReservations(restaurantId);
+  }
+}
+
+export async function updateReservationStatus(
+  id: string,
+  status: ReservationStatus,
+  extras?: { table_number?: string | null }
+): Promise<Reservation | null> {
+  const local = demoUpdateReservationStatus(id, status, extras);
+
+  if (useLocalData()) return local;
+
+  try {
+    const payload: Record<string, unknown> = {
+      status,
+      updated_at: new Date().toISOString(),
+    };
+    if (extras && 'table_number' in extras) {
+      payload.table_number = extras.table_number?.trim() || null;
+    }
+
+    const { data, error } = await supabase
+      .from('reservations')
+      .update(payload)
+      .eq('id', id)
+      .select()
+      .single();
+
+    if (error || !data) return local;
+    return mapReservation(data as Record<string, unknown>);
+  } catch {
+    return local;
+  }
+}
+
+export async function lookupReservationsByEmail(
+  restaurantId: string,
+  email: string
+): Promise<Reservation[]> {
+  return demoGetReservationsByEmail(restaurantId, email);
+}
+
+export async function deleteReservation(id: string): Promise<void> {
+  demoDeleteReservation(id);
+  if (useLocalData()) return;
+
+  try {
+    await supabase.from('reservations').delete().eq('id', id);
+  } catch {
+    /* local already cleared */
+  }
+}
+
+async function countPendingReservations(restaurantId: string): Promise<number> {
+  try {
+    const { count, error } = await supabase
+      .from('reservations')
+      .select('*', { count: 'exact', head: true })
+      .eq('restaurant_id', restaurantId)
+      .eq('status', 'pending');
+
+    if (error) return demoPendingReservationCount(restaurantId);
+    return count ?? 0;
+  } catch {
+    return demoPendingReservationCount(restaurantId);
+  }
+}
+
+// ─── Contact messages ─────────────────────────────────────────
+
+export async function createContactMessage(
+  payload: ContactMessagePayload
+): Promise<ContactMessage> {
+  return demoCreateContactMessage(payload);
+}
+
+export async function getContactMessages(restaurantId: string): Promise<ContactMessage[]> {
+  return demoGetContactMessages(restaurantId);
+}
+
+export async function markContactMessageRead(id: string): Promise<ContactMessage | null> {
+  return demoMarkContactMessageRead(id);
+}
+
+export async function deleteContactMessage(id: string): Promise<void> {
+  demoDeleteContactMessage(id);
 }

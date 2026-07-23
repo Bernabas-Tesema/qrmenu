@@ -92,6 +92,59 @@ export interface DashboardStats {
   totalMenuItems: number;
   availableItems: number;
   unavailableItems: number;
+  pendingReservations?: number;
+}
+
+export type ReservationStatus = 'pending' | 'confirmed' | 'cancelled' | 'completed';
+
+export interface Reservation {
+  id: string;
+  restaurant_id: string;
+  guest_name: string;
+  guest_email: string;
+  guest_phone: string;
+  party_size: number;
+  reservation_date: string;
+  reservation_time: string;
+  occasion: string | null;
+  message: string | null;
+  table_number: string | null;
+  status: ReservationStatus;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ReservationFormPayload {
+  restaurant_id: string;
+  guest_name: string;
+  guest_email: string;
+  guest_phone: string;
+  party_size: number;
+  reservation_date: string;
+  reservation_time: string;
+  occasion?: string;
+  message?: string;
+}
+
+export interface ContactMessage {
+  id: string;
+  restaurant_id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  subject: string;
+  message: string;
+  status: 'new' | 'read' | 'replied';
+  created_at: string;
+}
+
+export interface ContactMessagePayload {
+  restaurant_id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  subject: string;
+  message: string;
 }
 
 export interface RestaurantFormData {

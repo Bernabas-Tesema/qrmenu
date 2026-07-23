@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Grid3X3, UtensilsCrossed, CheckCircle, XCircle, Activity } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Grid3X3, UtensilsCrossed, CheckCircle, Activity, CalendarDays } from 'lucide-react';
 import { AdminHeader } from '@/components/admin/Sidebar';
 import { Card, CardBody } from '@/components/ui/Card';
 import { PageLoader } from '@/components/ui/Loading';
@@ -41,7 +42,13 @@ export function DashboardPage() {
     { label: 'Total Categories', value: stats?.totalCategories ?? 0, icon: Grid3X3, color: 'text-primary bg-primary/10' },
     { label: 'Total Menu Items', value: stats?.totalMenuItems ?? 0, icon: UtensilsCrossed, color: 'text-blue-600 bg-blue-50' },
     { label: 'Available Items', value: stats?.availableItems ?? 0, icon: CheckCircle, color: 'text-success bg-success/10' },
-    { label: 'Unavailable Items', value: stats?.unavailableItems ?? 0, icon: XCircle, color: 'text-error bg-error/10' },
+    {
+      label: 'Pending Reservations',
+      value: stats?.pendingReservations ?? 0,
+      icon: CalendarDays,
+      color: 'text-warning bg-warning/10',
+      to: '/reservations',
+    },
   ];
 
   return (
@@ -54,8 +61,8 @@ export function DashboardPage() {
         ) : (
           <>
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              {statCards.map(({ label, value, icon: Icon, color }) => (
-                <Card key={label}>
+              {statCards.map(({ label, value, icon: Icon, color, to }) => {
+                const body = (
                   <CardBody className="flex items-center gap-4">
                     <div className={`rounded-xl p-3 ${color}`}>
                       <Icon className="h-6 w-6" />
@@ -65,8 +72,15 @@ export function DashboardPage() {
                       <p className="text-2xl font-bold text-text-primary">{value}</p>
                     </div>
                   </CardBody>
-                </Card>
-              ))}
+                );
+                return to ? (
+                  <Link key={label} to={to} className="block transition-opacity hover:opacity-90">
+                    <Card>{body}</Card>
+                  </Link>
+                ) : (
+                  <Card key={label}>{body}</Card>
+                );
+              })}
             </div>
 
             <Card className="mt-8">

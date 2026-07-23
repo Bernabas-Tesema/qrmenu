@@ -1,5 +1,7 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
+  CalendarDays,
+  Mail,
   LayoutDashboard,
   Grid3X3,
   UtensilsCrossed,
@@ -20,6 +22,8 @@ import { getCustomerMenuUrl } from '@/components/admin/QrCodePanel';
 
 const navItems = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/reservations', label: 'Reservations', icon: CalendarDays },
+  { to: '/messages', label: 'Messages', icon: Mail },
   { to: '/categories', label: 'Categories', icon: Grid3X3 },
   { to: '/menu-items', label: 'Menu Items', icon: UtensilsCrossed },
   { to: '/restaurant', label: 'Restaurant', icon: Settings },

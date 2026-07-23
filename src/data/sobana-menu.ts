@@ -7,7 +7,7 @@ export const SOBANA_RESTAURANT_ID = 'b0000000-0000-0000-0000-000000000001';
 export const SOBANA_RESTAURANT: Restaurant = {
   id: SOBANA_RESTAURANT_ID,
   slug: 'daros-hotel',
-  name: 'Daros International Hotel',
+  name: 'Daros Hotel Service PLC',
   logo: '/images/daros-logo.png',
   banner: '/images/daros-banner.jpg',
   description:
@@ -15,7 +15,8 @@ export const SOBANA_RESTAURANT: Restaurant = {
   phone: '+251 912 549 009',
   email: 'info@daroshotel.et',
   address: 'Arba Minch, Ethiopia',
-  welcome_message: 'Thank you for visiting Daros International Hotel — enjoy every meal.',
+  welcome_message:
+    'We serve traditional Ethiopian dishes, international cuisine, fresh seafood, pizza, pasta, and premium beverages with locally inspired hospitality. Come and indulge your senses',
   opening_hours: {
     monday: '6:00 AM - 11:00 PM',
     tuesday: '6:00 AM - 11:00 PM',

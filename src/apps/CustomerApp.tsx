@@ -30,6 +30,9 @@ const AboutPage = lazy(() =>
 const ContactPage = lazy(() =>
   import('@/pages/customer/AboutContactPage').then((m) => ({ default: m.ContactPage }))
 );
+const ReservationPage = lazy(() =>
+  import('@/pages/customer/ReservationPage').then((m) => ({ default: m.ReservationPage }))
+);
 
 function RedirectToAdmin() {
   const location = useLocation();
@@ -109,6 +112,7 @@ export default function CustomerApp() {
             <Route path="item/:itemId" element={<FoodDetailPage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="contact" element={<ContactPage />} />
+            <Route path="reservation" element={<ReservationPage />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/r/daros-hotel" replace />} />
