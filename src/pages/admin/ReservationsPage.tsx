@@ -89,7 +89,8 @@ export function ReservationsAdminPage() {
     try {
       const data = await getReservations(restaurantId);
       setRows(data);
-    } catch {
+    } catch (error) {
+      console.error('Failed to load reservations', error);
       setRows([]);
     } finally {
       setLoading(false);
@@ -137,6 +138,9 @@ export function ReservationsAdminPage() {
       if (updated) {
         setRows((prev) => prev.map((r) => (r.id === id ? updated : r)));
       }
+    } catch (error) {
+      console.error('Failed to update reservation status', error);
+      alert('Unable to update reservation. Please try again.');
     } finally {
       setBusyId(null);
     }
@@ -160,6 +164,9 @@ export function ReservationsAdminPage() {
         if (notifyByEmail) notifyGuest(updated, table);
       }
       closeConfirmModal();
+    } catch (error) {
+      console.error('Failed to confirm reservation', error);
+      setTableError('Unable to confirm this reservation right now.');
     } finally {
       setBusyId(null);
     }
@@ -171,6 +178,9 @@ export function ReservationsAdminPage() {
     try {
       await deleteReservation(id);
       setRows((prev) => prev.filter((r) => r.id !== id));
+    } catch (error) {
+      console.error('Failed to delete reservation', error);
+      alert('Unable to delete reservation. Please try again.');
     } finally {
       setBusyId(null);
     }

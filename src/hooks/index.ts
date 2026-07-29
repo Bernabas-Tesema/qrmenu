@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { Category, MenuItem } from '@/types';
 import { getCategories, getMenuItems } from '@/services/api';
+export { useReservationNotifications } from './useReservationNotifications';
 
 export function useCategories(restaurantId: string | undefined, activeOnly = false) {
   const [categories, setCategories] = useState<Category[]>([]);

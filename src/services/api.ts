@@ -50,6 +50,13 @@ function useLocalData(): boolean {
   return isDemoMode() || isDemoAdminSession();
 }
 
+function hasSupabaseConfig(): boolean {
+  const url = import.meta.env.VITE_SUPABASE_URL;
+  const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+  return Boolean(url && key && !url.includes('placeholder') && key !== 'placeholder-key');
+}
+
 export { SOBANA_RESTAURANT_ID };
 
 // ─── Restaurant ───────────────────────────────────────────────
@@ -544,51 +551,42 @@ function mapReservation(row: Record<string, unknown>): Reservation {
 export async function createReservation(
   payload: ReservationFormPayload
 ): Promise<Reservation> {
-  // Always keep a local copy so demo admin can see bookings on this device
-  const local = demoCreateReservation(payload);
-
-  if (useLocalData() || isDemoMode()) return local;
-
-  try {
-    const { data, error } = await supabase
-      .from('reservations')
-      .insert({
-        restaurant_id: payload.restaurant_id,
-        guest_name: payload.guest_name,
-        guest_email: payload.guest_email,
-        guest_phone: payload.guest_phone,
-        party_size: payload.party_size,
-        reservation_date: payload.reservation_date,
-        reservation_time: payload.reservation_time,
-        occasion: payload.occasion || null,
-        message: payload.message || null,
-        status: 'pending',
-      })
-      .select()
-      .single();
-
-    if (error || !data) return local;
-    return mapReservation(data as Record<string, unknown>);
-  } catch {
-    return local;
+  if (!hasSupabaseConfig()) {
+    return demoCreateReservation(payload);
   }
+
+  const { data, error } = await supabase
+    .from('reservations')
+    .insert({
+      restaurant_id: payload.restaurant_id,
+      guest_name: payload.guest_name,
+      guest_email: payload.guest_email,
+      guest_phone: payload.guest_phone,
+      party_size: payload.party_size,
+      reservation_date: payload.reservation_date,
+      reservation_time: payload.reservation_time,
+      occasion: payload.occasion || null,
+      message: payload.message || null,
+      status: 'pending',
+    })
+    .select()
+    .single();
+
+  if (error || !data) throw new Error(error?.message || 'Unable to save reservation');
+  return mapReservation(data as Record<string, unknown>);
 }
 
 export async function getReservations(restaurantId: string): Promise<Reservation[]> {
-  if (useLocalData()) return demoGetReservations(restaurantId);
+  if (!hasSupabaseConfig()) return demoGetReservations(restaurantId);
 
-  try {
-    const { data, error } = await supabase
-      .from('reservations')
-      .select('*')
-      .eq('restaurant_id', restaurantId)
-      .order('created_at', { ascending: false });
+  const { data, error } = await supabase
+    .from('reservations')
+    .select('*')
+    .eq('restaurant_id', restaurantId)
+    .order('created_at', { ascending: false });
 
-    if (error) return demoGetReservations(restaurantId);
-    return (data || []).map((row) => mapReservation(row as Record<string, unknown>));
-  } catch {
-    return demoGetReservations(restaurantId);
-  }
+  if (error) throw new Error(error.message);
+  return (data || []).map((row) => mapReservation(row as Record<string, unknown>));
 }
 
 export async function updateReservationStatus(
@@ -596,49 +594,50 @@ export async function updateReservationStatus(
   status: ReservationStatus,
   extras?: { table_number?: string | null }
 ): Promise<Reservation | null> {
-  const local = demoUpdateReservationStatus(id, status, extras);
+  if (!hasSupabaseConfig()) return demoUpdateReservationStatus(id, status, extras);
 
-  if (useLocalData()) return local;
-
-  try {
-    const payload: Record<string, unknown> = {
-      status,
-      updated_at: new Date().toISOString(),
-    };
-    if (extras && 'table_number' in extras) {
-      payload.table_number = extras.table_number?.trim() || null;
-    }
-
-    const { data, error } = await supabase
-      .from('reservations')
-      .update(payload)
-      .eq('id', id)
-      .select()
-      .single();
-
-    if (error || !data) return local;
-    return mapReservation(data as Record<string, unknown>);
-  } catch {
-    return local;
+  const payload: Record<string, unknown> = {
+    status,
+    updated_at: new Date().toISOString(),
+  };
+  if (extras && 'table_number' in extras) {
+    payload.table_number = extras.table_number?.trim() || null;
   }
+
+  const { data, error } = await supabase
+    .from('reservations')
+    .update(payload)
+    .eq('id', id)
+    .select()
+    .single();
+
+  if (error || !data) throw new Error(error?.message || 'Unable to update reservation');
+  return mapReservation(data as Record<string, unknown>);
 }
 
 export async function lookupReservationsByEmail(
   restaurantId: string,
   email: string
 ): Promise<Reservation[]> {
-  return demoGetReservationsByEmail(restaurantId, email);
+  if (!hasSupabaseConfig()) return demoGetReservationsByEmail(restaurantId, email);
+
+  const { data, error } = await supabase.rpc('lookup_reservations_by_email', {
+    restaurant_uuid: restaurantId,
+    guest_email_input: email.trim(),
+  });
+
+  if (error) throw new Error(error.message);
+  return (data || []).map((row) => mapReservation(row as Record<string, unknown>));
 }
 
 export async function deleteReservation(id: string): Promise<void> {
-  demoDeleteReservation(id);
-  if (useLocalData()) return;
-
-  try {
-    await supabase.from('reservations').delete().eq('id', id);
-  } catch {
-    /* local already cleared */
+  if (!hasSupabaseConfig()) {
+    demoDeleteReservation(id);
+    return;
   }
+
+  const { error } = await supabase.from('reservations').delete().eq('id', id);
+  if (error) throw new Error(error.message);
 }
 
 async function countPendingReservations(restaurantId: string): Promise<number> {

@@ -137,6 +137,9 @@ export function ReservationPage() {
     try {
       const rows = await lookupReservationsByEmail(restaurant.id, lookupEmail.trim());
       setLookupResults(rows);
+    } catch (error) {
+      console.error('Failed to look up reservations', error);
+      setLookupResults([]);
     } finally {
       setLookupLoading(false);
     }

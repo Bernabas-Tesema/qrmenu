@@ -19,6 +19,8 @@ import { useState } from 'react';
 import { cn } from '@/utils';
 import { useAuth } from '@/contexts/AuthContext';
 import { getCustomerMenuUrl } from '@/components/admin/QrCodePanel';
+import { Badge } from '@/components/ui/Badge';
+import { useReservationNotifications } from '@/hooks';
 
 const navItems = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -36,6 +38,7 @@ export function AdminSidebar() {
   const { signOut, profile } = useAuth();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { pendingCount } = useReservationNotifications(profile?.restaurant_id ?? undefined);
 
   const handleLogout = async () => {
     await signOut();
@@ -75,7 +78,12 @@ export function AdminSidebar() {
             }
           >
             <Icon className="h-5 w-5" />
-            {label}
+            <span className="flex-1">{label}</span>
+            {label === 'Reservations' && pendingCount > 0 && (
+              <Badge variant="error" className="min-w-7 justify-center px-2 py-0.5 text-[11px]">
+                {pendingCount}
+              </Badge>
+            )}
           </NavLink>
         ))}
       </nav>
