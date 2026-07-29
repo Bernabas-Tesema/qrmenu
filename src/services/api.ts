@@ -586,7 +586,7 @@ export async function getReservations(restaurantId: string): Promise<Reservation
     .order('created_at', { ascending: false });
 
   if (error) throw new Error(error.message);
-  return (data || []).map((row) => mapReservation(row as Record<string, unknown>));
+  return (data || []).map((row: Record<string, unknown>) => mapReservation(row));
 }
 
 export async function updateReservationStatus(
@@ -627,7 +627,7 @@ export async function lookupReservationsByEmail(
   });
 
   if (error) throw new Error(error.message);
-  return (data || []).map((row) => mapReservation(row as Record<string, unknown>));
+  return (data || []).map((row: Record<string, unknown>) => mapReservation(row));
 }
 
 export async function deleteReservation(id: string): Promise<void> {
