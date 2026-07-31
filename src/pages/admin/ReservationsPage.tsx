@@ -122,8 +122,6 @@ export function ReservationsAdminPage() {
     return rows.filter((r) => r.status === filter);
   }, [rows, filter]);
 
-  const pendingCount = rows.filter((r) => r.status === 'pending').length;
-
   const openConfirmModal = (reservation: Reservation) => {
     setConfirmTarget(reservation);
     setTableNumber(reservation.table_number || '');
