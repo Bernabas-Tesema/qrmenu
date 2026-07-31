@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, useRef } from 'react';
 import {
   CalendarDays,
   Mail,
@@ -25,6 +25,7 @@ import {
   deleteReservation,
   getReservations,
   updateReservationStatus,
+  subscribeToReservations,
 } from '@/services/api';
 import { formatRelativeTime, cn } from '@/utils';
 import type { Reservation, ReservationStatus } from '@/types';
@@ -78,6 +79,7 @@ export function ReservationsAdminPage() {
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<'all' | ReservationStatus>('all');
   const [busyId, setBusyId] = useState<string | null>(null);
+  const unsubscribeRef = useRef<(() => void) | null>(null);
 
   const [confirmTarget, setConfirmTarget] = useState<Reservation | null>(null);
   const [tableNumber, setTableNumber] = useState('');
@@ -98,8 +100,22 @@ export function ReservationsAdminPage() {
   }, [restaurantId]);
 
   useEffect(() => {
+    // Initial load
     load();
-  }, [load]);
+
+    // Subscribe to real-time changes
+    const unsubscribe = subscribeToReservations(restaurantId, (data) => {
+      setRows(data);
+    });
+
+    unsubscribeRef.current = unsubscribe;
+
+    return () => {
+      if (unsubscribeRef.current) {
+        unsubscribeRef.current();
+      }
+    };
+  }, [restaurantId, load]);
 
   const filtered = useMemo(() => {
     if (filter === 'all') return rows;
@@ -198,20 +214,12 @@ export function ReservationsAdminPage() {
     <div>
       <AdminHeader
         title="Reservations"
-        action={
-          pendingCount > 0 ? (
-            <span className="rounded-full bg-warning/15 px-3 py-1 text-sm font-medium text-warning">
-              {pendingCount} pending
-            </span>
-          ) : undefined
-        }
+        action={undefined}
       />
 
       <div className="p-6 lg:p-8">
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-text-secondary">
-            Confirm bookings with a table number — guests are notified by email.
-          </p>
+          <div />
           <Select
             value={filter}
             onChange={(e) => setFilter(e.target.value as typeof filter)}

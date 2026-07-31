@@ -46,6 +46,8 @@ import {
   demoDeleteContactMessage,
 } from '@/data/demo-store';
 
+type ReservationChangeCallback = (reservations: Reservation[]) => void;
+
 function useLocalData(): boolean {
   return isDemoMode() || isDemoAdminSession();
 }
@@ -638,6 +640,47 @@ export async function deleteReservation(id: string): Promise<void> {
 
   const { error } = await supabase.from('reservations').delete().eq('id', id);
   if (error) throw new Error(error.message);
+}
+
+// Real-time reservations subscription for live updates across devices
+export function subscribeToReservations(
+  restaurantId: string,
+  onChangeCallback: ReservationChangeCallback
+): (() => void) | null {
+  if (!hasSupabaseConfig()) return null;
+
+  // Initial load
+  getReservations(restaurantId)
+    .then((data) => onChangeCallback(data))
+    .catch((error) => console.error('Failed to load reservations', error));
+
+  // Subscribe to changes
+  const subscription = supabase
+    .channel(`reservations:${restaurantId}`)
+    .on(
+      'postgres_changes',
+      {
+        event: '*',
+        schema: 'public',
+        table: 'reservations',
+        filter: `restaurant_id=eq.${restaurantId}`,
+      },
+      async () => {
+        // Refetch all reservations when any change occurs
+        try {
+          const data = await getReservations(restaurantId);
+          onChangeCallback(data);
+        } catch (error) {
+          console.error('Failed to sync reservations', error);
+        }
+      }
+    )
+    .subscribe();
+
+  // Return unsubscribe function
+  return () => {
+    subscription.unsubscribe();
+  };
 }
 
 async function countPendingReservations(restaurantId: string): Promise<number> {
