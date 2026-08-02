@@ -90,7 +90,7 @@ function RestaurantRoutes() {
   }
 
   return (
-    <RestaurantProvider slug={slug}>
+    <RestaurantProvider>
       <LanguageProvider>
         <CartProvider>
           <RatingProvider>

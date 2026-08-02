@@ -15,10 +15,8 @@ const DEFAULT_SLUG = 'daros-hotel';
 
 export function RestaurantProvider({
   children,
-  slug,
 }: {
   children: ReactNode;
-  slug?: string;
 }) {
   const [restaurant, setRestaurant] = useState<Restaurant | null>(null);
   const [loading, setLoading] = useState(true);
