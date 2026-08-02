@@ -11,7 +11,7 @@ interface RestaurantContextType {
 
 const RestaurantContext = createContext<RestaurantContextType | undefined>(undefined);
 
-const DEFAULT_SLUG = import.meta.env.VITE_DEFAULT_RESTAURANT_SLUG || 'daros-hotel';
+const DEFAULT_SLUG = 'daros-hotel';
 
 export function RestaurantProvider({
   children,
@@ -23,7 +23,7 @@ export function RestaurantProvider({
   const [restaurant, setRestaurant] = useState<Restaurant | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const resolvedSlug = slug || DEFAULT_SLUG;
+  const resolvedSlug = DEFAULT_SLUG;
 
   useEffect(() => {
     let cancelled = false;

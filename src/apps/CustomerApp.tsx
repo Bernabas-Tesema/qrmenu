@@ -6,6 +6,8 @@ import { CartProvider } from '@/contexts/CartContext';
 import { RatingProvider } from '@/contexts/RatingContext';
 import { PageLoader } from '@/components/ui/Loading';
 
+const DAROS_SLUG = 'daros-hotel';
+
 const CustomerLayout = lazy(() =>
   import('@/layouts/CustomerLayout').then((m) => ({ default: m.CustomerLayout }))
 );
@@ -83,6 +85,10 @@ function RestaurantRoutes() {
     return <RedirectToAdmin />;
   }
 
+  if (slug && slug.toLowerCase() !== DAROS_SLUG) {
+    return <Navigate to={`/r/${DAROS_SLUG}`} replace />;
+  }
+
   return (
     <RestaurantProvider slug={slug}>
       <LanguageProvider>
@@ -101,7 +107,7 @@ export default function CustomerApp() {
     <BrowserRouter>
       <Suspense fallback={<PageLoader />}>
         <Routes>
-          <Route path="/" element={<Navigate to="/r/daros-hotel" replace />} />
+          <Route path="/" element={<Navigate to={`/r/${DAROS_SLUG}`} replace />} />
           <Route path="/admin/*" element={<RedirectToAdmin />} />
 
           <Route path="/r/:slug" element={<RestaurantRoutes />}>
@@ -115,7 +121,7 @@ export default function CustomerApp() {
             <Route path="reservation" element={<ReservationPage />} />
           </Route>
 
-          <Route path="*" element={<Navigate to="/r/daros-hotel" replace />} />
+          <Route path="*" element={<Navigate to={`/r/${DAROS_SLUG}`} replace />} />
         </Routes>
       </Suspense>
     </BrowserRouter>

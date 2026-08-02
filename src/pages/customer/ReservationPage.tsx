@@ -251,6 +251,63 @@ export function ReservationPage() {
         >
           {t('home')}
         </Link>
+
+        <div className="mt-12 border-t border-border pt-8 text-left">
+          <h3 className="text-center text-lg font-semibold text-text-primary">
+            {t('checkMyBooking')}
+          </h3>
+          <p className="mt-2 text-center text-sm text-text-secondary">
+            {t('checkMyBookingHint')}
+          </p>
+          <form onSubmit={handleLookup} className="mt-5 flex flex-col gap-3 sm:flex-row">
+            <input
+              type="email"
+              required
+              value={lookupEmail}
+              onChange={(e) => setLookupEmail(e.target.value)}
+              placeholder={t('emailLabel')}
+              className="flex-1 rounded-md border border-gray-300 px-3 py-2.5 text-sm focus:border-[#1a1510] focus:outline-none focus:ring-1 focus:ring-[#1a1510]"
+            />
+            <button
+              type="submit"
+              disabled={lookupLoading}
+              className="rounded-md px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+              style={{ backgroundColor: STEP_ACCENT }}
+            >
+              {lookupLoading ? t('loading') : t('checkStatus')}
+            </button>
+          </form>
+
+          {lookupResults && (
+            <div className="mt-5 space-y-3">
+              {lookupResults.length === 0 ? (
+                <p className="text-center text-sm text-text-secondary">{t('noBookingsFound')}</p>
+              ) : (
+                lookupResults.map((r) => (
+                  <div
+                    key={r.id}
+                    className="rounded-xl border border-border bg-white p-4 text-sm shadow-sm"
+                  >
+                    <p className="font-semibold text-text-primary">
+                      {r.reservation_date} · {r.reservation_time} · {r.party_size}{' '}
+                      {r.party_size === 1 ? 'guest' : 'guests'}
+                    </p>
+                    <p className="mt-1 capitalize text-text-secondary">
+                      {t('statusLabel')}: <span className="font-medium">{r.status}</span>
+                    </p>
+                    {r.status === 'confirmed' && r.table_number ? (
+                      <p className="mt-2 text-base font-bold text-primary">
+                        {t('yourTableNumber')}: {r.table_number}
+                      </p>
+                    ) : r.status === 'pending' ? (
+                      <p className="mt-2 text-text-secondary">{t('awaitingTableAssignment')}</p>
+                    ) : null}
+                  </div>
+                ))
+              )}
+            </div>
+          )}
+        </div>
       </div>
     );
   }

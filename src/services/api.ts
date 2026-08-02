@@ -70,9 +70,9 @@ export async function getRestaurantBySlug(slug: string): Promise<Restaurant | nu
     .from('restaurants')
     .select('*')
     .eq('slug', slug)
-    .single();
+    .maybeSingle();
 
-  if (error) return getDemoRestaurantBySlug(slug);
+  if (error || !data) return getDemoRestaurantBySlug(slug);
   return mapRestaurant(data);
 }
 
@@ -83,9 +83,9 @@ export async function getRestaurantById(id: string): Promise<Restaurant | null> 
     .from('restaurants')
     .select('*')
     .eq('id', id)
-    .single();
+    .maybeSingle();
 
-  if (error) return getDemoRestaurantById(id);
+  if (error || !data) return getDemoRestaurantById(id);
   return mapRestaurant(data);
 }
 
@@ -557,7 +557,7 @@ export async function createReservation(
     return demoCreateReservation(payload);
   }
 
-  const { data, error } = await supabase
+  const { error } = await supabase
     .from('reservations')
     .insert({
       restaurant_id: payload.restaurant_id,
@@ -570,16 +570,38 @@ export async function createReservation(
       occasion: payload.occasion || null,
       message: payload.message || null,
       status: 'pending',
-    })
-    .select()
-    .single();
+    });
 
-  if (error || !data) throw new Error(error?.message || 'Unable to save reservation');
-  return mapReservation(data as Record<string, unknown>);
+  if (error) throw new Error(error.message || 'Unable to save reservation');
+
+  // Customer flow only needs submit success. Build a local reservation object
+  // so the function contract remains stable without requiring SELECT permission.
+  const now = new Date().toISOString();
+  return {
+    id: `submitted-${Date.now()}`,
+    restaurant_id: payload.restaurant_id,
+    guest_name: payload.guest_name,
+    guest_email: payload.guest_email,
+    guest_phone: payload.guest_phone,
+    party_size: payload.party_size,
+    reservation_date: payload.reservation_date,
+    reservation_time: payload.reservation_time,
+    occasion: payload.occasion || null,
+    message: payload.message || null,
+    table_number: null,
+    status: 'pending',
+    created_at: now,
+    updated_at: now,
+  };
 }
 
 export async function getReservations(restaurantId: string): Promise<Reservation[]> {
   if (!hasSupabaseConfig()) return demoGetReservations(restaurantId);
+
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  if (!session) return [];
 
   const { data, error } = await supabase
     .from('reservations')
@@ -587,7 +609,10 @@ export async function getReservations(restaurantId: string): Promise<Reservation
     .eq('restaurant_id', restaurantId)
     .order('created_at', { ascending: false });
 
-  if (error) throw new Error(error.message);
+  if (error) {
+    if (error.code === 'PGRST301' || /jwt|auth/i.test(error.message)) return [];
+    throw new Error(error.message);
+  }
   return (data || []).map((row: Record<string, unknown>) => mapReservation(row));
 }
 
