@@ -572,7 +572,15 @@ export async function createReservation(
       status: 'pending',
     });
 
-  if (error) throw new Error(error.message || 'Unable to save reservation');
+  if (error) {
+    if (error.code === '23503') {
+      throw new Error('Restaurant is not configured in Supabase yet. Please run seed SQL first.');
+    }
+    if (error.code === '23505') {
+      throw new Error('A similar reservation already exists. Please use another time or contact support.');
+    }
+    throw new Error(error.message || 'Unable to save reservation');
+  }
 
   // Customer flow only needs submit success. Build a local reservation object
   // so the function contract remains stable without requiring SELECT permission.

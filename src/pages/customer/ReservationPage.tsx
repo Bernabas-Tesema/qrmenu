@@ -220,8 +220,9 @@ export function ReservationPage() {
       requestAnimationFrame(() => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
-    } catch {
-      setErrors({ form: t('reservationSaveFailed') });
+    } catch (error) {
+      const message = error instanceof Error && error.message ? error.message : t('reservationSaveFailed');
+      setErrors({ form: message });
     } finally {
       setSubmitting(false);
     }

@@ -75,6 +75,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       email.trim().toLowerCase() === DEMO_ADMIN.email && password === DEMO_ADMIN.password;
 
     if (isDemoLogin) {
+      if (!isDemoMode()) {
+        throw new Error('Use your Supabase admin account to sign in. Demo login does not load live reservations.');
+      }
       setDemoAdminSession(true);
       setIsDemoSession(true);
       setUser({ id: DEMO_ADMIN.profile.id, email: DEMO_ADMIN.email } as User);
