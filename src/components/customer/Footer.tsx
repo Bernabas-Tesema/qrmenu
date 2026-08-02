@@ -210,7 +210,14 @@ export function CustomerFooter() {
       <div className="border-t border-white/10 px-4 py-5 text-center text-xs text-white/40">
         <p>
           Copyright ©{new Date().getFullYear()} All rights reserved ♡{' '}
-          <span className="text-sky-400">{t('developedBy')} KOKO tech soln</span>
+          <a
+            href="https://t.me/kokotechsoln"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sky-400 hover:underline"
+          >
+            {t('developedBy')} KOKO tech soln
+          </a>
         </p>
         <p className="mt-2 italic text-white/30">{t('priceNote')}</p>
       </div>

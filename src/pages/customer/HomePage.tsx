@@ -122,11 +122,11 @@ export function HomePage() {
       {/* About — compact + centered (no image on mobile) */}
       <section className="bg-white px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <div className="relative mx-auto mb-5 hidden w-full max-w-sm overflow-hidden sm:mb-6 sm:block sm:max-w-md">
+          <div className="relative mx-auto mb-5 hidden w-full overflow-hidden sm:mb-6 sm:block">
             <img
               src={collageMain}
               alt=""
-              className="aspect-[16/10] w-full object-cover shadow-md"
+              className="h-auto w-full object-contain shadow-md lg:h-[60vh] lg:object-cover"
             />
             <div className="absolute bottom-3 left-3 bg-[#2a2a2a] px-3 py-2">
               <p className="max-w-[9rem] text-left text-xs font-medium leading-snug text-white">
