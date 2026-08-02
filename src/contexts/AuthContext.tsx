@@ -25,15 +25,44 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [isDemoSession, setIsDemoSession] = useState(false);
 
-  const fetchProfile = useCallback(async (userId: string) => {
-    const { data } = await supabase
+  const fetchProfile = useCallback(async (authUser: User | null) => {
+    if (!authUser) {
+      setProfile(null);
+      return;
+    }
+
+    const metadataRole = authUser.user_metadata?.role as string | undefined;
+    const normalizedRole = metadataRole?.toLowerCase();
+
+    if (normalizedRole === 'admin' || normalizedRole === 'staff') {
+      setProfile({
+        id: authUser.id,
+        full_name: authUser.user_metadata?.full_name ?? authUser.email ?? null,
+        email: authUser.email ?? null,
+        role: normalizedRole as Profile['role'],
+        restaurant_id: authUser.user_metadata?.restaurant_id ?? null,
+        avatar_url: authUser.user_metadata?.avatar_url ?? null,
+        created_at: authUser.created_at ?? new Date().toISOString(),
+      });
+      return;
+    }
+
+    const { data, error } = await supabase
       .from('profiles')
       .select('*')
-      .eq('id', userId)
-      .single();
+      .eq('id', authUser.id)
+      .maybeSingle();
+
+    if (error) {
+      console.warn('Could not load profile:', error.message);
+      setProfile(null);
+      return;
+    }
 
     if (data) {
       setProfile(data as Profile);
+    } else {
+      setProfile(null);
     }
   }, []);
 
@@ -46,10 +75,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    supabase.auth.getSession().then(({ data: { session: s } }) => {
+    supabase.auth.getSession().then(async ({ data: { session: s } }) => {
       setSession(s);
       setUser(s?.user ?? null);
-      if (s?.user) fetchProfile(s.user.id);
+      if (s?.user) await fetchProfile(s.user);
       setLoading(false);
     });
 
@@ -60,7 +89,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(s);
       setUser(s?.user ?? null);
       if (s?.user) {
-        await fetchProfile(s.user.id);
+        await fetchProfile(s.user);
       } else {
         setProfile(null);
       }
@@ -86,7 +115,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) {
       if (isDemoMode()) {
         throw new Error(
@@ -95,6 +124,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       throw error;
     }
+
+    const authUser = data.user;
+    const authSession = data.session;
+
+    setSession(authSession);
+    setUser(authUser);
+    await fetchProfile(authUser);
     setDemoAdminSession(false);
     setIsDemoSession(false);
   };

@@ -31,7 +31,12 @@ export function AdminLoginPage() {
       await signIn(data.email, data.password);
       navigate('/');
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Invalid credentials');
+      const message = e instanceof Error ? e.message : 'Invalid credentials';
+      setError(
+        message.includes('Invalid login credentials') || message.includes('Invalid credentials')
+          ? 'The email or password is incorrect. If this account is new, make sure it exists in Supabase Auth and that the password was set with the admin script.'
+          : message
+      );
     } finally {
       setLoading(false);
     }

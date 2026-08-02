@@ -68,6 +68,14 @@ Run the SQL migration files in order in the Supabase SQL Editor:
 
 In Supabase Dashboard → Authentication → Users, create a user with email/password.
 
+If you need to set the password immediately for an existing account, run the helper script below from the project root:
+
+```bash
+SUPABASE_URL=https://your-project.supabase.co \
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key \
+node scripts/set-admin-password.mjs your-admin@email.com your-strong-password
+```
+
 Then link the user to the restaurant in SQL:
 
 ```sql
