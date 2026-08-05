@@ -2,8 +2,6 @@ import { createContext, useContext, useEffect, useState, useCallback, type React
 import type { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/lib/supabase';
 import type { Profile } from '@/types';
-import { DEMO_ADMIN, setDemoAdminSession, isDemoAdminSession } from '@/data/demo-store';
-import { isDemoMode } from '@/data/sobana-menu';
 
 interface AuthContextType {
   user: User | null;
@@ -13,17 +11,17 @@ interface AuthContextType {
   signIn: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
   isAdmin: boolean;
-  isDemoSession: boolean;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+const LEGACY_DEMO_SESSION_KEY = 'sobana-demo-admin-session';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
-  const [isDemoSession, setIsDemoSession] = useState(false);
 
   const fetchProfile = useCallback(async (authUser: User | null) => {
     if (!authUser) {
@@ -67,12 +65,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (isDemoAdminSession()) {
-      setIsDemoSession(true);
-      setUser({ id: DEMO_ADMIN.profile.id, email: DEMO_ADMIN.email } as User);
-      setProfile(DEMO_ADMIN.profile);
-      setLoading(false);
-      return;
+    try {
+      localStorage.removeItem(LEGACY_DEMO_SESSION_KEY);
+    } catch {
+      /* ignore */
     }
 
     supabase.auth.getSession().then(async ({ data: { session: s } }) => {
@@ -85,7 +81,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(async (_event, s) => {
-      if (isDemoAdminSession()) return;
       setSession(s);
       setUser(s?.user ?? null);
       if (s?.user) {
@@ -100,28 +95,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [fetchProfile]);
 
   const signIn = async (email: string, password: string) => {
-    const isDemoLogin =
-      email.trim().toLowerCase() === DEMO_ADMIN.email && password === DEMO_ADMIN.password;
-
-    if (isDemoLogin) {
-      if (!isDemoMode()) {
-        throw new Error('Use your Supabase admin account to sign in. Demo login does not load live reservations.');
-      }
-      setDemoAdminSession(true);
-      setIsDemoSession(true);
-      setUser({ id: DEMO_ADMIN.profile.id, email: DEMO_ADMIN.email } as User);
-      setProfile(DEMO_ADMIN.profile);
-      setSession(null);
-      return;
-    }
-
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) {
-      if (isDemoMode()) {
-        throw new Error(
-          `Login failed. For demo use ${DEMO_ADMIN.email} / ${DEMO_ADMIN.password}`
-        );
-      }
       throw error;
     }
 
@@ -131,28 +106,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setSession(authSession);
     setUser(authUser);
     await fetchProfile(authUser);
-    setDemoAdminSession(false);
-    setIsDemoSession(false);
   };
 
   const signOut = async () => {
-    setDemoAdminSession(false);
-    setIsDemoSession(false);
     setProfile(null);
     setUser(null);
     setSession(null);
-    try {
-      await supabase.auth.signOut();
-    } catch {
-      /* ignore when demo-only */
-    }
+    await supabase.auth.signOut();
   };
 
   const isAdmin = profile?.role === 'admin' || profile?.role === 'staff';
 
   return (
     <AuthContext.Provider
-      value={{ user, session, profile, loading, signIn, signOut, isAdmin, isDemoSession }}
+      value={{ user, session, profile, loading, signIn, signOut, isAdmin }}
     >
       {children}
     </AuthContext.Provider>

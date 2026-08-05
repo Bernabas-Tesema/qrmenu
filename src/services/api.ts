@@ -33,7 +33,6 @@ import {
   demoCreateCategory,
   demoUpdateCategory,
   demoDeleteCategory,
-  isDemoAdminSession,
   demoCreateReservation,
   demoGetReservations,
   demoUpdateReservationStatus,
@@ -49,7 +48,7 @@ import {
 type ReservationChangeCallback = (reservations: Reservation[]) => void;
 
 function useLocalData(): boolean {
-  return isDemoMode() || isDemoAdminSession();
+  return isDemoMode();
 }
 
 function hasSupabaseConfig(): boolean {

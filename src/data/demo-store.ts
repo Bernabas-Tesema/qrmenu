@@ -169,36 +169,7 @@ export function demoDeleteCategory(id: string): void {
   saveItems(itemsCache);
 }
 
-export const DEMO_ADMIN = {
-  email: 'berni@gmail.com',
-  password: '12341234',
-  profile: {
-    id: 'demo-admin-user',
-    full_name: 'Berni Admin',
-    email: 'berni@gmail.com',
-    role: 'admin' as const,
-    restaurant_id: SOBANA_RESTAURANT_ID,
-    avatar_url: null,
-    created_at: new Date().toISOString(),
-  },
-};
-
-const DEMO_SESSION_KEY = 'sobana-demo-admin-session';
-
-export function isDemoAdminSession(): boolean {
-  try {
-    return localStorage.getItem(DEMO_SESSION_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-export function setDemoAdminSession(active: boolean) {
-  if (active) localStorage.setItem(DEMO_SESSION_KEY, '1');
-  else localStorage.removeItem(DEMO_SESSION_KEY);
-}
-
-// ─── Reservations (shared so admin can see guest bookings) ───
+// ─── Reservations (local fallback when Supabase is not configured) ───
 
 const RESERVATIONS_KEY = 'daros-reservations';
 
