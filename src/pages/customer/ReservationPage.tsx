@@ -5,6 +5,7 @@ import { useRestaurant } from '@/contexts/RestaurantContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { PageLoader } from '@/components/ui/Loading';
 import { createReservation, lookupReservationsByEmail } from '@/services/api';
+import { RESERVATION_BG } from '@/data/hero-slides';
 import { cn } from '@/utils';
 import type { Reservation } from '@/types';
 
@@ -314,18 +315,34 @@ export function ReservationPage() {
   }
 
   return (
-    <div ref={topRef} className="mx-auto max-w-lg px-4 py-8 sm:px-6 lg:py-12">
-      <div className="text-center">
-        <h1 className="font-display text-2xl font-semibold text-text-primary sm:text-3xl">
-          {t('bookATableAt')} <span className="font-bold">{restaurant.name}</span>
-        </h1>
-        {restaurant.address && (
-          <p className="mt-2 text-sm text-text-secondary">{restaurant.address}</p>
-        )}
-      </div>
+    <div ref={topRef}>
+      <section className="relative overflow-hidden">
+        <div className="relative min-h-[220px] sm:min-h-[280px]">
+          <img
+            src={RESERVATION_BG}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(13,10,8,0.55)_0%,rgba(13,10,8,0.2)_50%,rgba(13,10,8,0.08)_100%)]" />
+          <div className="relative z-10 flex min-h-[220px] flex-col items-center justify-center px-4 py-10 text-center sm:min-h-[280px] sm:px-6">
+            <div className="max-w-lg rounded-2xl border border-white/20 bg-black/25 px-6 py-6 shadow-lg backdrop-blur-[3px] sm:px-8">
+              <h1 className="font-display text-2xl font-semibold text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.9)] sm:text-3xl">
+                {t('bookATableAt')}{' '}
+                <span className="font-bold">{restaurant.name}</span>
+              </h1>
+              {restaurant.address && (
+                <p className="mt-2 text-sm text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.88)] sm:text-base">
+                  {restaurant.address}
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
 
+      <div className="mx-auto max-w-lg px-4 py-8 sm:px-6 lg:py-12">
       {/* Stepper */}
-      <div className="mt-10">
+      <div>
         <div className="relative flex justify-between">
           <div className="absolute left-6 right-6 top-5 h-px bg-gray-200" />
           {steps.map((s) => {
@@ -670,6 +687,7 @@ export function ReservationPage() {
             )}
           </div>
         )}
+      </div>
       </div>
     </div>
   );

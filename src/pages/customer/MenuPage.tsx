@@ -155,23 +155,17 @@ export function MenuPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-primary">
-            {t('menu')}
-          </p>
-          <h1 className="mt-3 font-display text-3xl font-bold text-text-primary sm:text-4xl">
-            {t('ourMenu')}
-          </h1>
-          <p className="mt-3 text-sm text-text-secondary">{t('menuSubtitle')}</p>
-        </div>
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <h1 className="pt-5 pb-1 text-center font-display text-lg font-semibold text-text-primary sm:pt-6 sm:text-xl">
+          {t('ourMenu')}
+        </h1>
 
-        <div className="mt-8">
+        <div className="sticky top-16 z-30 -mx-4 border-b border-border/60 bg-gray-50/95 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6">
           <SearchBar
             value={search}
             onChange={setSearch}
             placeholder={t('searchPlaceholder')}
-            className="w-full"
+            className="w-full shadow-sm"
           />
         </div>
 
@@ -184,7 +178,7 @@ export function MenuPage() {
             description={search ? 'Try a different search term' : 'Menu items will appear here soon'}
           />
         ) : (
-          <div className="mt-10 space-y-10">
+          <div className="mt-6 space-y-10 pb-10">
             {grouped.map(({ category, items: catItems }) => (
               <section key={category.id} id={`category-${category.id}`}>
                 <h2 className="border-b border-primary/30 pb-2 font-display text-xl font-semibold text-text-primary sm:text-2xl">

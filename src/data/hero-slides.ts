@@ -34,8 +34,9 @@ export const RESERVATION_TABLE_IMAGES = {
     'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=700&h=500&fit=crop',
 };
 
-/** Book-a-table section background on mobile */
-export const RESERVATION_MOBILE_BG = '/images/daros-reservation-mobile.jpg';
+/** Book-a-table / reservation section background (Daros dining room photo) */
+export const RESERVATION_MOBILE_BG = '/images/daros-reservation-mobile.jpg?v=2';
+export const RESERVATION_BG = RESERVATION_MOBILE_BG;
 
 /** Prefer these dish names for home recommendations */
 export const RECOMMENDED_DISH_NAMES = [

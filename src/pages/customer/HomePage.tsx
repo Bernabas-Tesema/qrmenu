@@ -10,9 +10,8 @@ import {
   ABOUT_COMPANY_HEADING,
   HERO_SLIDE_IMAGES,
   HERO_MOBILE_BANNER,
+  RESERVATION_BG,
   HOTEL_WEBSITE_URL,
-  RESERVATION_MOBILE_BG,
-  RESERVATION_TABLE_IMAGES,
 } from '@/data/hero-slides';
 
 /** Short home-page about blurb (full story is on About page) */
@@ -157,40 +156,34 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Reservation — text overlaid on table image */}
+      {/* Reservation — text overlaid on Daros dining room photo */}
       <section className="relative overflow-hidden">
         <div className="relative min-h-[420px] sm:min-h-[480px]">
           <img
-            src={isMobile ? RESERVATION_MOBILE_BG : RESERVATION_TABLE_IMAGES.base}
+            src={RESERVATION_BG}
             alt=""
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-center"
           />
-          {!isMobile && (
-            <img
-              src={RESERVATION_TABLE_IMAGES.overlay}
-              alt=""
-              className="absolute right-3 top-3 hidden w-[28%] border-4 border-white object-cover shadow-xl sm:block md:right-6 md:top-6 md:w-[22%]"
-            />
-          )}
-          <div className="absolute inset-0 bg-[#1a1510]/65" />
+          {/* Light edge-to-center tint — photo stays visible at the sides */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(13,10,8,0.55)_0%,rgba(13,10,8,0.2)_50%,rgba(13,10,8,0.08)_100%)]" />
           <div className="relative z-10 flex min-h-[420px] items-center justify-center px-5 py-10 text-center sm:min-h-[480px] sm:px-8">
-            <div className="max-w-md">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+            <div className="max-w-md rounded-2xl border border-white/20 bg-black/25 px-6 py-8 shadow-lg backdrop-blur-[3px] sm:px-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary [text-shadow:0_1px_6px_rgba(0,0,0,0.85)]">
                 {t('bookATable')}
               </p>
-              <h2 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
+              <h2 className="mt-2 font-display text-3xl font-bold text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.9)] sm:text-4xl">
                 {t('reservation')}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-white/85 line-clamp-3 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.88)] sm:text-base">
                 {t('reservationIntro')}
               </p>
-              <div className="mt-4 space-y-1.5 text-xs text-white/80 sm:text-sm">
+              <div className="mt-4 space-y-2 text-sm text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.88)] sm:text-base">
                 <p>
-                  <span className="font-semibold text-primary">{t('lunch')}: </span>
+                  <span className="font-bold text-primary">{t('lunch')}: </span>
                   {t('lunchHours')}
                 </p>
                 <p>
-                  <span className="font-semibold text-primary">{t('dinner')}: </span>
+                  <span className="font-bold text-primary">{t('dinner')}: </span>
                   {t('dinnerHours')}
                 </p>
               </div>
