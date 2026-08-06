@@ -142,9 +142,8 @@ export function RestaurantSettingsPage() {
 
           <section className="rounded-2xl border border-border bg-white p-6 shadow-sm space-y-4">
             <h2 className="text-lg font-semibold text-text-primary">Social Media</h2>
-            <Input label="Facebook" {...register('social_links.facebook')} />
             <Input label="Instagram" {...register('social_links.instagram')} />
-            <Input label="WhatsApp" {...register('social_links.whatsapp')} />
+            <Input label="TikTok" {...register('social_links.tiktok')} />
           </section>
 
           <Button type="submit" loading={saving} size="lg">

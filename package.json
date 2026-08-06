@@ -8,7 +8,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "lint": "tsc --noEmit",
-    "setup-admin": "node scripts/set-admin-password.mjs"
+    "setup-admin": "node scripts/set-admin-password.mjs",
+    "setup-storage": "node scripts/setup-storage.mjs",
+    "seed-menu": "npx tsx scripts/seed-full-menu.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.8",

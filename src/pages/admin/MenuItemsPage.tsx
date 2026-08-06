@@ -100,11 +100,16 @@ export function MenuItemsAdminPage() {
   const onSubmit = async (data: MenuItemFormData) => {
     setSaving(true);
     try {
+      const payload = {
+        ...data,
+        image: data.image?.trim() || null,
+        restaurant_id: restaurantId,
+      };
       if (editing) {
-        await updateMenuItem(editing.id, data);
+        await updateMenuItem(editing.id, payload);
         await logActivity(restaurantId, 'Updated', 'menu_item', editing.id, data.name);
       } else {
-        const created = await createMenuItem({ ...data, restaurant_id: restaurantId });
+        const created = await createMenuItem(payload);
         await logActivity(restaurantId, 'Created', 'menu_item', created.id, data.name);
       }
       setModalOpen(false);
@@ -314,11 +319,16 @@ export function MenuItemsAdminPage() {
               {...register('category_id', { required: 'Category is required' })}
             />
           </div>
+          <input type="hidden" {...register('image')} />
           <ImageUpload
             value={imageValue}
-            onChange={(url) => setValue('image', url)}
+            onChange={(url) => setValue('image', url, { shouldDirty: true, shouldValidate: true })}
             folder="menu-items"
           />
+          <p className="text-xs text-text-secondary">
+            Each item gets a photo by name automatically. Upload here to replace it — saved to
+            Supabase when you click Save.
+          </p>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="flex items-center gap-3 rounded-xl border border-border px-4 py-3">
               <input

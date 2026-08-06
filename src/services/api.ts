@@ -13,7 +13,7 @@ import type {
   ContactMessage,
   ContactMessagePayload,
 } from '@/types';
-import { resolveMenuItemImage } from '@/data/menu-images';
+import { resolveMenuItemImage, resolveCategoryImage } from '@/data/menu-images';
 import {
   isDemoMode,
   getDemoRestaurantBySlug,
@@ -130,11 +130,30 @@ function mapRestaurant(row: Record<string, unknown>): Restaurant {
   };
 }
 
-// ─── Categories ───────────────────────────────────────────────
+function mapCategory(row: Record<string, unknown>): Category {
+  const name = row.name as string;
+  const storedImage = row.image as string | null;
+  return {
+    id: row.id as string,
+    restaurant_id: row.restaurant_id as string,
+    name,
+    image: resolveCategoryImage(name, storedImage),
+    display_order: Number(row.display_order ?? 0),
+    status: (row.status as Category['status']) || 'active',
+    created_at: row.created_at as string,
+  };
+}
 
-export async function getCategories(restaurantId: string, activeOnly = false): Promise<Category[]> {
-  if (useLocalData()) return demoGetCategories(restaurantId, activeOnly);
+function isSupabaseMenuConsistent(categories: Category[], items: MenuItem[]): boolean {
+  if (categories.length === 0 || items.length === 0) return false;
+  const categoryIds = new Set(categories.map((category) => category.id));
+  return items.some((item) => categoryIds.has(item.category_id));
+}
 
+async function fetchSupabaseCategories(
+  restaurantId: string,
+  activeOnly: boolean
+): Promise<Category[]> {
   let query = supabase
     .from('categories')
     .select('*')
@@ -144,11 +163,55 @@ export async function getCategories(restaurantId: string, activeOnly = false): P
   if (activeOnly) query = query.eq('status', 'active');
 
   const { data, error } = await query;
-  if (error) return demoGetCategories(restaurantId, activeOnly);
-  const mapped = (data || []).map(mapCategory);
-  // Tables exist but seed not run yet
-  if (mapped.length === 0) return demoGetCategories(restaurantId, activeOnly);
-  return mapped;
+  if (error) throw error;
+  return (data || []).map((row) => mapCategory(row as Record<string, unknown>));
+}
+
+async function fetchSupabaseMenuItems(
+  restaurantId: string,
+  categoryId?: string,
+  availableOnly = false
+): Promise<MenuItem[]> {
+  let query = supabase
+    .from('menu_items')
+    .select('*, category:categories(*)')
+    .eq('restaurant_id', restaurantId)
+    .order('display_order', { ascending: true });
+
+  if (categoryId) query = query.eq('category_id', categoryId);
+  if (availableOnly) query = query.eq('availability', 'available');
+
+  const { data, error } = await query;
+  if (error) throw error;
+  return (data || []).map((row) => mapMenuItem(row as Record<string, unknown>));
+}
+
+function demoMenuItems(
+  restaurantId: string,
+  categoryId?: string,
+  availableOnly = false
+): MenuItem[] {
+  const items = demoGetMenuItems(restaurantId, categoryId);
+  return availableOnly ? items.filter((item) => item.availability === 'available') : items;
+}
+
+// ─── Categories ───────────────────────────────────────────────
+
+export async function getCategories(restaurantId: string, activeOnly = false): Promise<Category[]> {
+  if (useLocalData()) return demoGetCategories(restaurantId, activeOnly);
+
+  try {
+    const categories = await fetchSupabaseCategories(restaurantId, activeOnly);
+    const items = await fetchSupabaseMenuItems(restaurantId, undefined, false);
+
+    if (!isSupabaseMenuConsistent(categories, items)) {
+      return demoGetCategories(restaurantId, activeOnly);
+    }
+
+    return categories;
+  } catch {
+    return demoGetCategories(restaurantId, activeOnly);
+  }
 }
 
 export async function getCategoryById(id: string): Promise<Category | null> {
@@ -202,18 +265,6 @@ export async function reorderCategories(
   await Promise.all(updates);
 }
 
-function mapCategory(row: Record<string, unknown>): Category {
-  return {
-    id: row.id as string,
-    restaurant_id: row.restaurant_id as string,
-    name: row.name as string,
-    image: row.image as string | null,
-    display_order: row.display_order as number,
-    status: row.status as Category['status'],
-    created_at: row.created_at as string,
-  };
-}
-
 // ─── Menu Items ───────────────────────────────────────────────
 
 export async function getMenuItems(
@@ -224,30 +275,21 @@ export async function getMenuItems(
   const availableOnly = options?.availableOnly ?? false;
 
   if (useLocalData()) {
-    const items = demoGetMenuItems(restaurantId, categoryId);
-    return availableOnly ? items.filter((i) => i.availability === 'available') : items;
+    return demoMenuItems(restaurantId, categoryId, availableOnly);
   }
 
-  let query = supabase
-    .from('menu_items')
-    .select('*, category:categories(*)')
-    .eq('restaurant_id', restaurantId)
-    .order('display_order', { ascending: true });
+  try {
+    const categories = await fetchSupabaseCategories(restaurantId, false);
+    const items = await fetchSupabaseMenuItems(restaurantId, categoryId, availableOnly);
 
-  if (categoryId) query = query.eq('category_id', categoryId);
-  if (availableOnly) query = query.eq('availability', 'available');
+    if (!isSupabaseMenuConsistent(categories, items)) {
+      return demoMenuItems(restaurantId, categoryId, availableOnly);
+    }
 
-  const { data, error } = await query;
-  if (error) {
-    const items = demoGetMenuItems(restaurantId, categoryId);
-    return availableOnly ? items.filter((i) => i.availability === 'available') : items;
+    return items;
+  } catch {
+    return demoMenuItems(restaurantId, categoryId, availableOnly);
   }
-  const mapped = (data || []).map(mapMenuItem);
-  if (mapped.length === 0) {
-    const items = demoGetMenuItems(restaurantId, categoryId);
-    return availableOnly ? items.filter((i) => i.availability === 'available') : items;
-  }
-  return mapped;
 }
 
 export async function getMenuItemById(id: string): Promise<MenuItem | null> {
@@ -314,7 +356,15 @@ export async function updateMenuItem(
     .eq('id', id)
     .select('*, category:categories(*)')
     .single();
-  if (error) throw new Error(error.message);
+
+  if (error) {
+    if (/schema cache|could not find the table/i.test(error.message)) {
+      throw new Error(
+        'Database tables are missing. In Supabase SQL Editor run: 001_initial_schema.sql, then 002_rls_policies.sql, then 010_daros_restaurant.sql'
+      );
+    }
+    throw new Error(error.message);
+  }
   return mapMenuItem(data);
 }
 
@@ -351,6 +401,14 @@ function mapMenuItem(row: Record<string, unknown>): MenuItem {
   const name = row.name as string;
   const storedImage = row.image as string | null;
   const category = row.category ? mapCategory(row.category as Record<string, unknown>) : undefined;
+  const availabilityRaw = row.availability;
+  const legacyAvailable = row.available as boolean | undefined;
+  const availability: MenuItem['availability'] =
+    availabilityRaw === 'available' || availabilityRaw === 'unavailable'
+      ? availabilityRaw
+      : legacyAvailable === false
+        ? 'unavailable'
+        : 'available';
 
   return {
     id: row.id as string,
@@ -358,10 +416,10 @@ function mapMenuItem(row: Record<string, unknown>): MenuItem {
     restaurant_id: row.restaurant_id as string,
     name,
     description: row.description as string | null,
-    image: resolveMenuItemImage(name, category_id, storedImage),
+    image: resolveMenuItemImage(name, category_id, storedImage, category?.name),
     price: Number(row.price),
-    availability: row.availability as MenuItem['availability'],
-    display_order: row.display_order as number,
+    availability,
+    display_order: Number(row.display_order ?? 0),
     created_at: row.created_at as string,
     updated_at: row.updated_at as string,
     category,
@@ -461,16 +519,70 @@ export async function logActivity(
 
 // ─── Storage ──────────────────────────────────────────────────
 
+function resolveImageContentType(file: File): string {
+  const normalized = file.type?.toLowerCase();
+  if (normalized && normalized !== 'application/octet-stream') {
+    if (normalized === 'image/jpg' || normalized === 'image/pjpeg') return 'image/jpeg';
+    return normalized;
+  }
+
+  const ext = file.name.split('.').pop()?.toLowerCase();
+  const byExt: Record<string, string> = {
+    jpg: 'image/jpeg',
+    jpeg: 'image/jpeg',
+    png: 'image/png',
+    webp: 'image/webp',
+    gif: 'image/gif',
+  };
+  return byExt[ext || ''] || 'image/jpeg';
+}
+
+function formatStorageError(error: { message: string; statusCode?: string; error?: string }): string {
+  const code = error.statusCode || error.error;
+  const base = error.message || 'Upload failed';
+  if (code) return `${base} (${code})`;
+  return base;
+}
+
 export async function uploadImage(file: File, folder: string): Promise<string> {
-  const ext = file.name.split('.').pop();
-  const fileName = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+
+  if (!session) {
+    throw new Error('You must be signed in to upload images. Sign out and sign in again.');
+  }
+
+  const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
+  const safeExt = ['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(ext) ? ext : 'jpg';
+  const fileName = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2)}.${safeExt}`;
+  const contentType = resolveImageContentType(file);
 
   const { error } = await supabase.storage.from(STORAGE_BUCKET).upload(fileName, file, {
     cacheControl: '3600',
-    upsert: false,
+    upsert: true,
+    contentType,
   });
 
-  if (error) throw new Error(error.message);
+  if (error) {
+    const message = formatStorageError(error);
+    if (message.toLowerCase().includes('bucket not found')) {
+      throw new Error(
+        'Storage bucket "menu-images" is missing. Run: npm run setup-storage from the project folder.'
+      );
+    }
+    if (message.toLowerCase().includes('mime') || message.toLowerCase().includes('invalid')) {
+      throw new Error(
+        `${message}. Use JPG, PNG, or WebP under 5MB, then run supabase/migrations/003_storage.sql in Supabase SQL Editor.`
+      );
+    }
+    if (message.includes('403') || message.toLowerCase().includes('policy')) {
+      throw new Error(
+        'Upload not allowed. Run supabase/migrations/003_storage.sql in Supabase SQL Editor, then sign in again.'
+      );
+    }
+    throw new Error(message);
+  }
 
   const { data } = supabase.storage.from(STORAGE_BUCKET).getPublicUrl(fileName);
   return data.publicUrl;

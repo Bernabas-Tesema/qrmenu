@@ -6,9 +6,10 @@ import { useRestaurant } from '@/contexts/RestaurantContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useCart } from '@/contexts/CartContext';
 import { LanguageSwitch } from '@/components/ui/LanguageSwitch';
+import { DAROS_LOGO } from '@/constants/branding';
 
 export function CustomerNavbar() {
-  const { restaurant, slug } = useRestaurant();
+  const { slug } = useRestaurant();
   const { t } = useLanguage();
   const { count, total } = useCart();
   const location = useLocation();
@@ -47,21 +48,13 @@ export function CustomerNavbar() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to={basePath} className="flex items-center gap-3">
-          {restaurant?.logo ? (
-            <img
-              src={restaurant.logo}
-              alt={restaurant.name}
-              className="h-11 w-11 rounded-full object-contain bg-white ring-2 ring-primary/20"
-            />
-          ) : (
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white font-display font-bold">
-              {restaurant?.name?.charAt(0) || 'D'}
-            </div>
-          )}
-          <span className="hidden font-display text-lg font-semibold text-text-primary sm:block">
-            {restaurant?.name || 'Digital Menu'}
-          </span>
+        <Link to={basePath} className="flex items-center">
+          <img
+            src={DAROS_LOGO}
+            alt="Daros Hotel"
+            className="h-14 w-auto max-w-[160px] object-contain sm:h-16 sm:max-w-[180px]"
+            draggable={false}
+          />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">

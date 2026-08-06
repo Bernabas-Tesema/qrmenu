@@ -135,7 +135,7 @@ const en = {
 
 const am: typeof en = {
   home: 'መነሻ',
-  menu: 'ምናሌ',
+  menu: 'ምን አለ ?',
   categories: 'ምድቦች',
   about: 'ስለ እኛ',
   contact: 'አግኙን',

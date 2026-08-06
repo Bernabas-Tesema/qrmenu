@@ -14,7 +14,7 @@ export function MediaLibraryPage() {
   const refresh = async () => {
     setLoading(true);
     try {
-      const data = await listImages();
+      const data = await listImages('uploads');
       setImages(data);
     } catch {
       setImages([]);

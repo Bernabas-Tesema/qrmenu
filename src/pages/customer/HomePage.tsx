@@ -9,7 +9,9 @@ import {
   ABOUT_COLLAGE_IMAGES,
   ABOUT_COMPANY_HEADING,
   HERO_SLIDE_IMAGES,
+  HERO_MOBILE_BANNER,
   HOTEL_WEBSITE_URL,
+  RESERVATION_MOBILE_BG,
   RESERVATION_TABLE_IMAGES,
 } from '@/data/hero-slides';
 
@@ -61,17 +63,17 @@ export function HomePage() {
   if (!restaurant) return <PageLoader />;
 
   const collageMain = ABOUT_COLLAGE_IMAGES[0];
-  const mobileBanner = slides[0];
+  const mobileBanner = HERO_MOBILE_BANNER;
 
   return (
     <div>
-      {/* Hero — mobile: single first photo; desktop: slideshow */}
+      {/* Hero — mobile: hotel night photo; desktop: slideshow */}
       <section className="relative h-[60vh] min-h-[380px] overflow-hidden bg-[#1a1510] sm:h-[70vh] sm:min-h-[480px]">
         {isMobile ? (
           <img
             src={mobileBanner}
             alt={restaurant.name}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-center"
           />
         ) : (
           slides.map((src, i) => (
@@ -159,15 +161,17 @@ export function HomePage() {
       <section className="relative overflow-hidden">
         <div className="relative min-h-[420px] sm:min-h-[480px]">
           <img
-            src={RESERVATION_TABLE_IMAGES.base}
+            src={isMobile ? RESERVATION_MOBILE_BG : RESERVATION_TABLE_IMAGES.base}
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
           />
-          <img
-            src={RESERVATION_TABLE_IMAGES.overlay}
-            alt=""
-            className="absolute right-3 top-3 hidden w-[28%] border-4 border-white object-cover shadow-xl sm:block md:right-6 md:top-6 md:w-[22%]"
-          />
+          {!isMobile && (
+            <img
+              src={RESERVATION_TABLE_IMAGES.overlay}
+              alt=""
+              className="absolute right-3 top-3 hidden w-[28%] border-4 border-white object-cover shadow-xl sm:block md:right-6 md:top-6 md:w-[22%]"
+            />
+          )}
           <div className="absolute inset-0 bg-[#1a1510]/65" />
           <div className="relative z-10 flex min-h-[420px] items-center justify-center px-5 py-10 text-center sm:min-h-[480px] sm:px-8">
             <div className="max-w-md">

@@ -21,6 +21,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { getCustomerMenuUrl } from '@/components/admin/QrCodePanel';
 import { Badge } from '@/components/ui/Badge';
 import { useReservationNotifications } from '@/hooks';
+import { DAROS_LOGO } from '@/constants/branding';
 
 const navItems = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -49,9 +50,10 @@ export function AdminSidebar() {
     <aside className="flex h-full w-64 flex-col border-r border-border bg-white">
       <div className="flex h-16 items-center gap-3 border-b border-border px-5">
         <img
-          src="/images/daros-logo.png"
-          alt="Daros International Hotel"
-          className="h-10 w-10 rounded-full object-contain bg-white"
+          src={DAROS_LOGO}
+          alt="Daros Hotel"
+          className="h-11 w-auto max-w-[120px] shrink-0 object-contain"
+          draggable={false}
         />
         <div className="min-w-0">
           <p className="text-sm font-semibold text-text-primary truncate">Daros Admin</p>

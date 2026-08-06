@@ -6,26 +6,34 @@ import {
 } from '@/data/item-images';
 
 function isCustomUpload(url: string): boolean {
+  const trimmed = url.trim();
+  if (!trimmed) return false;
   return (
-    url.includes('/storage/') ||
-    (url.startsWith('/images/') && !url.includes('placeholder'))
+    trimmed.includes('/storage/v1/object/') ||
+    trimmed.includes('.supabase.co/storage/') ||
+    (trimmed.startsWith('/images/') && !trimmed.includes('placeholder'))
   );
 }
 
-/** Always resolve fresh — mapped name takes priority over stale stored URLs */
+/** Stored admin upload wins; otherwise use name/category fallbacks */
 export function resolveMenuItemImage(
   name: string,
   categoryId?: string,
-  storedImage?: string | null
+  storedImage?: string | null,
+  categoryName?: string
 ): string {
+  const stored = storedImage?.trim();
+  if (stored && isCustomUpload(stored)) return stored;
+
   const mapped = getMenuItemImageByName(name);
   if (mapped) return mapped;
 
-  if (storedImage && isCustomUpload(storedImage)) return storedImage;
+  if (stored) return stored;
 
-  const categoryName = categoryId ? CATEGORY_ID_TO_NAME[categoryId] : undefined;
-  if (categoryName && CATEGORY_IMAGES[categoryName]) {
-    return CATEGORY_IMAGES[categoryName];
+  const resolvedCategoryName =
+    categoryName || (categoryId ? CATEGORY_ID_TO_NAME[categoryId] : undefined);
+  if (resolvedCategoryName && CATEGORY_IMAGES[resolvedCategoryName]) {
+    return CATEGORY_IMAGES[resolvedCategoryName];
   }
 
   return getGuaranteedFallbackImage(name);

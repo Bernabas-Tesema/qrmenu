@@ -3,6 +3,12 @@ import { Upload, X, Image as ImageIcon } from 'lucide-react';
 import { cn } from '@/utils';
 import { uploadImage } from '@/services/api';
 
+function isImageFile(file: File): boolean {
+  if (file.type.startsWith('image/')) return true;
+  const ext = file.name.split('.').pop()?.toLowerCase();
+  return ['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(ext || '');
+}
+
 interface ImageUploadProps {
   value?: string;
   onChange: (url: string) => void;
@@ -24,8 +30,8 @@ export function ImageUpload({
 
   const handleUpload = useCallback(
     async (file: File) => {
-      if (!file.type.startsWith('image/')) {
-        setError('Please upload an image file');
+      if (!isImageFile(file)) {
+        setError('Please upload an image file (JPG, PNG, or WebP)');
         return;
       }
       if (file.size > 5 * 1024 * 1024) {

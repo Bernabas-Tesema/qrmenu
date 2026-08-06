@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { Lock, Mail } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
+import { isSupabaseConfigured } from '@/lib/supabase';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { DAROS_LOGO } from '@/constants/branding';
 
 interface LoginForm {
   email: string;
@@ -12,15 +14,20 @@ interface LoginForm {
 }
 
 export function AdminLoginPage() {
-  const { signIn, user, isAdmin } = useAuth();
+  const { signIn, user, isAdmin, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
   const { register, handleSubmit, formState: { errors } } = useForm<LoginForm>();
 
-  if (user && isAdmin) {
-    navigate('/', { replace: true });
+  useEffect(() => {
+    if (!authLoading && user && isAdmin) {
+      navigate('/', { replace: true });
+    }
+  }, [authLoading, user, isAdmin, navigate]);
+
+  if (authLoading || (user && isAdmin)) {
     return null;
   }
 
@@ -47,9 +54,10 @@ export function AdminLoginPage() {
       <div className="w-full max-w-md">
         <div className="text-center">
           <img
-            src="/images/daros-logo.png"
-            alt="Daros International Hotel"
-            className="mx-auto h-20 w-20 rounded-full object-contain bg-white shadow-md"
+            src={DAROS_LOGO}
+            alt="Daros Hotel"
+            className="mx-auto h-36 w-auto max-w-[280px] object-contain"
+            draggable={false}
           />
           <h1 className="mt-4 font-display text-2xl font-bold text-text-primary">
             Daros Admin Dashboard
@@ -58,6 +66,16 @@ export function AdminLoginPage() {
             Sign in to manage menu, categories, and restaurant settings
           </p>
         </div>
+
+        {!isSupabaseConfigured() && (
+          <div className="mt-8 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            Supabase is not configured on this server. Add{' '}
+            <code className="rounded bg-amber-100 px-1">VITE_SUPABASE_URL</code> and{' '}
+            <code className="rounded bg-amber-100 px-1">VITE_SUPABASE_ANON_KEY</code> in Vercel
+            (or your <code className="rounded bg-amber-100 px-1">.env</code> file locally), then
+            redeploy.
+          </div>
+        )}
 
         <form
           onSubmit={handleSubmit(onSubmit)}

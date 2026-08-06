@@ -91,7 +91,8 @@ export const MENU_ITEM_IMAGES: Record<string, string> = {
   'Chicken Breast with Mushroom Sauce': foodish('butter-chicken', 'Chicken Breast with Mushroom Sauce'),
   'Whole Roasted Chicken': foodish('butter-chicken', 'Whole Roasted Chicken'),
   'Daros Special Mixed Grill': foodish('biryani', 'Daros Special Mixed Grill'),
-  'Chicken Cordon Bleu': pFromPool(PEXELS.chicken, 'Chicken Cordon Bleu'),
+  'Chicken Golden Blue': foodish('butter-chicken', 'Chicken Golden Blue'),
+  'Chicken Cordon Bleu': foodish('butter-chicken', 'Chicken Golden Blue'),
 
   // ── Fish Corner ──
   'Fish Goulash': pFromPool(PEXELS.fish, 'Fish Goulash'),

@@ -8,7 +8,7 @@ export const SOBANA_RESTAURANT: Restaurant = {
   id: SOBANA_RESTAURANT_ID,
   slug: 'daros-hotel',
   name: 'Daros Hotel Service PLC',
-  logo: '/images/daros-logo.png',
+  logo: '/images/daros-logo.png?v=3',
   banner: '/images/daros-banner.jpg',
   description:
     'Welcome to Daros Hotel Arba Minch — enjoy our full restaurant menu featuring traditional Ethiopian dishes, international cuisine, fresh seafood, pizza, pasta, and premium beverages.',
@@ -27,11 +27,8 @@ export const SOBANA_RESTAURANT: Restaurant = {
     sunday: '7:00 AM - 11:00 PM',
   },
   social_links: {
-    facebook: 'https://www.facebook.com/daroshotel',
-    instagram: 'https://www.instagram.com/daroshotel',
-    tiktok: 'https://www.tiktok.com/@daroshotel',
-    whatsapp: 'https://wa.me/251912549009',
-    youtube: 'https://www.youtube.com/@daroshotel',
+    instagram: 'https://www.instagram.com/darosinternational?igsh=NGo5M2NzOHIzZnNo',
+    tiktok: 'https://www.tiktok.com/@daros.internationalhotel?_r=1&_t=ZS-98er6BSSoz4',
   },
   google_maps_url: 'https://maps.google.com/?q=Daros+International+Hotel+Arba+Minch',
   created_at: new Date().toISOString(),
@@ -179,7 +176,7 @@ const CHICKEN: MenuSeed[] = [
   { name: 'Chicken Breast with Mushroom Sauce', price: 870, description: 'Chicken breast, butter, milk, onion, garlic, mushroom' },
   { name: 'Whole Roasted Chicken', price: 3400, description: 'Full chicken meat, butter, milk, rice, mixed vegetable, garlic, onion' },
   { name: 'Daros Special Mixed Grill', price: 1290, description: 'Chicken meat, fish, butter, milk, onion, garlic, rice, mixed vegetable' },
-  { name: 'Chicken Cordon Bleu', price: 1600, description: '2 chicken breast, cheese, garlic, onion, rice, cooked vegetable' },
+  { name: 'Chicken Golden Blue', price: 1600, description: '2 chicken breast, cheese, garlic, onion, rice, cooked vegetable' },
 ];
 
 const FISH: MenuSeed[] = [

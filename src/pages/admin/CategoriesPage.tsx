@@ -55,11 +55,12 @@ export function CategoriesAdminPage() {
   const onSubmit = async (data: CategoryFormData) => {
     setSaving(true);
     try {
+      const payload = { ...data, image: data.image?.trim() || null };
       if (editing) {
-        await updateCategory(editing.id, data);
+        await updateCategory(editing.id, payload);
         await logActivity(restaurantId, 'Updated', 'category', editing.id, data.name);
       } else {
-        const created = await createCategory({ ...data, restaurant_id: restaurantId });
+        const created = await createCategory({ ...payload, restaurant_id: restaurantId });
         await logActivity(restaurantId, 'Created', 'category', created.id, data.name);
       }
       setModalOpen(false);
@@ -141,9 +142,10 @@ export function CategoriesAdminPage() {
             error={errors.name?.message}
             {...register('name', { required: 'Name is required' })}
           />
+          <input type="hidden" {...register('image')} />
           <ImageUpload
             value={imageValue}
-            onChange={(url) => setValue('image', url)}
+            onChange={(url) => setValue('image', url, { shouldDirty: true, shouldValidate: true })}
             folder="categories"
           />
           <Input

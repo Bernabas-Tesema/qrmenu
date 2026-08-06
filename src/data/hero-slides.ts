@@ -1,4 +1,4 @@
-/** Hero slideshow images — rotates every second for a video-like banner */
+/** Hero slideshow images — rotates every second for a video-like banner (desktop) */
 export const HERO_SLIDE_IMAGES = [
   '/images/daros-banner.jpg',
   'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&h=900&fit=crop',
@@ -7,6 +7,9 @@ export const HERO_SLIDE_IMAGES = [
   'https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1600&h=900&fit=crop',
   'https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1600&h=900&fit=crop',
 ];
+
+/** Fixed hero banner on mobile (portrait hotel photo) */
+export const HERO_MOBILE_BANNER = '/images/daros-banner-mobile.jpg';
 
 export const FOOTER_BG_IMAGE =
   'https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1600&h=900&fit=crop';
@@ -30,6 +33,9 @@ export const RESERVATION_TABLE_IMAGES = {
   overlay:
     'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=700&h=500&fit=crop',
 };
+
+/** Book-a-table section background on mobile */
+export const RESERVATION_MOBILE_BG = '/images/daros-reservation-mobile.jpg';
 
 /** Prefer these dish names for home recommendations */
 export const RECOMMENDED_DISH_NAMES = [
