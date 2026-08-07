@@ -9,13 +9,8 @@ import { PageLoader } from '@/components/ui/Loading';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Badge } from '@/components/ui/Badge';
 import { formatPrice, parseIngredients } from '@/utils';
-import { resolveMenuItemImage } from '@/data/menu-images';
-import {
-  getMenuItemImageByName,
-  CATEGORY_ID_TO_NAME,
-  CATEGORY_IMAGES,
-  PLACEHOLDER_IMAGE,
-} from '@/data/item-images';
+import { displayMenuItemImage, menuItemImageErrorFallback } from '@/utils/menu-image';
+import { PLACEHOLDER_IMAGE } from '@/data/item-images';
 import type { MenuItem } from '@/types';
 
 function MenuListItem({
@@ -32,27 +27,14 @@ function MenuListItem({
   const isUnavailable = item.availability === 'unavailable';
   const ingredients = parseIngredients(item.description);
   const preview = ingredients.slice(0, 4).join(', ');
-  const [imgSrc, setImgSrc] = useState(() =>
-    resolveMenuItemImage(item.name, item.category_id, item.image)
-  );
+  const [imgSrc, setImgSrc] = useState(() => displayMenuItemImage(item));
   const [fallbackAttempt, setFallbackAttempt] = useState(0);
 
   const handleImgError = () => {
     const next = fallbackAttempt + 1;
     setFallbackAttempt(next);
-    if (next === 1) {
-      setImgSrc(
-        getMenuItemImageByName(item.name) ||
-          resolveMenuItemImage(item.name, item.category_id, null)
-      );
-      return;
-    }
-    const cat = CATEGORY_ID_TO_NAME[item.category_id];
-    if (next === 2 && cat && CATEGORY_IMAGES[cat]) {
-      setImgSrc(CATEGORY_IMAGES[cat]);
-      return;
-    }
-    setImgSrc(PLACEHOLDER_IMAGE);
+    const fallback = menuItemImageErrorFallback(item, next);
+    if (fallback) setImgSrc(fallback);
   };
 
   return (

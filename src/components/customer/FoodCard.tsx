@@ -1,15 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { cn, formatPrice, parseIngredients } from '@/utils';
-import {
-  resolveMenuItemImage,
-} from '@/data/menu-images';
-import {
-  getMenuItemImageByName,
-  CATEGORY_ID_TO_NAME,
-  CATEGORY_IMAGES,
-  PLACEHOLDER_IMAGE,
-} from '@/data/item-images';
+import { displayMenuItemImage, menuItemImageErrorFallback } from '@/utils/menu-image';
+import { PLACEHOLDER_IMAGE } from '@/data/item-images';
 import type { MenuItem } from '@/types';
 import { Badge } from '@/components/ui/Badge';
 import { useRestaurant } from '@/contexts/RestaurantContext';
@@ -20,11 +13,8 @@ interface FoodCardProps {
   style?: React.CSSProperties;
 }
 
-function getFallbackChain(name: string, categoryId: string, attempt: number): string {
-  if (attempt === 0) return getMenuItemImageByName(name) || resolveMenuItemImage(name, categoryId, null);
-  const cat = CATEGORY_ID_TO_NAME[categoryId];
-  if (attempt === 1 && cat && CATEGORY_IMAGES[cat]) return CATEGORY_IMAGES[cat];
-  return PLACEHOLDER_IMAGE;
+function getFallbackChain(item: MenuItem, attempt: number): string {
+  return menuItemImageErrorFallback(item, attempt) ?? PLACEHOLDER_IMAGE;
 }
 
 export function FoodCard({ item, className, style }: FoodCardProps) {
@@ -32,15 +22,13 @@ export function FoodCard({ item, className, style }: FoodCardProps) {
   const isUnavailable = item.availability === 'unavailable';
   const ingredients = parseIngredients(item.description);
   const preview = ingredients.slice(0, 3).join(', ');
-  const [imgSrc, setImgSrc] = useState(() =>
-    resolveMenuItemImage(item.name, item.category_id, item.image)
-  );
+  const [imgSrc, setImgSrc] = useState(() => displayMenuItemImage(item));
   const [fallbackAttempt, setFallbackAttempt] = useState(0);
 
   const handleImgError = () => {
     const next = fallbackAttempt + 1;
     setFallbackAttempt(next);
-    setImgSrc(getFallbackChain(item.name, item.category_id, next));
+    setImgSrc(getFallbackChain(item, next));
   };
 
   return (

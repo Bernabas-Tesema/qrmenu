@@ -23,6 +23,7 @@ import {
 } from '@/services/api';
 import { StarRating } from '@/components/ui/StarRating';
 import { formatPrice } from '@/utils';
+import { displayMenuItemImage } from '@/utils/menu-image';
 import type { MenuItem, MenuItemFormData } from '@/types';
 
 export function MenuItemsAdminPage() {
@@ -240,7 +241,7 @@ export function MenuItemsAdminPage() {
                               <div className="flex items-center gap-3">
                                 {item.image && (
                                   <img
-                                    src={item.image}
+                                    src={displayMenuItemImage(item)}
                                     alt=""
                                     className="h-10 w-10 rounded-lg object-cover"
                                   />

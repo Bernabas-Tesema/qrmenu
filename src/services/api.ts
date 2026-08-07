@@ -13,7 +13,7 @@ import type {
   ContactMessage,
   ContactMessagePayload,
 } from '@/types';
-import { resolveMenuItemImage, resolveCategoryImage } from '@/data/menu-images';
+import { resolveCategoryImage } from '@/data/menu-images';
 import {
   isDemoMode,
   getDemoRestaurantBySlug,
@@ -416,7 +416,7 @@ function mapMenuItem(row: Record<string, unknown>): MenuItem {
     restaurant_id: row.restaurant_id as string,
     name,
     description: row.description as string | null,
-    image: resolveMenuItemImage(name, category_id, storedImage, category?.name),
+    image: storedImage ?? null,
     price: Number(row.price),
     availability,
     display_order: Number(row.display_order ?? 0),

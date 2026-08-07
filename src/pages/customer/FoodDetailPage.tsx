@@ -12,13 +12,8 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { StarRating } from '@/components/ui/StarRating';
 import { formatPrice, parseIngredients, isPricingDescription } from '@/utils';
-import { resolveMenuItemImage } from '@/data/menu-images';
-import {
-  getMenuItemImageByName,
-  CATEGORY_ID_TO_NAME,
-  CATEGORY_IMAGES,
-  PLACEHOLDER_IMAGE,
-} from '@/data/item-images';
+import { displayMenuItemImage, menuItemImageErrorFallback } from '@/utils/menu-image';
+import { PLACEHOLDER_IMAGE } from '@/data/item-images';
 import type { MenuItem } from '@/types';
 
 export function FoodDetailPage() {
@@ -44,7 +39,7 @@ export function FoodDetailPage() {
       if (data) {
         const rel = await getRelatedMenuItems(data.id, data.category_id);
         setRelated(rel);
-        setImgSrc(resolveMenuItemImage(data.name, data.category_id, data.image));
+        setImgSrc(displayMenuItemImage(data));
         setFallbackAttempt(0);
       } else {
         setRelated([]);
@@ -57,7 +52,7 @@ export function FoodDetailPage() {
 
   useEffect(() => {
     if (!item) return;
-    setImgSrc(resolveMenuItemImage(item.name, item.category_id, item.image));
+    setImgSrc(displayMenuItemImage(item));
     setFallbackAttempt(0);
   }, [item]);
 
@@ -65,19 +60,8 @@ export function FoodDetailPage() {
     if (!item) return;
     const next = fallbackAttempt + 1;
     setFallbackAttempt(next);
-    if (next === 1) {
-      const mapped = getMenuItemImageByName(item.name);
-      if (mapped) {
-        setImgSrc(mapped);
-        return;
-      }
-    }
-    const cat = CATEGORY_ID_TO_NAME[item.category_id];
-    if (next <= 2 && cat && CATEGORY_IMAGES[cat]) {
-      setImgSrc(CATEGORY_IMAGES[cat]);
-      return;
-    }
-    setImgSrc(PLACEHOLDER_IMAGE);
+    const fallback = menuItemImageErrorFallback(item, next);
+    if (fallback) setImgSrc(fallback);
   };
 
   if (loading) return <PageLoader text={t('loading')} />;

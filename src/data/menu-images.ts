@@ -4,6 +4,7 @@ import {
   CATEGORY_ID_TO_NAME,
   getGuaranteedFallbackImage,
 } from '@/data/item-images';
+import type { MenuItem } from '@/types';
 
 function isCustomUpload(url: string): boolean {
   const trimmed = url.trim();
@@ -11,7 +12,26 @@ function isCustomUpload(url: string): boolean {
   return (
     trimmed.includes('/storage/v1/object/') ||
     trimmed.includes('.supabase.co/storage/') ||
+    trimmed.includes('/menu-images/') ||
     (trimmed.startsWith('/images/') && !trimmed.includes('placeholder'))
+  );
+}
+
+export function isAdminUploadedImage(url?: string | null): boolean {
+  return Boolean(url && isCustomUpload(url));
+}
+
+/** Pick the image URL to show customers (admin upload always wins) */
+export function getMenuItemDisplayImage(
+  item: Pick<MenuItem, 'name' | 'category_id' | 'image'> & {
+    category?: { name: string } | null;
+  }
+): string {
+  return resolveMenuItemImage(
+    item.name,
+    item.category_id,
+    item.image,
+    item.category?.name
   );
 }
 
