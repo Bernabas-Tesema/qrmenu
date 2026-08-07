@@ -10,7 +10,6 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Badge } from '@/components/ui/Badge';
 import { formatPrice, parseIngredients } from '@/utils';
 import { displayMenuItemImage, menuItemImageErrorFallback } from '@/utils/menu-image';
-import { PLACEHOLDER_IMAGE } from '@/data/item-images';
 import type { MenuItem } from '@/types';
 
 function MenuListItem({
