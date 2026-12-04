@@ -1,0 +1,1750 @@
+{
+  "restaurant": {
+    "slug": "daros-hotel",
+    "name": "Daros Hotel Service PLC",
+    "logo": "/images/daros-logo.png?v=3",
+    "banner": "/images/daros-banner.jpg",
+    "description": "Welcome to Daros Hotel Arba Minch — enjoy our full restaurant menu featuring traditional Ethiopian dishes, international cuisine, fresh seafood, pizza, pasta, and premium beverages.",
+    "phone": "+251 912 549 009",
+    "email": "info@daroshotel.et",
+    "address": "Arba Minch, Ethiopia",
+    "welcome_message": "We serve traditional Ethiopian dishes, international cuisine, fresh seafood, pizza, pasta, and premium beverages with locally inspired hospitality. Come and indulge your senses",
+    "opening_hours": {
+      "monday": "6:00 AM - 11:00 PM",
+      "tuesday": "6:00 AM - 11:00 PM",
+      "wednesday": "6:00 AM - 11:00 PM",
+      "thursday": "6:00 AM - 11:00 PM",
+      "friday": "6:00 AM - 12:00 AM",
+      "saturday": "6:00 AM - 12:00 AM",
+      "sunday": "7:00 AM - 11:00 PM"
+    },
+    "social_links": {
+      "instagram": "https://www.instagram.com/darosinternational?igsh=NGo5M2NzOHIzZnNo",
+      "tiktok": "https://www.tiktok.com/@daros.internationalhotel?_r=1&_t=ZS-98er6BSSoz4"
+    },
+    "google_maps_url": "https://maps.google.com/?q=Daros+International+Hotel+Arba+Minch",
+    "name_am": "ዳሮስ ሆቴል",
+    "welcome_message_am": "ባህላዊ የኢትዮጵያ ምግቦችን፣ ዓለም አቀፍ ምግቦችን፣ ትኩስ ዓሳ፣ ፒዛ፣ ፓስታ እና ምርጥ መጠጦችን በአካባቢያዊ መስተንግዶ እናቀርባለን። ይምጡና ይደሰቱ።"
+  },
+  "categories": [
+    {
+      "key": "cat-breakfast",
+      "name": "Breakfast",
+      "name_am": "ቁርስ",
+      "image": "https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "display_order": 1
+    },
+    {
+      "key": "cat-soup",
+      "name": "Soup",
+      "name_am": "ሾርባ",
+      "image": "https://images.pexels.com/photos/539451/pexels-photo-539451.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "display_order": 2
+    },
+    {
+      "key": "cat-salad",
+      "name": "Salad",
+      "name_am": "ሰላጣ",
+      "image": "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "display_order": 3
+    },
+    {
+      "key": "cat-chicken",
+      "name": "Chicken Corner",
+      "name_am": "የዶሮ ኮርነር",
+      "image": "https://foodish-api.com/images/butter-chicken/butter-chicken3.jpg",
+      "display_order": 4
+    },
+    {
+      "key": "cat-fish",
+      "name": "Fish Corner",
+      "name_am": "የዓሳ ኮርነር",
+      "image": "https://images.pexels.com/photos/725991/pexels-photo-725991.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "display_order": 5
+    },
+    {
+      "key": "cat-beef",
+      "name": "Beef Corner",
+      "name_am": "የበሬ ኮርነር",
+      "image": "https://images.pexels.com/photos/769289/pexels-photo-769289.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "display_order": 6
+    },
+    {
+      "key": "cat-pasta",
+      "name": "Pasta Corner",
+      "name_am": "ፓስታ ኮርነር",
+      "image": "https://foodish-api.com/images/pasta/pasta10.jpg",
+      "display_order": 7
+    },
+    {
+      "key": "cat-pizza",
+      "name": "Pizza Corner",
+      "name_am": "ፒዛ ኮርነር",
+      "image": "https://foodish-api.com/images/pizza/pizza12.jpg",
+      "display_order": 8
+    },
+    {
+      "key": "cat-traditional",
+      "name": "Traditional Dish",
+      "name_am": "ባህላዊ ምግብ",
+      "image": "https://foodish-api.com/images/biryani/biryani1.jpg",
+      "display_order": 9
+    },
+    {
+      "key": "cat-snack",
+      "name": "Snack and Sandwich",
+      "name_am": "ስናክ እና ሳንድዊች",
+      "image": "https://foodish-api.com/images/burger/burger8.jpg",
+      "display_order": 10
+    },
+    {
+      "key": "cat-dessert",
+      "name": "Dessert",
+      "name_am": "ጣፋጭ",
+      "image": "https://foodish-api.com/images/dessert/dessert13.jpg",
+      "display_order": 11
+    },
+    {
+      "key": "cat-extra",
+      "name": "Extra Topping",
+      "name_am": "ተጨማሪ",
+      "image": "https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "display_order": 12
+    },
+    {
+      "key": "cat-juice",
+      "name": "Juice",
+      "name_am": "ጭማቂ",
+      "image": "https://images.pexels.com/photos/158053/pexels-photo-158053.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "display_order": 13
+    },
+    {
+      "key": "cat-special-smoothie",
+      "name": "Special Smoothie",
+      "name_am": "ልዩ ስሙዚ",
+      "image": "https://images.pexels.com/photos/1346347/pexels-photo-1346347.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "display_order": 14
+    },
+    {
+      "key": "cat-hot-beverages",
+      "name": "Hot Beverages",
+      "name_am": "ሞቃት መጠጦች",
+      "image": "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "display_order": 15
+    },
+    {
+      "key": "cat-beverages-beers",
+      "name": "Beverages & Beers",
+      "name_am": "መጠጦች እና ቢራ",
+      "image": "https://images.pexels.com/photos/1267328/pexels-photo-1267328.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "display_order": 16
+    },
+    {
+      "key": "cat-vodka",
+      "name": "Vodka",
+      "name_am": "ቮድካ",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "display_order": 17
+    },
+    {
+      "key": "cat-wine",
+      "name": "Wine",
+      "name_am": "ወይን",
+      "image": "https://images.pexels.com/photos/1283219/pexels-photo-1283219.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "display_order": 18
+    },
+    {
+      "key": "cat-whisky",
+      "name": "Whisky",
+      "name_am": "ዊስኪ",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "display_order": 19
+    }
+  ],
+  "items": [
+    {
+      "category": "cat-breakfast",
+      "name": "Oats",
+      "description": "Milk, honey or syrup",
+      "image": "https://images.pexels.com/photos/543730/pexels-photo-543730.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 300,
+      "display_order": 1,
+      "name_am": "ኦትስ"
+    },
+    {
+      "category": "cat-breakfast",
+      "name": "Plain Omelette",
+      "description": "Egg, tomato, chili, onion, sauce",
+      "image": "https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 450,
+      "display_order": 2,
+      "name_am": "ተራ ኦምሌት"
+    },
+    {
+      "category": "cat-breakfast",
+      "name": "Fasting Firfir",
+      "description": "Tomato, chili, onion, sauce, bread, cheese",
+      "image": "https://images.pexels.com/photos/793746/pexels-photo-793746.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 300,
+      "display_order": 3,
+      "name_am": "የጾም ፍርፍር"
+    },
+    {
+      "category": "cat-breakfast",
+      "name": "French Toast",
+      "description": "Egg, milk, butter",
+      "image": "https://images.pexels.com/photos/9733165/pexels-photo-9733165.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 430,
+      "display_order": 4,
+      "name_am": "ፍሬንች ቶስት"
+    },
+    {
+      "category": "cat-breakfast",
+      "name": "Avocado Toast",
+      "description": "Toast bread, avocado",
+      "image": "https://images.pexels.com/photos/1525353/pexels-photo-1525353.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 350,
+      "display_order": 5,
+      "name_am": "አቮካዶ ቶስት"
+    },
+    {
+      "category": "cat-breakfast",
+      "name": "Special Full",
+      "description": "Smashed beans, eggs, diced onion, tomato, chili, yogurt, minced beef served with bread",
+      "image": "https://images.pexels.com/photos/769969/pexels-photo-769969.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 400,
+      "display_order": 6,
+      "name_am": "ስፔሻል ፉል"
+    },
+    {
+      "category": "cat-breakfast",
+      "name": "Normal Full",
+      "description": "Smashed beans, diced onion, tomato, chili served with bread",
+      "image": "https://images.pexels.com/photos/793746/pexels-photo-793746.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 350,
+      "display_order": 7,
+      "name_am": "ኖርማል ፉል"
+    },
+    {
+      "category": "cat-breakfast",
+      "name": "Fettira Normal",
+      "description": null,
+      "image": "https://images.pexels.com/photos/793746/pexels-photo-793746.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 400,
+      "display_order": 8,
+      "name_am": "ፈጢራ ኖርማል"
+    },
+    {
+      "category": "cat-breakfast",
+      "name": "Fettira Special",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1775043/pexels-photo-1775043.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 450,
+      "display_order": 9,
+      "name_am": "ፈጢራ ስፔሻል"
+    },
+    {
+      "category": "cat-breakfast",
+      "name": "Pancake",
+      "description": null,
+      "image": "https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 400,
+      "display_order": 10,
+      "name_am": "ፓንኬክ"
+    },
+    {
+      "category": "cat-breakfast",
+      "name": "Special Omelette",
+      "description": null,
+      "image": "https://images.pexels.com/photos/769969/pexels-photo-769969.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 450,
+      "display_order": 11,
+      "name_am": "ስፔሻል ኦምሌት"
+    },
+    {
+      "category": "cat-breakfast",
+      "name": "Quanta Firfir",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1049626/pexels-photo-1049626.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 650,
+      "display_order": 12,
+      "name_am": "ቋንጣ ፍርፍር"
+    },
+    {
+      "category": "cat-breakfast",
+      "name": "Tibs Firfir",
+      "description": null,
+      "image": "https://foodish-api.com/images/butter-chicken/butter-chicken6.jpg",
+      "price": 650,
+      "display_order": 13,
+      "name_am": "ጥብስ ፍርፍር"
+    },
+    {
+      "category": "cat-breakfast",
+      "name": "Normal Chechebsa",
+      "description": null,
+      "image": "https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 400,
+      "display_order": 14,
+      "name_am": "ኖርማል ጨጨብሳ"
+    },
+    {
+      "category": "cat-breakfast",
+      "name": "Special Chechebsa",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1049626/pexels-photo-1049626.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 450,
+      "display_order": 15,
+      "name_am": "ስፔሻል ጨጨብሳ"
+    },
+    {
+      "category": "cat-breakfast",
+      "name": "Bulla Firfir",
+      "description": null,
+      "image": "https://images.pexels.com/photos/793746/pexels-photo-793746.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 350,
+      "display_order": 16,
+      "name_am": "ቡላ ፍርፍር"
+    },
+    {
+      "category": "cat-breakfast",
+      "name": "Dullet",
+      "description": null,
+      "image": "https://foodish-api.com/images/butter-chicken/butter-chicken4.jpg",
+      "price": 500,
+      "display_order": 17,
+      "name_am": "ዱለት"
+    },
+    {
+      "category": "cat-breakfast",
+      "name": "Bulla Genfo with Butter",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1525353/pexels-photo-1525353.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 450,
+      "display_order": 18,
+      "name_am": "ቡላ ገንፎ በቅቤ"
+    },
+    {
+      "category": "cat-soup",
+      "name": "Chicken Cream Soup",
+      "description": null,
+      "image": "https://images.pexels.com/photos/539451/pexels-photo-539451.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 400,
+      "display_order": 1,
+      "name_am": "የዶሮ ክሬም ሾርባ"
+    },
+    {
+      "category": "cat-soup",
+      "name": "Vegetable Soup",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1647163/pexels-photo-1647163.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 240,
+      "display_order": 2,
+      "name_am": "የአትክልት ሾርባ"
+    },
+    {
+      "category": "cat-soup",
+      "name": "Mushroom Cream Soup",
+      "description": null,
+      "image": "https://images.pexels.com/photos/725991/pexels-photo-725991.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 300,
+      "display_order": 3,
+      "name_am": "የእንጉዳይ ክሬም ሾርባ"
+    },
+    {
+      "category": "cat-soup",
+      "name": "Haleko/Moringa Soup",
+      "description": null,
+      "image": "https://images.pexels.com/photos/725991/pexels-photo-725991.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 250,
+      "display_order": 4,
+      "name_am": "የሃሌኮ (ሞሪንጋ) ሾርባ"
+    },
+    {
+      "category": "cat-soup",
+      "name": "Haleko/Moringa Cream Soup",
+      "description": null,
+      "image": "https://images.pexels.com/photos/842571/pexels-photo-842571.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 300,
+      "display_order": 5,
+      "name_am": "የሃሌኮ (ሞሪንጋ) ክሬም ሾርባ"
+    },
+    {
+      "category": "cat-soup",
+      "name": "Fish Soup",
+      "description": null,
+      "image": "https://images.pexels.com/photos/725991/pexels-photo-725991.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 300,
+      "display_order": 6,
+      "name_am": "የዓሳ ሾርባ"
+    },
+    {
+      "category": "cat-soup",
+      "name": "Minestrone Soup",
+      "description": null,
+      "image": "https://images.pexels.com/photos/842571/pexels-photo-842571.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 290,
+      "display_order": 7,
+      "name_am": "ሚኔስትሮኒ ሾርባ"
+    },
+    {
+      "category": "cat-soup",
+      "name": "Lentil Soup",
+      "description": null,
+      "image": "https://images.pexels.com/photos/725991/pexels-photo-725991.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 280,
+      "display_order": 8,
+      "name_am": "የምስር ሾርባ"
+    },
+    {
+      "category": "cat-soup",
+      "name": "Tomato Soup",
+      "description": null,
+      "image": "https://images.pexels.com/photos/725991/pexels-photo-725991.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 250,
+      "display_order": 9,
+      "name_am": "የቲማቲም ሾርባ"
+    },
+    {
+      "category": "cat-salad",
+      "name": "Daros Special Salad",
+      "description": "Meat, chicken meat, onion, chili, garlic, mustard",
+      "image": "https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 590,
+      "display_order": 1,
+      "name_am": "ዳሮስ ስፔሻል ሰላጣ"
+    },
+    {
+      "category": "cat-salad",
+      "name": "Chicken Salad",
+      "description": "Chicken meat, onion, chili, mustard",
+      "image": "https://images.pexels.com/photos/842571/pexels-photo-842571.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 450,
+      "display_order": 2,
+      "name_am": "የዶሮ ሰላጣ"
+    },
+    {
+      "category": "cat-salad",
+      "name": "Avocado Salad",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1525353/pexels-photo-1525353.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 340,
+      "display_order": 3,
+      "name_am": "የአቮካዶ ሰላጣ"
+    },
+    {
+      "category": "cat-salad",
+      "name": "Tuna Salad",
+      "description": "Tuna, onion, chili, garlic, tomato",
+      "image": "https://images.pexels.com/photos/1525353/pexels-photo-1525353.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 500,
+      "display_order": 4,
+      "name_am": "የቱና ሰላጣ"
+    },
+    {
+      "category": "cat-salad",
+      "name": "Mixed Salad",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 380,
+      "display_order": 5,
+      "name_am": "ሚክስድ ሰላጣ"
+    },
+    {
+      "category": "cat-salad",
+      "name": "Russian Salad",
+      "description": "Meat, egg, potato, onion, chili, mayonnaise",
+      "image": "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 500,
+      "display_order": 6,
+      "name_am": "ራሽያን ሰላጣ"
+    },
+    {
+      "category": "cat-salad",
+      "name": "Tomato Salad",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 300,
+      "display_order": 7,
+      "name_am": "የቲማቲም ሰላጣ"
+    },
+    {
+      "category": "cat-chicken",
+      "name": "Grilled Chicken Breast",
+      "description": "Chicken breast, pepper, onion, garlic, rice, mixed vegetable",
+      "image": "https://foodish-api.com/images/butter-chicken/butter-chicken14.jpg",
+      "price": 900,
+      "display_order": 1,
+      "name_am": "የተጠበሰ የዶሮ ፍርምባ"
+    },
+    {
+      "category": "cat-chicken",
+      "name": "Fried Chicken Leg",
+      "description": "Chicken leg, onion, garlic, rice, mixed vegetable",
+      "image": "https://foodish-api.com/images/butter-chicken/butter-chicken15.jpg",
+      "price": 890,
+      "display_order": 2,
+      "name_am": "የተጠበሰ የዶሮ እግር"
+    },
+    {
+      "category": "cat-chicken",
+      "name": "Half Roasted Chicken",
+      "description": "Half chicken meat, onion, garlic, butter, mixed vegetable",
+      "image": "https://foodish-api.com/images/butter-chicken/butter-chicken11.jpg",
+      "price": 1600,
+      "display_order": 3,
+      "name_am": "ግማሽ የተጠበሰ ዶሮ"
+    },
+    {
+      "category": "cat-chicken",
+      "name": "Stir Fried Chicken",
+      "description": "Chicken meat, egg, onion, garlic, rice, mixed vegetable",
+      "image": "https://foodish-api.com/images/butter-chicken/butter-chicken8.jpg",
+      "price": 650,
+      "display_order": 4,
+      "name_am": "ስተር ፍራይድ ዶሮ"
+    },
+    {
+      "category": "cat-chicken",
+      "name": "Chicken Curry",
+      "description": "Chicken meat, onion, garlic, pepper, butter, milk, mixed vegetable, rice",
+      "image": "https://foodish-api.com/images/butter-chicken/butter-chicken3.jpg",
+      "price": 890,
+      "display_order": 5,
+      "name_am": "የዶሮ ካሪ"
+    },
+    {
+      "category": "cat-chicken",
+      "name": "Chicken Breast with Mushroom Sauce",
+      "description": "Chicken breast, butter, milk, onion, garlic, mushroom",
+      "image": "https://foodish-api.com/images/butter-chicken/butter-chicken14.jpg",
+      "price": 870,
+      "display_order": 6,
+      "name_am": ""
+    },
+    {
+      "category": "cat-chicken",
+      "name": "Whole Roasted Chicken",
+      "description": "Full chicken meat, butter, milk, rice, mixed vegetable, garlic, onion",
+      "image": "https://foodish-api.com/images/butter-chicken/butter-chicken13.jpg",
+      "price": 3400,
+      "display_order": 7,
+      "name_am": "ሙሉ የተጠበሰ ዶሮ"
+    },
+    {
+      "category": "cat-chicken",
+      "name": "Daros Special Mixed Grill",
+      "description": "Chicken meat, fish, butter, milk, onion, garlic, rice, mixed vegetable",
+      "image": "https://foodish-api.com/images/biryani/biryani14.jpg",
+      "price": 1290,
+      "display_order": 8,
+      "name_am": ""
+    },
+    {
+      "category": "cat-chicken",
+      "name": "Chicken Golden Blue",
+      "description": "2 chicken breast, cheese, garlic, onion, rice, cooked vegetable",
+      "image": "https://foodish-api.com/images/butter-chicken/butter-chicken7.jpg",
+      "price": 1600,
+      "display_order": 9,
+      "name_am": ""
+    },
+    {
+      "category": "cat-fish",
+      "name": "Fish Goulash",
+      "description": "Fish, tomato, garlic, onion, green pepper, rice",
+      "image": "https://images.pexels.com/photos/725991/pexels-photo-725991.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 750,
+      "display_order": 1,
+      "name_am": "የዓሳ ጉላሽ"
+    },
+    {
+      "category": "cat-fish",
+      "name": "Fish Cutlet",
+      "description": "Fish, onion, garlic, rice, cooked vegetable",
+      "image": "https://images.pexels.com/photos/842571/pexels-photo-842571.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 800,
+      "display_order": 2,
+      "name_am": "የዓሳ ኮተሌት"
+    },
+    {
+      "category": "cat-fish",
+      "name": "Fish Lebleb",
+      "description": "Fish, garlic, onion",
+      "image": "https://images.pexels.com/photos/1049626/pexels-photo-1049626.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 790,
+      "display_order": 3,
+      "name_am": "የዓሳ ለብለብ"
+    },
+    {
+      "category": "cat-fish",
+      "name": "Grilled Nile Perch",
+      "description": "Nile perch fish, mustard, pepper, garlic, rice, cooked vegetable",
+      "image": "https://images.pexels.com/photos/1049626/pexels-photo-1049626.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 950,
+      "display_order": 4,
+      "name_am": "የተጠበሰ ናይል ፐርች"
+    },
+    {
+      "category": "cat-fish",
+      "name": "Fried Fish (Assa Shekla)",
+      "description": "Fish, garlic, onion, rice, mixed vegetable",
+      "image": "https://images.pexels.com/photos/1049626/pexels-photo-1049626.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 1300,
+      "display_order": 5,
+      "name_am": "ዓሳ ሸክላ"
+    },
+    {
+      "category": "cat-fish",
+      "name": "Fish Dullet",
+      "description": "Fish, garlic, onion",
+      "image": "https://images.pexels.com/photos/1049626/pexels-photo-1049626.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 900,
+      "display_order": 6,
+      "name_am": "የዓሳ ዱለት"
+    },
+    {
+      "category": "cat-fish",
+      "name": "Stir Fried Fish",
+      "description": "Fish, garlic, onion, rice, mixed vegetable",
+      "image": "https://images.pexels.com/photos/725991/pexels-photo-725991.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 640,
+      "display_order": 7,
+      "name_am": "ስተር ፍራይድ ዓሳ"
+    },
+    {
+      "category": "cat-fish",
+      "name": "Grilled Salmon",
+      "description": "Salmon fish, onion, garlic, roasted potato, mixed salad, rice, mixed vegetable",
+      "image": "https://images.pexels.com/photos/725991/pexels-photo-725991.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 3160,
+      "display_order": 8,
+      "name_am": "የተጠበሰ ሳልሞን"
+    },
+    {
+      "category": "cat-beef",
+      "name": "Pepper Steak",
+      "description": "Beef, pepper, garlic, green beans, zucchini, broccoli",
+      "image": "https://images.pexels.com/photos/769289/pexels-photo-769289.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 900,
+      "display_order": 1,
+      "name_am": "ፔፐር ስቴክ"
+    },
+    {
+      "category": "cat-beef",
+      "name": "Beef Stroganoff",
+      "description": "Beef, butter, milk, mushroom, onion, garlic",
+      "image": "https://images.pexels.com/photos/769969/pexels-photo-769969.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 995,
+      "display_order": 2,
+      "name_am": "ቢፍ ስትሮጋኖፍ"
+    },
+    {
+      "category": "cat-beef",
+      "name": "Steak Al Albismarrk",
+      "description": "Beef, egg, pepper, mixed vegetables",
+      "image": "https://images.pexels.com/photos/769289/pexels-photo-769289.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 1100,
+      "display_order": 3,
+      "name_am": ""
+    },
+    {
+      "category": "cat-pasta",
+      "name": "Pasta with Tomato Sauce",
+      "description": "Spaghetti, rice, penne, or tagliatelle",
+      "image": "https://foodish-api.com/images/pasta/pasta2.jpg",
+      "price": 320,
+      "display_order": 1,
+      "name_am": "ፓስታ በቲማቲም ሶስ"
+    },
+    {
+      "category": "cat-pasta",
+      "name": "Pasta with Tuna Sauce",
+      "description": null,
+      "image": "https://foodish-api.com/images/pasta/pasta1.jpg",
+      "price": 590,
+      "display_order": 2,
+      "name_am": "ፓስታ በቱና ሶስ"
+    },
+    {
+      "category": "cat-pasta",
+      "name": "Pasta with Chicken Cream Sauce",
+      "description": null,
+      "image": "https://foodish-api.com/images/pasta/pasta12.jpg",
+      "price": 550,
+      "display_order": 3,
+      "name_am": "ፓስታ በዶሮ ክሬም ሶስ"
+    },
+    {
+      "category": "cat-pasta",
+      "name": "Pasta with Bologna Sauce",
+      "description": null,
+      "image": "https://foodish-api.com/images/pasta/pasta1.jpg",
+      "price": 510,
+      "display_order": 4,
+      "name_am": "ፓስታ በቦሎኛ ሶስ"
+    },
+    {
+      "category": "cat-pasta",
+      "name": "Pasta with Vegetable Sauce",
+      "description": null,
+      "image": "https://foodish-api.com/images/pasta/pasta3.jpg",
+      "price": 350,
+      "display_order": 5,
+      "name_am": "ፓስታ በአትክልት ሶስ"
+    },
+    {
+      "category": "cat-pasta",
+      "name": "Pasta with Arrabiata Sauce",
+      "description": null,
+      "image": "https://foodish-api.com/images/pasta/pasta2.jpg",
+      "price": 350,
+      "display_order": 6,
+      "name_am": "ፓስታ በአራቢያታ ሶስ"
+    },
+    {
+      "category": "cat-pasta",
+      "name": "Lasagna",
+      "description": null,
+      "image": "https://foodish-api.com/images/pasta/pasta5.jpg",
+      "price": 780,
+      "display_order": 7,
+      "name_am": "ላዛኛ"
+    },
+    {
+      "category": "cat-pizza",
+      "name": "Margarita Pizza",
+      "description": "Onion, garlic, cheese",
+      "image": "https://foodish-api.com/images/pizza/pizza2.jpg",
+      "price": 580,
+      "display_order": 1,
+      "name_am": "ማርጋሪታ ፒዛ"
+    },
+    {
+      "category": "cat-pizza",
+      "name": "Chicken Pizza",
+      "description": "Chicken meat, onion, garlic, cheese, tomato sauce",
+      "image": "https://foodish-api.com/images/pizza/pizza11.jpg",
+      "price": 800,
+      "display_order": 2,
+      "name_am": "የዶሮ ፒዛ"
+    },
+    {
+      "category": "cat-pizza",
+      "name": "Vegetable Pizza",
+      "description": "Onion, garlic, mixed vegetable, tomato sauce",
+      "image": "https://foodish-api.com/images/pizza/pizza4.jpg",
+      "price": 400,
+      "display_order": 3,
+      "name_am": "የአትክልት ፒዛ"
+    },
+    {
+      "category": "cat-pizza",
+      "name": "Tuna Pizza with Cheese",
+      "description": "Tuna, onion, garlic, tomato sauce, cheese",
+      "image": "https://foodish-api.com/images/pizza/pizza2.jpg",
+      "price": 1050,
+      "display_order": 4,
+      "name_am": "ቱና ፒዛ በአይብ"
+    },
+    {
+      "category": "cat-pizza",
+      "name": "Tuna Pizza",
+      "description": "Tuna, onion, garlic, tomato sauce",
+      "image": "https://foodish-api.com/images/pizza/pizza14.jpg",
+      "price": 750,
+      "display_order": 5,
+      "name_am": "ቱና ፒዛ"
+    },
+    {
+      "category": "cat-pizza",
+      "name": "Daros Special Pizza",
+      "description": "Meat, tuna, chicken, egg, cheese, black olive",
+      "image": "https://foodish-api.com/images/pizza/pizza15.jpg",
+      "price": 930,
+      "display_order": 6,
+      "name_am": "ዳሮስ ስፔሻል ፒዛ"
+    },
+    {
+      "category": "cat-pizza",
+      "name": "Four Season Pizza",
+      "description": "Chicken mortadella, beef mortadella, tuna, mixed vegetable, cheese, tomato sauce",
+      "image": "https://foodish-api.com/images/pizza/pizza10.jpg",
+      "price": 800,
+      "display_order": 7,
+      "name_am": "ፎር ሲዝን ፒዛ"
+    },
+    {
+      "category": "cat-pizza",
+      "name": "Meat Lover Pizza",
+      "description": "Meat, onion, garlic, cheese, tomato sauce",
+      "image": "https://foodish-api.com/images/pizza/pizza10.jpg",
+      "price": 750,
+      "display_order": 8,
+      "name_am": "ሚት ላቨር ፒዛ"
+    },
+    {
+      "category": "cat-traditional",
+      "name": "Fillet Tibs",
+      "description": null,
+      "image": "https://foodish-api.com/images/biryani/biryani3.jpg",
+      "price": 850,
+      "display_order": 1,
+      "name_am": "ፊሌ ጥብስ"
+    },
+    {
+      "category": "cat-traditional",
+      "name": "Lamb Tibs",
+      "description": null,
+      "image": "https://foodish-api.com/images/biryani/biryani4.jpg",
+      "price": 910,
+      "display_order": 2,
+      "name_am": "የበግ ጥብስ"
+    },
+    {
+      "category": "cat-traditional",
+      "name": "Chicken Tibs",
+      "description": null,
+      "image": "https://foodish-api.com/images/butter-chicken/butter-chicken9.jpg",
+      "price": 950,
+      "display_order": 3,
+      "name_am": "የዶሮ ጥብስ"
+    },
+    {
+      "category": "cat-traditional",
+      "name": "Full Agelgil",
+      "description": null,
+      "image": "https://foodish-api.com/images/biryani/biryani8.jpg",
+      "price": 1600,
+      "display_order": 4,
+      "name_am": "ሙሉ አገልግል"
+    },
+    {
+      "category": "cat-traditional",
+      "name": "Half Agelgil",
+      "description": null,
+      "image": "https://foodish-api.com/images/biryani/biryani8.jpg",
+      "price": 1050,
+      "display_order": 5,
+      "name_am": "ግማሽ አገልግል"
+    },
+    {
+      "category": "cat-traditional",
+      "name": "Beyaynet",
+      "description": null,
+      "image": "https://foodish-api.com/images/biryani/biryani15.jpg",
+      "price": 400,
+      "display_order": 6,
+      "name_am": "በያይነት"
+    },
+    {
+      "category": "cat-traditional",
+      "name": "Yetsom Agelgil Full",
+      "description": null,
+      "image": "https://foodish-api.com/images/rice/rice10.jpg",
+      "price": 890,
+      "display_order": 7,
+      "name_am": "የጾም አገልግል ሙሉ"
+    },
+    {
+      "category": "cat-traditional",
+      "name": "Yetsom Agelgil Half",
+      "description": null,
+      "image": "https://foodish-api.com/images/rice/rice1.jpg",
+      "price": 520,
+      "display_order": 8,
+      "name_am": "የጾም አገልግል ግማሽ"
+    },
+    {
+      "category": "cat-traditional",
+      "name": "Bulla Besiga",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1775043/pexels-photo-1775043.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 530,
+      "display_order": 9,
+      "name_am": "ቡላ በስጋ"
+    },
+    {
+      "category": "cat-traditional",
+      "name": "Fosese",
+      "description": null,
+      "image": "https://foodish-api.com/images/rice/rice14.jpg",
+      "price": 330,
+      "display_order": 10,
+      "name_am": "ፎሰሴ"
+    },
+    {
+      "category": "cat-traditional",
+      "name": "Haleko Bekita",
+      "description": null,
+      "image": "https://foodish-api.com/images/rice/rice6.jpg",
+      "price": 330,
+      "display_order": 11,
+      "name_am": "ሃሌኮ በቂጣ"
+    },
+    {
+      "category": "cat-traditional",
+      "name": "Kurkufa",
+      "description": null,
+      "image": "https://foodish-api.com/images/rice/rice9.jpg",
+      "price": 350,
+      "display_order": 12,
+      "name_am": "ኩርኩፋ"
+    },
+    {
+      "category": "cat-traditional",
+      "name": "Bozena Shiro",
+      "description": null,
+      "image": "https://foodish-api.com/images/rice/rice7.jpg",
+      "price": 480,
+      "display_order": 13,
+      "name_am": "ቦዘና ሽሮ"
+    },
+    {
+      "category": "cat-traditional",
+      "name": "Shiro",
+      "description": null,
+      "image": "https://foodish-api.com/images/rice/rice8.jpg",
+      "price": 430,
+      "display_order": 14,
+      "name_am": "ሽሮ"
+    },
+    {
+      "category": "cat-traditional",
+      "name": "Tegabino",
+      "description": null,
+      "image": "https://foodish-api.com/images/rice/rice11.jpg",
+      "price": 450,
+      "display_order": 15,
+      "name_am": "ተጋቢኖ"
+    },
+    {
+      "category": "cat-traditional",
+      "name": "Shiro with Vegetable",
+      "description": null,
+      "image": "https://foodish-api.com/images/rice/rice15.jpg",
+      "price": 450,
+      "display_order": 16,
+      "name_am": "ሽሮ በአትክልት"
+    },
+    {
+      "category": "cat-traditional",
+      "name": "Bulla with Butter",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1775043/pexels-photo-1775043.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 450,
+      "display_order": 17,
+      "name_am": "ቡላ በቅቤ"
+    },
+    {
+      "category": "cat-snack",
+      "name": "Daros Special Burger",
+      "description": null,
+      "image": "https://foodish-api.com/images/burger/burger13.jpg",
+      "price": 750,
+      "display_order": 1,
+      "name_am": "ዳሮስ ስፔሻል በርገር"
+    },
+    {
+      "category": "cat-snack",
+      "name": "Cheese Burger",
+      "description": null,
+      "image": "https://foodish-api.com/images/burger/burger5.jpg",
+      "price": 610,
+      "display_order": 2,
+      "name_am": "ቺዝ በርገር"
+    },
+    {
+      "category": "cat-snack",
+      "name": "Beef Burger",
+      "description": null,
+      "image": "https://foodish-api.com/images/burger/burger8.jpg",
+      "price": 590,
+      "display_order": 3,
+      "name_am": "ቢፍ በርገር"
+    },
+    {
+      "category": "cat-snack",
+      "name": "Chicken Burger",
+      "description": null,
+      "image": "https://foodish-api.com/images/burger/burger10.jpg",
+      "price": 610,
+      "display_order": 4,
+      "name_am": "የዶሮ በርገር"
+    },
+    {
+      "category": "cat-snack",
+      "name": "Chicken Special Burger",
+      "description": null,
+      "image": "https://foodish-api.com/images/burger/burger2.jpg",
+      "price": 830,
+      "display_order": 5,
+      "name_am": "የዶሮ ስፔሻል በርገር"
+    },
+    {
+      "category": "cat-snack",
+      "name": "Club Sandwich",
+      "description": null,
+      "image": "https://images.pexels.com/photos/551997/pexels-photo-551997.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 770,
+      "display_order": 6,
+      "name_am": "ክለብ ሳንድዊች"
+    },
+    {
+      "category": "cat-snack",
+      "name": "Vegetable Sandwich",
+      "description": null,
+      "image": "https://images.pexels.com/photos/792775/pexels-photo-792775.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 400,
+      "display_order": 7,
+      "name_am": "የአትክልት ሳንድዊች"
+    },
+    {
+      "category": "cat-snack",
+      "name": "Egg Sandwich",
+      "description": null,
+      "image": "https://images.pexels.com/photos/792775/pexels-photo-792775.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 420,
+      "display_order": 8,
+      "name_am": "የእንቁላል ሳንድዊች"
+    },
+    {
+      "category": "cat-snack",
+      "name": "Vegetable Wrap",
+      "description": null,
+      "image": "https://foodish-api.com/images/samosa/samosa7.jpg",
+      "price": 450,
+      "display_order": 9,
+      "name_am": "የአትክልት ራፕ"
+    },
+    {
+      "category": "cat-snack",
+      "name": "Chicken Wrap",
+      "description": null,
+      "image": "https://foodish-api.com/images/samosa/samosa2.jpg",
+      "price": 690,
+      "display_order": 10,
+      "name_am": "የዶሮ ራፕ"
+    },
+    {
+      "category": "cat-snack",
+      "name": "Tuna Wrap",
+      "description": null,
+      "image": "https://foodish-api.com/images/samosa/samosa3.jpg",
+      "price": 600,
+      "display_order": 11,
+      "name_am": "ቱና ራፕ"
+    },
+    {
+      "category": "cat-snack",
+      "name": "Beef Wrap",
+      "description": null,
+      "image": "https://foodish-api.com/images/samosa/samosa14.jpg",
+      "price": 590,
+      "display_order": 12,
+      "name_am": "ቢፍ ራፕ"
+    },
+    {
+      "category": "cat-snack",
+      "name": "Daros Special Wrap",
+      "description": null,
+      "image": "https://foodish-api.com/images/samosa/samosa10.jpg",
+      "price": 1050,
+      "display_order": 13,
+      "name_am": "ዳሮስ ስፔሻል ራፕ"
+    },
+    {
+      "category": "cat-snack",
+      "name": "Tuna Sandwich",
+      "description": null,
+      "image": "https://images.pexels.com/photos/551997/pexels-photo-551997.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 610,
+      "display_order": 14,
+      "name_am": "ቱና ሳንድዊች"
+    },
+    {
+      "category": "cat-snack",
+      "name": "French Fries",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1583884/pexels-photo-1583884.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 290,
+      "display_order": 15,
+      "name_am": "ቺፕስ"
+    },
+    {
+      "category": "cat-dessert",
+      "name": "Fruit Platter",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1132047/pexels-photo-1132047.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 120,
+      "display_order": 1,
+      "name_am": "የፍራፍሬ ሳህን"
+    },
+    {
+      "category": "cat-dessert",
+      "name": "Fruit Punch",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1132047/pexels-photo-1132047.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 250,
+      "display_order": 2,
+      "name_am": "ፍሩት ፓንች"
+    },
+    {
+      "category": "cat-dessert",
+      "name": "English Cake",
+      "description": null,
+      "image": "https://foodish-api.com/images/dessert/dessert9.jpg",
+      "price": 100,
+      "display_order": 3,
+      "name_am": "እንግሊዝ ኬክ"
+    },
+    {
+      "category": "cat-dessert",
+      "name": "Cream Caramel",
+      "description": null,
+      "image": "https://foodish-api.com/images/dessert/dessert2.jpg",
+      "price": 130,
+      "display_order": 4,
+      "name_am": "ክሬም ካራሜል"
+    },
+    {
+      "category": "cat-dessert",
+      "name": "Watermelon & Papaya Slice",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1132047/pexels-photo-1132047.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 120,
+      "display_order": 5,
+      "name_am": "ሀብሐብ እና ፓፓያ"
+    },
+    {
+      "category": "cat-dessert",
+      "name": "Watermelon & Papaya Mixed Slice",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 120,
+      "display_order": 6,
+      "name_am": "ሀብሐብ እና ፓፓያ ቅልቅል"
+    },
+    {
+      "category": "cat-extra",
+      "name": "Take Away",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1775043/pexels-photo-1775043.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 70,
+      "display_order": 1,
+      "name_am": "ቴክ አዌይ"
+    },
+    {
+      "category": "cat-extra",
+      "name": "Egg",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 50,
+      "display_order": 2,
+      "name_am": "እንቁላል"
+    },
+    {
+      "category": "cat-extra",
+      "name": "Injera",
+      "description": null,
+      "image": "https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 30,
+      "display_order": 3,
+      "name_am": "እንጀራ"
+    },
+    {
+      "category": "cat-extra",
+      "name": "Bread and Kitta",
+      "description": null,
+      "image": "https://images.pexels.com/photos/793746/pexels-photo-793746.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 30,
+      "display_order": 4,
+      "name_am": "ዳቦ እና ቂጣ"
+    },
+    {
+      "category": "cat-juice",
+      "name": "Orange Juice",
+      "description": null,
+      "image": "https://images.pexels.com/photos/158053/pexels-photo-158053.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 300,
+      "display_order": 1,
+      "name_am": "የብርቱካን ጭማቂ"
+    },
+    {
+      "category": "cat-juice",
+      "name": "Mango Juice",
+      "description": null,
+      "image": "https://images.pexels.com/photos/2294471/pexels-photo-2294471.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 160,
+      "display_order": 2,
+      "name_am": "የማንጎ ጭማቂ"
+    },
+    {
+      "category": "cat-juice",
+      "name": "Pineapple Juice",
+      "description": null,
+      "image": "https://images.pexels.com/photos/246382/pexels-photo-246382.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 200,
+      "display_order": 3,
+      "name_am": "የአናናስ ጭማቂ"
+    },
+    {
+      "category": "cat-juice",
+      "name": "Papaya Juice",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1132047/pexels-photo-1132047.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 150,
+      "display_order": 4,
+      "name_am": "የፓፓያ ጭማቂ"
+    },
+    {
+      "category": "cat-juice",
+      "name": "Avocado Juice",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1525353/pexels-photo-1525353.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 160,
+      "display_order": 5,
+      "name_am": "የአቮካዶ ጭማቂ"
+    },
+    {
+      "category": "cat-juice",
+      "name": "Strawberry Juice",
+      "description": null,
+      "image": "https://images.pexels.com/photos/46174/pexels-photo-46174.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 250,
+      "display_order": 6,
+      "name_am": "የእንጆሪ ጭማቂ"
+    },
+    {
+      "category": "cat-juice",
+      "name": "Mixed Juice",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1132047/pexels-photo-1132047.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 200,
+      "display_order": 7,
+      "name_am": "ቅልቅል ጭማቂ"
+    },
+    {
+      "category": "cat-juice",
+      "name": "Lemon Juice",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1414110/pexels-photo-1414110.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 160,
+      "display_order": 8,
+      "name_am": "የሎሚ ጭማቂ"
+    },
+    {
+      "category": "cat-juice",
+      "name": "Water Melon Juice",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1313267/pexels-photo-1313267.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 150,
+      "display_order": 9,
+      "name_am": "የሀብሐብ ጭማቂ"
+    },
+    {
+      "category": "cat-juice",
+      "name": "Banana Juice",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1093038/pexels-photo-1093038.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 150,
+      "display_order": 10,
+      "name_am": "የሙዝ ጭማቂ"
+    },
+    {
+      "category": "cat-special-smoothie",
+      "name": "AKU-KOO-LU",
+      "description": "Lettuce, banana, avocado, milk, caramel, ice",
+      "image": "https://images.pexels.com/photos/775032/pexels-photo-775032.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 250,
+      "display_order": 1,
+      "name_am": ""
+    },
+    {
+      "category": "cat-special-smoothie",
+      "name": "Passion",
+      "description": "Mango, strawberry, banana, cinnamon, syrup, ice, milk",
+      "image": "https://images.pexels.com/photos/1199957/pexels-photo-1199957.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 230,
+      "display_order": 2,
+      "name_am": ""
+    },
+    {
+      "category": "cat-special-smoothie",
+      "name": "Ayire",
+      "description": "Coffee, milk, cocoa, banana, chocolate, ice",
+      "image": "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 230,
+      "display_order": 3,
+      "name_am": ""
+    },
+    {
+      "category": "cat-special-smoothie",
+      "name": "Banana Smoothie / Milk Shake",
+      "description": "Banana, milk, crackers, honey, ice",
+      "image": "https://images.pexels.com/photos/1093038/pexels-photo-1093038.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 150,
+      "display_order": 4,
+      "name_am": "የሙዝ ስሙዚ / ሚልክ ሼክ"
+    },
+    {
+      "category": "cat-special-smoothie",
+      "name": "Mango Smoothie / Milk Shake",
+      "description": "Mango, milk, crackers, honey, ice",
+      "image": "https://images.pexels.com/photos/2294471/pexels-photo-2294471.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 230,
+      "display_order": 5,
+      "name_am": "የማንጎ ስሙዚ / ሚልክ ሼክ"
+    },
+    {
+      "category": "cat-special-smoothie",
+      "name": "Strawberry Sunshine",
+      "description": "Strawberry, banana, peanut, milk, syrup, ice",
+      "image": "https://images.pexels.com/photos/46174/pexels-photo-46174.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 200,
+      "display_order": 6,
+      "name_am": ""
+    },
+    {
+      "category": "cat-special-smoothie",
+      "name": "Special Smoothie",
+      "description": "Strawberry, mango, banana, flax seed, peanut, chocolate, caramel, strawberry syrup, ice",
+      "image": "https://images.pexels.com/photos/1346347/pexels-photo-1346347.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 300,
+      "display_order": 7,
+      "name_am": "ስፔሻል ስሙዚ"
+    },
+    {
+      "category": "cat-hot-beverages",
+      "name": "Traditional Coffee",
+      "description": null,
+      "image": "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 50,
+      "display_order": 1,
+      "name_am": "ጀበና ቡና"
+    },
+    {
+      "category": "cat-hot-beverages",
+      "name": "Coffee with Butter",
+      "description": null,
+      "image": "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 70,
+      "display_order": 2,
+      "name_am": "ቡና በቅቤ"
+    },
+    {
+      "category": "cat-hot-beverages",
+      "name": "Coffee Machine",
+      "description": null,
+      "image": "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 50,
+      "display_order": 3,
+      "name_am": "ማሽን ቡና"
+    },
+    {
+      "category": "cat-hot-beverages",
+      "name": "Coffee with Peanut",
+      "description": null,
+      "image": "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 70,
+      "display_order": 4,
+      "name_am": "ቡና በለውዝ"
+    },
+    {
+      "category": "cat-hot-beverages",
+      "name": "Cappuccino",
+      "description": null,
+      "image": "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 100,
+      "display_order": 5,
+      "name_am": "ካፑቺኖ"
+    },
+    {
+      "category": "cat-hot-beverages",
+      "name": "Espresso",
+      "description": null,
+      "image": "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 70,
+      "display_order": 6,
+      "name_am": "ኤስፕሬሶ"
+    },
+    {
+      "category": "cat-hot-beverages",
+      "name": "Cafe Latte",
+      "description": null,
+      "image": "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 90,
+      "display_order": 7,
+      "name_am": "ካፌ ላቴ"
+    },
+    {
+      "category": "cat-hot-beverages",
+      "name": "Spires (Coffee with Tea)",
+      "description": null,
+      "image": "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 60,
+      "display_order": 8,
+      "name_am": "ስፕሪስ (ቡና በሻይ)"
+    },
+    {
+      "category": "cat-hot-beverages",
+      "name": "American Coffee",
+      "description": null,
+      "image": "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 70,
+      "display_order": 9,
+      "name_am": "አሜሪካን ቡና"
+    },
+    {
+      "category": "cat-hot-beverages",
+      "name": "Hot Chocolate",
+      "description": null,
+      "image": "https://images.pexels.com/photos/410648/pexels-photo-410648.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 110,
+      "display_order": 10,
+      "name_am": "ሆት ቸኮሌት"
+    },
+    {
+      "category": "cat-hot-beverages",
+      "name": "Tea",
+      "description": null,
+      "image": "https://images.pexels.com/photos/4198099/pexels-photo-4198099.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 50,
+      "display_order": 11,
+      "name_am": "ሻይ"
+    },
+    {
+      "category": "cat-hot-beverages",
+      "name": "Special Tea",
+      "description": null,
+      "image": "https://images.pexels.com/photos/4198099/pexels-photo-4198099.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 100,
+      "display_order": 12,
+      "name_am": "ስፔሻል ሻይ"
+    },
+    {
+      "category": "cat-hot-beverages",
+      "name": "Ginger Tea",
+      "description": null,
+      "image": "https://images.pexels.com/photos/4198099/pexels-photo-4198099.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 60,
+      "display_order": 13,
+      "name_am": "የዝንጅብል ሻይ"
+    },
+    {
+      "category": "cat-hot-beverages",
+      "name": "Milk",
+      "description": null,
+      "image": "https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 90,
+      "display_order": 14,
+      "name_am": "ወተት"
+    },
+    {
+      "category": "cat-hot-beverages",
+      "name": "Macchiato",
+      "description": null,
+      "image": "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 80,
+      "display_order": 15,
+      "name_am": "ማኪያቶ"
+    },
+    {
+      "category": "cat-hot-beverages",
+      "name": "Fasting Macchiato",
+      "description": null,
+      "image": "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 90,
+      "display_order": 16,
+      "name_am": "የጾም ማኪያቶ"
+    },
+    {
+      "category": "cat-beverages-beers",
+      "name": "Soft Drink",
+      "description": null,
+      "image": "https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 80,
+      "display_order": 1,
+      "name_am": "ለስላሳ መጠጥ"
+    },
+    {
+      "category": "cat-beverages-beers",
+      "name": "Ambo Water",
+      "description": null,
+      "image": "https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 100,
+      "display_order": 2,
+      "name_am": "አምቦ ውሃ"
+    },
+    {
+      "category": "cat-beverages-beers",
+      "name": "Water 0.5L",
+      "description": null,
+      "image": "https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 50,
+      "display_order": 3,
+      "name_am": "ውሃ 0.5 ሊትር"
+    },
+    {
+      "category": "cat-beverages-beers",
+      "name": "Big Water 1L",
+      "description": null,
+      "image": "https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 80,
+      "display_order": 4,
+      "name_am": "ትልቅ ውሃ 1 ሊትር"
+    },
+    {
+      "category": "cat-beverages-beers",
+      "name": "Big Water 2L",
+      "description": null,
+      "image": "https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 100,
+      "display_order": 5,
+      "name_am": "ትልቅ ውሃ 2 ሊትር"
+    },
+    {
+      "category": "cat-beverages-beers",
+      "name": "All Drafts",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1267328/pexels-photo-1267328.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 100,
+      "display_order": 6,
+      "name_am": "ድራፍት"
+    },
+    {
+      "category": "cat-beverages-beers",
+      "name": "Draft Tower",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1267328/pexels-photo-1267328.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 1200,
+      "display_order": 7,
+      "name_am": "ድራፍት ታወር"
+    },
+    {
+      "category": "cat-beverages-beers",
+      "name": "Big Beers",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1267328/pexels-photo-1267328.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 170,
+      "display_order": 8,
+      "name_am": "ትልቅ ቢራ"
+    },
+    {
+      "category": "cat-beverages-beers",
+      "name": "Small Beers",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1267328/pexels-photo-1267328.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 150,
+      "display_order": 9,
+      "name_am": "ትንሽ ቢራ"
+    },
+    {
+      "category": "cat-beverages-beers",
+      "name": "Arada Beer",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1267328/pexels-photo-1267328.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 130,
+      "display_order": 10,
+      "name_am": "አራዳ ቢራ"
+    },
+    {
+      "category": "cat-beverages-beers",
+      "name": "Heineken Beer",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1267328/pexels-photo-1267328.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 150,
+      "display_order": 11,
+      "name_am": "ሃይኒከን ቢራ"
+    },
+    {
+      "category": "cat-vodka",
+      "name": "Absolute Vodka",
+      "description": "Bottle: 14,500 ETB | Half: 7,300 ETB | Shot: 450 ETB",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 450,
+      "display_order": 1,
+      "name_am": ""
+    },
+    {
+      "category": "cat-vodka",
+      "name": "Ciroc Vodka",
+      "description": "Bottle: 19,200 ETB",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 19200,
+      "display_order": 2,
+      "name_am": ""
+    },
+    {
+      "category": "cat-vodka",
+      "name": "Winter Palace Vodka",
+      "description": "Bottle: 12,000 ETB | Half: 6,100 ETB | Shot: 300 ETB",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 300,
+      "display_order": 3,
+      "name_am": ""
+    },
+    {
+      "category": "cat-vodka",
+      "name": "Smirnoff Vodka",
+      "description": "Bottle: 8,900 ETB | Shot: 300 ETB",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 300,
+      "display_order": 4,
+      "name_am": ""
+    },
+    {
+      "category": "cat-vodka",
+      "name": "Grey Goose Vodka",
+      "description": "Bottle: 19,500 ETB | Shot: 370 ETB",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 370,
+      "display_order": 5,
+      "name_am": ""
+    },
+    {
+      "category": "cat-vodka",
+      "name": "Stolichnaya Vodka 1L",
+      "description": "Bottle: 10,800 ETB | Half: 4,200 ETB | Shot: 290 ETB",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 290,
+      "display_order": 6,
+      "name_am": ""
+    },
+    {
+      "category": "cat-vodka",
+      "name": "Stolichnaya Vodka 0.75L",
+      "description": "Bottle: 7,560 ETB",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 7560,
+      "display_order": 7,
+      "name_am": ""
+    },
+    {
+      "category": "cat-wine",
+      "name": "Acacia M.S Rose/Dry",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1283219/pexels-photo-1283219.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 2300,
+      "display_order": 1,
+      "name_am": ""
+    },
+    {
+      "category": "cat-wine",
+      "name": "Rift Valley Chardonnay Dry/White",
+      "description": null,
+      "image": "https://images.pexels.com/photos/1283219/pexels-photo-1283219.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 2500,
+      "display_order": 2,
+      "name_am": ""
+    },
+    {
+      "category": "cat-whisky",
+      "name": "Black Label",
+      "description": "Bottle: 13,530 ETB | Half: 7,030 ETB | Shot: 380 ETB",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 380,
+      "display_order": 1,
+      "name_am": ""
+    },
+    {
+      "category": "cat-whisky",
+      "name": "Red Label",
+      "description": "Bottle: 8,650 ETB | Half: 4,500 ETB | Shot: 240 ETB",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 240,
+      "display_order": 2,
+      "name_am": ""
+    },
+    {
+      "category": "cat-whisky",
+      "name": "Double Black",
+      "description": "Bottle: 19,560 ETB",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 19560,
+      "display_order": 3,
+      "name_am": ""
+    },
+    {
+      "category": "cat-whisky",
+      "name": "Gold Label",
+      "description": "Bottle: 21,260 ETB",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 21260,
+      "display_order": 4,
+      "name_am": ""
+    },
+    {
+      "category": "cat-whisky",
+      "name": "Blue Label",
+      "description": "Bottle: 61,250 ETB",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 61250,
+      "display_order": 5,
+      "name_am": ""
+    },
+    {
+      "category": "cat-whisky",
+      "name": "Jack Daniel's",
+      "description": "Bottle: 13,200 ETB | Half: 7,050 ETB | Shot: 350 ETB",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 350,
+      "display_order": 6,
+      "name_am": ""
+    },
+    {
+      "category": "cat-whisky",
+      "name": "Glenfiddich",
+      "description": "Bottle: 24,510 ETB",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 24510,
+      "display_order": 7,
+      "name_am": ""
+    },
+    {
+      "category": "cat-whisky",
+      "name": "Johnnie Walker 15",
+      "description": "Bottle: 48,300 ETB",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 48300,
+      "display_order": 8,
+      "name_am": ""
+    },
+    {
+      "category": "cat-whisky",
+      "name": "White Horse",
+      "description": "Bottle: 8,200 ETB | Shot: 240 ETB",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 240,
+      "display_order": 9,
+      "name_am": ""
+    },
+    {
+      "category": "cat-whisky",
+      "name": "Glam Orange",
+      "description": "Bottle: 22,500 ETB",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 22500,
+      "display_order": 10,
+      "name_am": ""
+    },
+    {
+      "category": "cat-whisky",
+      "name": "Drum Blue",
+      "description": "Bottle: 12,350 ETB | Shot: 330 ETB",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 330,
+      "display_order": 11,
+      "name_am": ""
+    },
+    {
+      "category": "cat-whisky",
+      "name": "Chivas Regal 12Y",
+      "description": "Bottle: 12,820 ETB",
+      "image": "https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=1",
+      "price": 12820,
+      "display_order": 12,
+      "name_am": ""
+    }
+  ]
+}

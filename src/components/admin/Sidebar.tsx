@@ -14,6 +14,8 @@ import {
   ChevronLeft,
   ExternalLink,
   QrCode,
+  ReceiptText,
+  Armchair,
 } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/utils';
@@ -21,17 +23,20 @@ import { useAuth } from '@/contexts/AuthContext';
 import { getCustomerMenuUrl } from '@/components/admin/QrCodePanel';
 import { Badge } from '@/components/ui/Badge';
 import { useReservationNotifications } from '@/hooks';
+import { useOrders } from '@/contexts/OrdersContext';
 import { DAROS_LOGO } from '@/constants/branding';
 
 const navItems = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/orders', label: 'Orders', icon: ReceiptText },
+  { to: '/tables', label: 'Tables & QR', icon: Armchair },
   { to: '/reservations', label: 'Reservations', icon: CalendarDays },
   { to: '/messages', label: 'Messages', icon: Mail },
   { to: '/categories', label: 'Categories', icon: Grid3X3 },
   { to: '/menu-items', label: 'Menu Items', icon: UtensilsCrossed },
   { to: '/restaurant', label: 'Restaurant', icon: Settings },
   { to: '/media', label: 'Media Library', icon: Image },
-  { to: '/settings', label: 'QR & Settings', icon: QrCode },
+  { to: '/settings', label: 'Settings', icon: QrCode },
   { to: '/profile', label: 'Profile', icon: User },
 ];
 
@@ -40,6 +45,7 @@ export function AdminSidebar() {
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pendingCount } = useReservationNotifications(profile?.restaurant_id ?? undefined);
+  const { newCount } = useOrders();
 
   const handleLogout = async () => {
     await signOut();
@@ -81,6 +87,11 @@ export function AdminSidebar() {
           >
             <Icon className="h-5 w-5" />
             <span className="flex-1">{label}</span>
+            {label === 'Orders' && newCount > 0 && (
+              <Badge variant="error" className="min-w-7 animate-pulse justify-center px-2 py-0.5 text-[11px]">
+                {newCount}
+              </Badge>
+            )}
             {label === 'Reservations' && pendingCount > 0 && (
               <Badge variant="error" className="min-w-7 justify-center px-2 py-0.5 text-[11px]">
                 {pendingCount}

@@ -15,11 +15,9 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useRatings } from '@/contexts/RatingContext';
 import { useMenuItems, useCategories } from '@/hooks';
 import {
-  SOBANA_RESTAURANT_ID,
   createMenuItem,
   updateMenuItem,
   deleteMenuItem,
-  logActivity,
 } from '@/services/api';
 import { StarRating } from '@/components/ui/StarRating';
 import { formatPrice } from '@/utils';
@@ -29,7 +27,7 @@ import type { MenuItem, MenuItemFormData } from '@/types';
 export function MenuItemsAdminPage() {
   const { profile } = useAuth();
   const { getRating } = useRatings();
-  const restaurantId = profile?.restaurant_id || SOBANA_RESTAURANT_ID;
+  const restaurantId = profile?.restaurant_id ?? '';
   const { items, loading, refresh } = useMenuItems(restaurantId);
   const { categories } = useCategories(restaurantId);
   const [modalOpen, setModalOpen] = useState(false);
@@ -41,7 +39,9 @@ export function MenuItemsAdminPage() {
   const { register, handleSubmit, reset, setValue, watch, formState: { errors } } = useForm<MenuItemFormData>({
     defaultValues: {
       name: '',
+      name_am: '',
       description: '',
+      description_am: '',
       image: '',
       price: 0,
       category_id: '',
@@ -74,7 +74,9 @@ export function MenuItemsAdminPage() {
     setEditing(null);
     reset({
       name: '',
+      name_am: '',
       description: '',
+      description_am: '',
       image: '',
       price: 0,
       category_id: categoryFilter !== 'all' ? categoryFilter : categories[0]?.id || '',
@@ -88,7 +90,9 @@ export function MenuItemsAdminPage() {
     setEditing(item);
     reset({
       name: item.name,
+      name_am: item.name_am || '',
       description: item.description || '',
+      description_am: item.description_am || '',
       image: item.image || '',
       price: item.price,
       category_id: item.category_id,
@@ -108,10 +112,8 @@ export function MenuItemsAdminPage() {
       };
       if (editing) {
         await updateMenuItem(editing.id, payload);
-        await logActivity(restaurantId, 'Updated', 'menu_item', editing.id, data.name);
       } else {
-        const created = await createMenuItem(payload);
-        await logActivity(restaurantId, 'Created', 'menu_item', created.id, data.name);
+        await createMenuItem(payload);
       }
       setModalOpen(false);
       refresh();
@@ -126,7 +128,6 @@ export function MenuItemsAdminPage() {
     if (!confirm(`Delete "${item.name}"?`)) return;
     try {
       await deleteMenuItem(item.id);
-      await logActivity(restaurantId, 'Deleted', 'menu_item', item.id, item.name);
       refresh();
     } catch (e) {
       alert(e instanceof Error ? e.message : 'Failed to delete');
@@ -138,13 +139,6 @@ export function MenuItemsAdminPage() {
     setTogglingId(item.id);
     try {
       await updateMenuItem(item.id, { availability: next });
-      await logActivity(
-        restaurantId,
-        next === 'available' ? 'Enabled today' : 'Disabled today',
-        'menu_item',
-        item.id,
-        item.name
-      );
       refresh();
     } catch (e) {
       alert(e instanceof Error ? e.message : 'Failed to update availability');
@@ -246,7 +240,14 @@ export function MenuItemsAdminPage() {
                                     className="h-10 w-10 rounded-lg object-cover"
                                   />
                                 )}
-                                <span className="font-medium text-text-primary">{item.name}</span>
+                                <div>
+                                  <span className="font-medium text-text-primary">{item.name}</span>
+                                  {item.name_am ? (
+                                    <p className="text-xs text-text-secondary">{item.name_am}</p>
+                                  ) : (
+                                    <p className="text-xs text-warning">No Amharic name</p>
+                                  )}
+                                </div>
                               </div>
                             </td>
                             <td className="px-4 py-3 font-medium text-primary">
@@ -299,12 +300,33 @@ export function MenuItemsAdminPage() {
         size="lg"
       >
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <Input
-            label="Item Name"
-            error={errors.name?.message}
-            {...register('name', { required: 'Name is required' })}
-          />
-          <Textarea label="Description / Ingredients" rows={3} {...register('description')} />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Input
+              label="Name (English)"
+              error={errors.name?.message}
+              {...register('name', { required: 'Name is required' })}
+            />
+            <Input
+              label="Name (Amharic) · ስም"
+              placeholder="ለምሳሌ ሽሮ"
+              lang="am"
+              hint="Shown when guests switch to አማርኛ"
+              {...register('name_am')}
+            />
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Textarea
+              label="Description / Ingredients (English)"
+              rows={3}
+              {...register('description')}
+            />
+            <Textarea
+              label="Description (Amharic) · መግለጫ"
+              rows={3}
+              lang="am"
+              {...register('description_am')}
+            />
+          </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <Input
               label="Price (ETB)"
@@ -328,7 +350,7 @@ export function MenuItemsAdminPage() {
           />
           <p className="text-xs text-text-secondary">
             Each item gets a photo by name automatically. Upload here to replace it — saved to
-            Supabase when you click Save.
+            the server when you click Save.
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="flex items-center gap-3 rounded-xl border border-border px-4 py-3">

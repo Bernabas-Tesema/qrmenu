@@ -1,6 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { ArrowLeft, Leaf, Minus, Plus, ShoppingCart } from 'lucide-react';
+import { ArrowLeft, Leaf } from 'lucide-react';
 import { useRestaurant } from '@/contexts/RestaurantContext';
 import { useCart } from '@/contexts/CartContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -9,7 +9,7 @@ import { getMenuItemById, getRelatedMenuItems } from '@/services/api';
 import { FoodCard } from '@/components/customer/FoodCard';
 import { PageLoader } from '@/components/ui/Loading';
 import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
+import { AddToCartButton } from '@/components/customer/AddToCartButton';
 import { StarRating } from '@/components/ui/StarRating';
 import { formatPrice, parseIngredients, isPricingDescription } from '@/utils';
 import { displayMenuItemImage, menuItemImageErrorFallback } from '@/utils/menu-image';
@@ -19,8 +19,8 @@ import type { MenuItem } from '@/types';
 export function FoodDetailPage() {
   const { itemId } = useParams<{ itemId: string }>();
   const { slug } = useRestaurant();
-  const { t, translateCategory } = useLanguage();
-  const { addItem, removeItem, getQuantity, total, count } = useCart();
+  const { t, translateCategory, localize, secondary } = useLanguage();
+  const { total, count } = useCart();
   const { rateItem, getRating } = useRatings();
   const [item, setItem] = useState<MenuItem | null>(null);
   const [related, setRelated] = useState<MenuItem[]>([]);
@@ -77,9 +77,11 @@ export function FoodDetailPage() {
   }
 
   const isUnavailable = item.availability === 'unavailable';
-  const ingredients = parseIngredients(item.description);
-  const isPricing = isPricingDescription(item.description);
-  const qty = getQuantity(item.id);
+  const name = localize(item, 'name');
+  const subtitle = secondary(item, 'name');
+  const description = localize(item, 'description');
+  const ingredients = parseIngredients(description);
+  const isPricing = isPricingDescription(description);
   const myRating = getRating(item.id).myRating;
 
   return (
@@ -96,7 +98,7 @@ export function FoodDetailPage() {
         <div className="relative aspect-[16/9] sm:aspect-[21/9] overflow-hidden bg-gray-100">
           <img
             src={imgSrc}
-            alt={item.name}
+            alt={name}
             onError={handleImgError}
             className={`h-full w-full object-cover ${isUnavailable ? 'grayscale opacity-70' : ''}`}
           />
@@ -104,12 +106,13 @@ export function FoodDetailPage() {
           <div className="absolute bottom-0 left-0 right-0 p-6">
             {item.category && (
               <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-                {translateCategory(item.category.name)}
+                {translateCategory(item.category)}
               </span>
             )}
             <h1 className="mt-1 font-display text-2xl font-bold text-white sm:text-4xl">
-              {item.name}
+              {name}
             </h1>
+            {subtitle && <p className="mt-1 text-sm text-white/80">{subtitle}</p>}
           </div>
         </div>
 
@@ -123,50 +126,8 @@ export function FoodDetailPage() {
         {/* Cart controls */}
         {!isUnavailable && (
           <div className="border-b border-border px-6 py-5">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => removeItem(item.id)}
-                  disabled={qty === 0}
-                  className="rounded-full border border-border p-2 disabled:opacity-40 hover:bg-gray-50"
-                  aria-label={t('removeFromCart')}
-                >
-                  <Minus className="h-5 w-5" />
-                </button>
-                <span className="min-w-8 text-center text-lg font-bold text-text-primary">
-                  {qty}
-                </span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    addItem({
-                      id: item.id,
-                      name: item.name,
-                      price: item.price,
-                      image: item.image,
-                    })
-                  }
-                  className="rounded-full border border-border p-2 hover:bg-gray-50"
-                  aria-label={t('addToCart')}
-                >
-                  <Plus className="h-5 w-5" />
-                </button>
-              </div>
-
-              <Button
-                onClick={() =>
-                  addItem({
-                    id: item.id,
-                    name: item.name,
-                    price: item.price,
-                    image: item.image,
-                  })
-                }
-              >
-                <ShoppingCart className="h-4 w-4" />
-                {t('addToCart')}
-              </Button>
+            <div className="flex justify-end">
+              <AddToCartButton item={item} size="lg" />
             </div>
 
             {count > 0 && (
@@ -225,7 +186,7 @@ export function FoodDetailPage() {
             <div className="mt-6 rounded-xl bg-primary/5 border border-primary/20 px-5 py-4">
               <p className="text-sm font-medium text-text-primary">{t('servingOptions')}</p>
               <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                {item.description}
+                {description}
               </p>
             </div>
           ) : (
@@ -237,7 +198,7 @@ export function FoodDetailPage() {
       {related.length > 0 && (
         <section className="mt-12">
           <h2 className="font-display text-xl font-semibold text-text-primary">
-            {t('moreFrom')} {item.category ? translateCategory(item.category.name) : ''}
+            {t('moreFrom')} {item.category ? translateCategory(item.category) : ''}
           </h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
             {related.map((rel) => (

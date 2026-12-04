@@ -32,6 +32,9 @@ const AboutPage = lazy(() =>
 const ContactPage = lazy(() =>
   import('@/pages/customer/AboutContactPage').then((m) => ({ default: m.ContactPage }))
 );
+const OrderStatusPage = lazy(() =>
+  import('@/pages/customer/OrderStatusPage').then((m) => ({ default: m.OrderStatusPage }))
+);
 const ReservationPage = lazy(() =>
   import('@/pages/customer/ReservationPage').then((m) => ({ default: m.ReservationPage }))
 );
@@ -119,6 +122,7 @@ export default function CustomerApp() {
             <Route path="about" element={<AboutPage />} />
             <Route path="contact" element={<ContactPage />} />
             <Route path="reservation" element={<ReservationPage />} />
+            <Route path="order/:orderId" element={<OrderStatusPage />} />
           </Route>
 
           <Route path="*" element={<Navigate to={`/r/${DAROS_SLUG}`} replace />} />

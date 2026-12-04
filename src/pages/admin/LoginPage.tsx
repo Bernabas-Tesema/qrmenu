@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { Lock, Mail } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
-import { isSupabaseConfigured } from '@/lib/supabase';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { DAROS_LOGO } from '@/constants/branding';
@@ -39,11 +38,7 @@ export function AdminLoginPage() {
       navigate('/');
     } catch (e) {
       const message = e instanceof Error ? e.message : 'Invalid credentials';
-      setError(
-        message.includes('Invalid login credentials') || message.includes('Invalid credentials')
-          ? 'The email or password is incorrect. If this account is new, make sure it exists in Supabase Auth and that the password was set with the admin script.'
-          : message
-      );
+      setError(message);
     } finally {
       setLoading(false);
     }
@@ -63,19 +58,10 @@ export function AdminLoginPage() {
             Daros Admin Dashboard
           </h1>
           <p className="mt-1 text-sm text-text-secondary">
-            Sign in to manage menu, categories, and restaurant settings
+            Sign in to manage orders, tables, and the menu
           </p>
         </div>
 
-        {!isSupabaseConfigured() && (
-          <div className="mt-8 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-            Supabase is not configured on this server. Add{' '}
-            <code className="rounded bg-amber-100 px-1">VITE_SUPABASE_URL</code> and{' '}
-            <code className="rounded bg-amber-100 px-1">VITE_SUPABASE_ANON_KEY</code> in Vercel
-            (or your <code className="rounded bg-amber-100 px-1">.env</code> file locally), then
-            redeploy.
-          </div>
-        )}
 
         <form
           onSubmit={handleSubmit(onSubmit)}

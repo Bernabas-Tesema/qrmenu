@@ -9,8 +9,8 @@
   --color-success: #22C55E;
   --color-warning: #F59E0B;
   --color-error: #EF4444;
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", "Noto Sans Ethiopic", system-ui, sans-serif;
+  --font-display: "Playfair Display", "Noto Sans Ethiopic", Georgia, serif;
 }
 
 @layer base {
@@ -32,6 +32,13 @@
 }
 
 @layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   .text-balance {
     text-wrap: balance;
   }
@@ -93,4 +100,11 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-primary);
+}
+
+/* Ethiopic script reads better slightly larger and without the serif display face */
+html[lang='am'] h1,
+html[lang='am'] h2,
+html[lang='am'] h3 {
+  font-family: "Noto Sans Ethiopic", "Inter", system-ui, sans-serif;
 }

@@ -34,6 +34,12 @@ const SettingsPage = lazy(() =>
 const ReservationsAdminPage = lazy(() =>
   import('@/pages/admin/ReservationsPage').then((m) => ({ default: m.ReservationsAdminPage }))
 );
+const OrdersPage = lazy(() =>
+  import('@/pages/admin/OrdersPage').then((m) => ({ default: m.OrdersPage }))
+);
+const TablesPage = lazy(() =>
+  import('@/pages/admin/TablesPage').then((m) => ({ default: m.TablesPage }))
+);
 const MessagesAdminPage = lazy(() =>
   import('@/pages/admin/MessagesPage').then((m) => ({ default: m.MessagesAdminPage }))
 );
@@ -52,6 +58,8 @@ export default function AdminApp() {
               <Route path="/login" element={<AdminLoginPage />} />
               <Route path="/" element={<AdminLayout />}>
                 <Route index element={<DashboardPage />} />
+                <Route path="orders" element={<OrdersPage />} />
+                <Route path="tables" element={<TablesPage />} />
                 <Route path="reservations" element={<ReservationsAdminPage />} />
                 <Route path="messages" element={<MessagesAdminPage />} />
                 <Route path="categories" element={<CategoriesAdminPage />} />

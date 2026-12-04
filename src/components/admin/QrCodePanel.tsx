@@ -12,6 +12,11 @@ export function getCustomerMenuUrl(): string {
   return `${origin}/r/${SLUG}`;
 }
 
+/** Menu link for a specific table; the menu pre-fills this table number at checkout. */
+export function getTableMenuUrl(tableNumber: string): string {
+  return `${getCustomerMenuUrl()}/menu?table=${encodeURIComponent(tableNumber)}`;
+}
+
 export function getAdminLoginUrl(): string {
   const configured = import.meta.env.VITE_PUBLIC_SITE_URL as string | undefined;
   const origin =
@@ -67,8 +72,8 @@ export function QrCodePanel({ className = '' }: QrCodePanelProps) {
         <h2 className="text-lg font-semibold text-text-primary">Table QR Code</h2>
       </div>
       <p className="mt-2 text-sm text-text-secondary">
-        Guests scan this QR to open the customer menu. Print and place it on each table.
-        Admin stays separate at <span className="font-mono text-xs">/admin/login</span>.
+        A general QR for the whole restaurant (guests type their table number when ordering).
+        For QR codes that fill in the table automatically, use the Tables page.
       </p>
 
       <div className="mt-6 flex flex-col items-center gap-4 sm:flex-row sm:items-start">
@@ -109,9 +114,8 @@ export function QrCodePanel({ className = '' }: QrCodePanelProps) {
           </div>
 
           <p className="text-xs text-text-secondary">
-            After deploy, set <code className="rounded bg-gray-100 px-1">VITE_PUBLIC_SITE_URL</code> in
-            Vercel to your live domain (e.g. https://your-app.vercel.app) so printed QRs point to
-            production.
+            After deploy, set <code className="rounded bg-gray-100 px-1">VITE_PUBLIC_SITE_URL</code> to
+            your live domain (e.g. https://menu.example.com) so printed QRs point to production.
           </p>
         </div>
       </div>

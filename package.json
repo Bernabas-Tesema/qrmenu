@@ -7,13 +7,9 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "lint": "tsc --noEmit",
-    "setup-admin": "node scripts/set-admin-password.mjs",
-    "setup-storage": "node scripts/setup-storage.mjs",
-    "seed-menu": "npx tsx scripts/seed-full-menu.ts"
+    "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.49.8",
     "clsx": "^2.1.1",
     "lucide-react": "^0.511.0",
     "react": "^19.1.0",

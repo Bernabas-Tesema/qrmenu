@@ -10,9 +10,7 @@ function isCustomUpload(url: string): boolean {
   const trimmed = url.trim();
   if (!trimmed) return false;
   return (
-    trimmed.includes('/storage/v1/object/') ||
-    trimmed.includes('.supabase.co/storage/') ||
-    trimmed.includes('/menu-images/') ||
+    trimmed.includes('/media/') ||
     (trimmed.startsWith('/images/') && !trimmed.includes('placeholder'))
   );
 }

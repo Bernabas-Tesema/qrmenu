@@ -7,7 +7,6 @@ import { PageLoader } from '@/components/ui/Loading';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useAuth } from '@/contexts/AuthContext';
 import {
-  SOBANA_RESTAURANT_ID,
   deleteContactMessage,
   getContactMessages,
   markContactMessageRead,
@@ -17,7 +16,7 @@ import type { ContactMessage } from '@/types';
 
 export function MessagesAdminPage() {
   const { profile } = useAuth();
-  const restaurantId = profile?.restaurant_id || SOBANA_RESTAURANT_ID;
+  const restaurantId = profile?.restaurant_id ?? '';
   const [rows, setRows] = useState<ContactMessage[]>([]);
   const [loading, setLoading] = useState(true);
 

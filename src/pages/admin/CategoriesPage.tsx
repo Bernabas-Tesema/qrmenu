@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Plus, Pencil, Trash2, GripVertical } from 'lucide-react';
+import { categoryNamesAm } from '@/i18n/translations';
 import { AdminHeader } from '@/components/admin/Sidebar';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -12,32 +13,30 @@ import { PageLoader } from '@/components/ui/Loading';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useAuth } from '@/contexts/AuthContext';
 import { useCategories } from '@/hooks';
-import { SOBANA_RESTAURANT_ID } from '@/services/api';
 import {
   createCategory,
   updateCategory,
   deleteCategory,
-  logActivity,
 } from '@/services/api';
 import type { Category, CategoryFormData } from '@/types';
 
 export function CategoriesAdminPage() {
   const { profile } = useAuth();
-  const restaurantId = profile?.restaurant_id || SOBANA_RESTAURANT_ID;
+  const restaurantId = profile?.restaurant_id ?? '';
   const { categories, loading, refresh } = useCategories(restaurantId);
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<Category | null>(null);
   const [saving, setSaving] = useState(false);
 
   const { register, handleSubmit, reset, setValue, watch, formState: { errors } } = useForm<CategoryFormData>({
-    defaultValues: { name: '', image: '', display_order: 0, status: 'active' },
+    defaultValues: { name: '', name_am: '', image: '', display_order: 0, status: 'active' },
   });
 
   const imageValue = watch('image');
 
   const openCreate = () => {
     setEditing(null);
-    reset({ name: '', image: '', display_order: categories.length + 1, status: 'active' });
+    reset({ name: '', name_am: '', image: '', display_order: categories.length + 1, status: 'active' });
     setModalOpen(true);
   };
 
@@ -45,6 +44,7 @@ export function CategoriesAdminPage() {
     setEditing(cat);
     reset({
       name: cat.name,
+      name_am: cat.name_am || categoryNamesAm[cat.name] || '',
       image: cat.image || '',
       display_order: cat.display_order,
       status: cat.status,
@@ -58,10 +58,8 @@ export function CategoriesAdminPage() {
       const payload = { ...data, image: data.image?.trim() || null };
       if (editing) {
         await updateCategory(editing.id, payload);
-        await logActivity(restaurantId, 'Updated', 'category', editing.id, data.name);
       } else {
-        const created = await createCategory({ ...payload, restaurant_id: restaurantId });
-        await logActivity(restaurantId, 'Created', 'category', created.id, data.name);
+        await createCategory({ ...payload, restaurant_id: restaurantId });
       }
       setModalOpen(false);
       refresh();
@@ -76,7 +74,6 @@ export function CategoriesAdminPage() {
     if (!confirm(`Delete category "${cat.name}"?`)) return;
     try {
       await deleteCategory(cat.id);
-      await logActivity(restaurantId, 'Deleted', 'category', cat.id, cat.name);
       refresh();
     } catch (e) {
       alert(e instanceof Error ? e.message : 'Failed to delete');
@@ -111,7 +108,12 @@ export function CategoriesAdminPage() {
                   <img src={cat.image} alt="" className="h-12 w-12 rounded-lg object-cover" />
                 )}
                 <div className="flex-1">
-                  <p className="font-medium text-text-primary">{cat.name}</p>
+                  <p className="font-medium text-text-primary">
+                    {cat.name}
+                    {cat.name_am && (
+                      <span className="ml-2 text-sm font-normal text-text-secondary">{cat.name_am}</span>
+                    )}
+                  </p>
                   <p className="text-xs text-text-secondary">Order: {cat.display_order}</p>
                 </div>
                 <Badge variant={cat.status === 'active' ? 'success' : 'default'}>
@@ -137,11 +139,19 @@ export function CategoriesAdminPage() {
         title={editing ? 'Edit Category' : 'Create Category'}
       >
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <Input
-            label="Category Name"
-            error={errors.name?.message}
-            {...register('name', { required: 'Name is required' })}
-          />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Input
+              label="Name (English)"
+              error={errors.name?.message}
+              {...register('name', { required: 'Name is required' })}
+            />
+            <Input
+              label="Name (Amharic) · ስም"
+              placeholder="ለምሳሌ ቁርስ"
+              lang="am"
+              {...register('name_am')}
+            />
+          </div>
           <input type="hidden" {...register('image')} />
           <ImageUpload
             value={imageValue}

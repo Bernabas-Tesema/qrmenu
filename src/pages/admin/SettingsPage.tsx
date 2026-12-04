@@ -16,7 +16,7 @@ export function SettingsPage() {
           <section className="rounded-2xl border border-border bg-white p-6 shadow-sm">
             <h2 className="text-lg font-semibold text-text-primary">Deployed URLs</h2>
             <p className="mt-2 text-sm text-text-secondary">
-              One Vercel project serves both apps on different paths.
+              The customer menu and the admin dashboard are served on different paths. Per-table QR codes are on the Tables page.
             </p>
             <ul className="mt-4 space-y-3 text-sm">
               <li className="rounded-xl bg-gray-50 px-4 py-3">
@@ -33,10 +33,11 @@ export function SettingsPage() {
           <section className="rounded-2xl border border-border bg-white p-6 shadow-sm">
             <h2 className="text-lg font-semibold text-text-primary">Environment</h2>
             <ul className="mt-4 space-y-2 text-sm text-text-secondary">
-              <li>Frontend: Vercel (customer + admin)</li>
-              <li>Backend: Supabase Cloud</li>
-              <li>Storage: Supabase Storage</li>
-              <li>Auth: Supabase Authentication</li>
+              <li>Frontend: React + Vite (customer + admin)</li>
+              <li>Backend: Django REST API</li>
+              <li>Database: PostgreSQL</li>
+              <li>Images: Django media storage</li>
+              <li>Auth: Django users with API tokens</li>
             </ul>
           </section>
         </div>

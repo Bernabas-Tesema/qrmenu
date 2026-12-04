@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { Menu, X, Home, UtensilsCrossed, Grid3X3, Info, Phone, ShoppingCart } from 'lucide-react';
-import { cn, formatPrice } from '@/utils';
+import { Menu, X, Home, UtensilsCrossed, Grid3X3, Info, Phone, MapPin, Receipt } from 'lucide-react';
+import { cn } from '@/utils';
 import { useRestaurant } from '@/contexts/RestaurantContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useCart } from '@/contexts/CartContext';
@@ -11,7 +11,8 @@ import { DAROS_LOGO } from '@/constants/branding';
 export function CustomerNavbar() {
   const { slug } = useRestaurant();
   const { t } = useLanguage();
-  const { count, total } = useCart();
+  const { tableNumber, recentOrderIds } = useCart();
+  const latestOrderId = recentOrderIds[0];
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -76,11 +77,21 @@ export function CustomerNavbar() {
 
         <div className="flex items-center gap-2">
           <LanguageSwitch />
-          {count > 0 && (
-            <div className="hidden items-center gap-1 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary sm:flex">
-              <ShoppingCart className="h-3.5 w-3.5" />
-              {count} · {formatPrice(total)}
-            </div>
+          {tableNumber && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1.5 text-xs font-semibold text-text-primary">
+              <MapPin className="h-3.5 w-3.5 text-primary" />
+              {t('table')} {tableNumber}
+            </span>
+          )}
+          {latestOrderId && (
+            <Link
+              to={`${basePath}/order/${latestOrderId}`}
+              className="rounded-full p-2 text-text-primary hover:bg-primary/10"
+              aria-label={t('myOrders')}
+              title={t('myOrders')}
+            >
+              <Receipt className="h-5 w-5" />
+            </Link>
           )}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}

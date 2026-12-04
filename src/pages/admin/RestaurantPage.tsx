@@ -7,13 +7,13 @@ import { Textarea } from '@/components/ui/Textarea';
 import { ImageUpload } from '@/components/ui/ImageUpload';
 import { PageLoader } from '@/components/ui/Loading';
 import { useAuth } from '@/contexts/AuthContext';
-import { getRestaurantById, updateRestaurant, logActivity, SOBANA_RESTAURANT_ID } from '@/services/api';
+import { getRestaurantById, updateRestaurant } from '@/services/api';
 import { DAYS_OF_WEEK, capitalizeDay } from '@/utils';
 import type { Restaurant, RestaurantFormData } from '@/types';
 
 export function RestaurantSettingsPage() {
   const { profile } = useAuth();
-  const restaurantId = profile?.restaurant_id || SOBANA_RESTAURANT_ID;
+  const restaurantId = profile?.restaurant_id ?? '';
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -36,6 +36,8 @@ export function RestaurantSettingsPage() {
           email: data.email || '',
           address: data.address || '',
           welcome_message: data.welcome_message || '',
+          name_am: data.name_am || '',
+          welcome_message_am: data.welcome_message_am || '',
           google_maps_url: data.google_maps_url || '',
           opening_hours: data.opening_hours || {},
           social_links: data.social_links || {},
@@ -60,11 +62,12 @@ export function RestaurantSettingsPage() {
         email: updated?.email || data.email,
         address: updated?.address || data.address,
         welcome_message: updated?.welcome_message || data.welcome_message,
+        name_am: updated?.name_am || data.name_am,
+        welcome_message_am: updated?.welcome_message_am || data.welcome_message_am,
         google_maps_url: updated?.google_maps_url || data.google_maps_url,
         opening_hours: updated?.opening_hours || data.opening_hours,
         social_links: updated?.social_links || data.social_links,
       });
-      await logActivity(restaurantId, 'Updated', 'restaurant', restaurantId, 'Restaurant settings');
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3000);
     } catch (e) {
@@ -91,9 +94,16 @@ export function RestaurantSettingsPage() {
           <section className="rounded-2xl border border-border bg-white p-6 shadow-sm space-y-4">
             <h2 className="text-lg font-semibold text-text-primary">Basic Information</h2>
             <Input label="Restaurant Name" {...register('name', { required: true })} />
+            <Input label="Restaurant Name (Amharic)" lang="am" {...register('name_am')} />
             <Input label="URL Slug" hint="Used in QR code links: /r/your-slug" {...register('slug')} />
             <Textarea label="Description" rows={3} {...register('description')} />
             <Textarea label="Welcome Message" rows={2} {...register('welcome_message')} />
+            <Textarea
+              label="Welcome Message (Amharic)"
+              rows={2}
+              lang="am"
+              {...register('welcome_message_am')}
+            />
           </section>
 
           <section className="rounded-2xl border border-border bg-white p-6 shadow-sm space-y-4">

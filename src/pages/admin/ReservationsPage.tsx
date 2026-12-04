@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   CalendarDays,
   Mail,
@@ -21,11 +21,9 @@ import { Input } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
 import { useAuth } from '@/contexts/AuthContext';
 import {
-  SOBANA_RESTAURANT_ID,
   deleteReservation,
   getReservations,
   updateReservationStatus,
-  subscribeToReservations,
 } from '@/services/api';
 import { formatRelativeTime, cn } from '@/utils';
 import type { Reservation, ReservationStatus } from '@/types';
@@ -74,12 +72,11 @@ function notifyGuest(reservation: Reservation, tableNumber: string) {
 
 export function ReservationsAdminPage() {
   const { profile } = useAuth();
-  const restaurantId = profile?.restaurant_id || SOBANA_RESTAURANT_ID;
+  const restaurantId = profile?.restaurant_id ?? '';
   const [rows, setRows] = useState<Reservation[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<'all' | ReservationStatus>('all');
   const [busyId, setBusyId] = useState<string | null>(null);
-  const unsubscribeRef = useRef<(() => void) | null>(null);
 
   const [confirmTarget, setConfirmTarget] = useState<Reservation | null>(null);
   const [tableNumber, setTableNumber] = useState('');
@@ -103,18 +100,12 @@ export function ReservationsAdminPage() {
     // Initial load
     load();
 
-    // Subscribe to real-time changes
-    const unsubscribe = subscribeToReservations(restaurantId, (data) => {
-      setRows(data);
-    });
+    // Poll quietly so new bookings appear without a manual refresh
+    const timer = window.setInterval(() => {
+      getReservations(restaurantId).then(setRows).catch(() => undefined);
+    }, 20000);
 
-    unsubscribeRef.current = unsubscribe;
-
-    return () => {
-      if (unsubscribeRef.current) {
-        unsubscribeRef.current();
-      }
-    };
+    return () => window.clearInterval(timer);
   }, [restaurantId, load]);
 
   const filtered = useMemo(() => {

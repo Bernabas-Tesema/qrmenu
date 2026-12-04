@@ -4,8 +4,9 @@ import { cn, formatPrice, parseIngredients } from '@/utils';
 import { displayMenuItemImage, menuItemImageErrorFallback } from '@/utils/menu-image';
 import { PLACEHOLDER_IMAGE } from '@/data/item-images';
 import type { MenuItem } from '@/types';
-import { Badge } from '@/components/ui/Badge';
 import { useRestaurant } from '@/contexts/RestaurantContext';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { AddToCartButton } from '@/components/customer/AddToCartButton';
 
 interface FoodCardProps {
   item: MenuItem;
@@ -19,8 +20,10 @@ function getFallbackChain(item: MenuItem, attempt: number): string {
 
 export function FoodCard({ item, className, style }: FoodCardProps) {
   const { slug } = useRestaurant();
+  const { t, localize, translateCategory } = useLanguage();
   const isUnavailable = item.availability === 'unavailable';
-  const ingredients = parseIngredients(item.description);
+  const name = localize(item, 'name');
+  const ingredients = parseIngredients(localize(item, 'description'));
   const preview = ingredients.slice(0, 3).join(', ');
   const [imgSrc, setImgSrc] = useState(() => displayMenuItemImage(item));
   const [fallbackAttempt, setFallbackAttempt] = useState(0);
@@ -45,7 +48,7 @@ export function FoodCard({ item, className, style }: FoodCardProps) {
       <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
         <img
           src={imgSrc}
-          alt={item.name}
+          alt={name}
           loading="lazy"
           onError={handleImgError}
           className={cn(
@@ -53,34 +56,25 @@ export function FoodCard({ item, className, style }: FoodCardProps) {
             isUnavailable && 'grayscale'
           )}
         />
-        <div className="absolute top-3 right-3">
-          <Badge variant={isUnavailable ? 'error' : 'success'}>
-            {isUnavailable ? 'Unavailable' : 'Available'}
-          </Badge>
-        </div>
       </div>
 
       <div className="p-4">
         {item.category && (
-          <span className="text-xs font-medium text-primary">{item.category.name}</span>
+          <span className="text-xs font-medium text-primary">{translateCategory(item.category)}</span>
         )}
         <h3 className="mt-1 font-display text-lg font-semibold text-text-primary group-hover:text-primary transition-colors">
-          {item.name}
+          {name}
         </h3>
         {preview ? (
           <p className="mt-1.5 text-sm text-text-secondary line-clamp-2">
-            <span className="font-medium text-text-primary">Ingredients: </span>
+            <span className="font-medium text-text-primary">{t('ingredients')}: </span>
             {preview}
             {ingredients.length > 3 ? '…' : ''}
           </p>
-        ) : item.description ? (
-          <p className="mt-1.5 text-sm text-text-secondary line-clamp-2">{item.description}</p>
         ) : null}
         <div className="mt-3 flex items-center justify-between">
-          <p className="text-lg font-bold text-primary">{formatPrice(item.price)}</p>
-          <span className="text-xs font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">
-            View details →
-          </span>
+          <p className="text-lg font-bold text-text-primary">{formatPrice(item.price)}</p>
+          <AddToCartButton item={item} />
         </div>
       </div>
     </Link>

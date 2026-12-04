@@ -27,9 +27,11 @@ export interface Restaurant {
   id: string;
   slug: string;
   name: string;
+  name_am?: string;
   logo: string | null;
   banner: string | null;
   description: string | null;
+  description_am?: string | null;
   phone: string | null;
   email: string | null;
   address: string | null;
@@ -37,6 +39,7 @@ export interface Restaurant {
   social_links: SocialLinks | null;
   google_maps_url: string | null;
   welcome_message: string | null;
+  welcome_message_am?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -45,6 +48,7 @@ export interface Category {
   id: string;
   restaurant_id: string;
   name: string;
+  name_am?: string;
   image: string | null;
   display_order: number;
   status: CategoryStatus;
@@ -56,7 +60,9 @@ export interface MenuItem {
   category_id: string;
   restaurant_id: string;
   name: string;
+  name_am?: string;
   description: string | null;
+  description_am?: string | null;
   image: string | null;
   price: number;
   availability: AvailabilityStatus;
@@ -93,6 +99,59 @@ export interface DashboardStats {
   availableItems: number;
   unavailableItems: number;
   pendingReservations?: number;
+  newOrders?: number;
+  activeOrders?: number;
+  ordersToday?: number;
+  revenueToday?: number;
+  totalTables?: number;
+}
+
+// ─── Tables & orders ──────────────────────────────────────────
+
+export interface DiningTable {
+  id: string;
+  restaurant_id: string;
+  number: string;
+  label: string;
+  seats: number;
+  is_active: boolean;
+  created_at: string;
+}
+
+export type OrderStatus = 'new' | 'preparing' | 'ready' | 'served' | 'paid' | 'cancelled';
+
+export interface OrderItem {
+  id: number;
+  menu_item_id: string | null;
+  name: string;
+  name_am: string;
+  unit_price: number;
+  quantity: number;
+  subtotal: number;
+}
+
+export interface Order {
+  id: string;
+  number: number;
+  restaurant_id: string;
+  table_number: string;
+  customer_name: string;
+  note: string;
+  language: 'en' | 'am';
+  status: OrderStatus;
+  total: number;
+  items: OrderItem[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OrderPayload {
+  restaurant_id: string;
+  table_number: string;
+  customer_name?: string;
+  note?: string;
+  language?: 'en' | 'am';
+  items: { menu_item_id: string; quantity: number }[];
 }
 
 export type ReservationStatus = 'pending' | 'confirmed' | 'cancelled' | 'completed';
@@ -157,6 +216,8 @@ export interface RestaurantFormData {
   email: string;
   address: string;
   welcome_message: string;
+  name_am?: string;
+  welcome_message_am?: string;
   google_maps_url: string;
   opening_hours: OpeningHours;
   social_links: SocialLinks;
@@ -164,6 +225,7 @@ export interface RestaurantFormData {
 
 export interface CategoryFormData {
   name: string;
+  name_am: string;
   image: string;
   display_order: number;
   status: CategoryStatus;
@@ -171,7 +233,9 @@ export interface CategoryFormData {
 
 export interface MenuItemFormData {
   name: string;
+  name_am: string;
   description: string;
+  description_am: string;
   image: string;
   price: number;
   category_id: string;

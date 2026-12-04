@@ -36,7 +36,7 @@ function useIsMobile(breakpoint = 768) {
 
 export function HomePage() {
   const { restaurant, slug } = useRestaurant();
-  const { t } = useLanguage();
+  const { t, localize } = useLanguage();
   const basePath = `/r/${slug}`;
   const isMobile = useIsMobile();
   const [slideIndex, setSlideIndex] = useState(0);
@@ -96,9 +96,9 @@ export function HomePage() {
               <h1 className="mt-2 whitespace-nowrap font-sans text-2xl font-bold uppercase tracking-wide text-white sm:text-4xl md:text-5xl lg:text-6xl">
                 {restaurant.name}
               </h1>
-              {restaurant.welcome_message && (
+              {localize(restaurant, 'welcome_message') && (
                 <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/90 line-clamp-3 sm:mt-5 sm:text-base sm:line-clamp-none">
-                  {restaurant.welcome_message}
+                  {localize(restaurant, 'welcome_message')}
                 </p>
               )}
               <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row sm:gap-4">

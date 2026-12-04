@@ -1,184 +1,132 @@
-# QR Digital Menu System
+# QR Digital Menu & Table Ordering
 
-A production-ready QR Code Digital Menu System for hotels, restaurants, cafés, and lounges. Customers scan a table QR code to browse the menu instantly — no app or account required.
+A QR code menu and ordering system for hotels and restaurants. Guests scan the QR code on their table, browse the menu in **English or Amharic (አማርኛ)**, and order. Staff see each order live, with its **table number**, on the admin dashboard.
 
 ## Features
 
-### Customer Website
-- Beautiful landing page with restaurant info, banner, and categories
-- Full menu with search and category filtering
-- Food detail pages with related items
-- Mobile-first responsive design
-- Fixed navigation, elegant cards, smooth animations
+### Guest menu (mobile-first)
+- Menu in English and Amharic. Dish and category names switch language, and the other language is shown underneath.
+- A category bar that stays on screen while scrolling and highlights the current section, plus search in both languages.
+- One-tap **Add** buttons with a − / + stepper, and a cart bar at the bottom of the screen.
+- **Ordering with a table number.** The table is filled in automatically from the table's QR code. Guests can also pick it from a list or type it in, then add their name and a note for the kitchen.
+- A live order status page (Received → Preparing → Ready → Served) that updates on its own.
+- Reservations, an About page, and a Contact page.
 
-### Admin Dashboard
-- Secure login via Supabase Authentication
-- Dashboard overview with stats and activity log
-- Category management (CRUD, ordering, images, enable/disable)
-- Menu item management (CRUD, pricing in ETB, availability)
-- Restaurant settings (logo, banner, hours, social links)
-- Media library with drag-and-drop upload
-- Profile and system settings
+### Admin dashboard
+- **Orders board.** New orders appear within seconds, with a sound and a browser notification. Each card shows the **table number**, the items (with their Amharic names), the guest's note, and the total. One-click buttons move an order through Accept → Ready → Served → Paid, or cancel it. You can filter by status or by table.
+- **Tables & QR.** Create tables and download or print one QR code per table. The printed sheet is bilingual.
+- Menu items and categories have **Amharic fields**. Prices are in ETB, and you can mark items as available or sold out.
+- A dashboard with new and active orders, today's sales, and recent activity.
+- Reservations, contact messages, a media library, and restaurant settings.
 
-## Tech Stack
+## Tech stack
 
 | Layer | Technology |
 |-------|-----------|
-| Frontend | React, Vite, TypeScript, Tailwind CSS |
-| Routing | React Router DOM |
-| Forms | React Hook Form |
-| Backend | Supabase (PostgreSQL, Auth, Storage, RLS) |
-| Deployment | Vercel (frontend), Supabase Cloud (backend) |
+| Frontend | React 19, Vite, TypeScript, Tailwind CSS |
+| Backend | **Django 5 + Django REST Framework** (`backend/`) |
+| Database | **PostgreSQL** |
+| Auth | Django users + DRF token authentication |
+| Images | Django media storage |
 
-## Getting Started
+## Getting started
 
-### Prerequisites
-- Node.js 18+
-- A Supabase project ([supabase.com](https://supabase.com))
+### 1. Database (PostgreSQL)
 
-### 1. Install dependencies
+The easiest way is Docker:
+
+```bash
+docker compose up -d db
+```
+
+Or use your own PostgreSQL and create a database and user named `qrmenu`.
+
+### 2. Backend (Django)
+
+```bash
+cd backend
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env            # edit DATABASE_URL if needed
+python manage.py migrate
+python manage.py seed_menu      # loads the Daros menu (with Amharic names) + tables 1–10
+python manage.py create_admin admin@example.com 'a-strong-password'
+python manage.py runserver
+```
+
+The API is now at http://127.0.0.1:8000/api/. Django's own admin is at `/django-admin/` (create a superuser with `python manage.py createsuperuser` if you want it).
+
+Run the tests:
+
+```bash
+python manage.py test menu
+```
+
+### 3. Frontend
 
 ```bash
 npm install
-```
-
-### 2. Configure environment
-
-Copy `.env.example` to `.env` and fill in your Supabase credentials:
-
-```bash
 cp .env.example .env
-```
-
-```
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_ANON_KEY=your-anon-key
-```
-
-### 3. Set up the database
-
-Run the SQL migration files in order in the Supabase SQL Editor:
-
-1. `supabase/migrations/001_initial_schema.sql`
-2. `supabase/migrations/002_rls_policies.sql`
-3. `supabase/migrations/003_storage.sql`
-4. `supabase/migrations/004_seed_data.sql`
-
-### 4. Create an admin user
-
-In Supabase Dashboard → Authentication → Users, create a user with email/password.
-
-If you need to set the password immediately for an existing account, run the helper script below from the project root:
-
-```bash
-SUPABASE_URL=https://your-project.supabase.co \
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key \
-node scripts/set-admin-password.mjs your-admin@email.com your-strong-password
-```
-
-Then link the user to the restaurant in SQL:
-
-```sql
-UPDATE profiles
-SET restaurant_id = 'a0000000-0000-0000-0000-000000000001', role = 'admin'
-WHERE email = 'your-admin@email.com';
-```
-
-### 5. Run locally
-
-```bash
 npm run dev
 ```
 
-The project runs as **two separate applications**:
+| App | URL |
+|-----|-----|
+| Guest menu | http://localhost:5173/r/daros-hotel |
+| Guest menu for table 5 (what a table QR opens) | http://localhost:5173/r/daros-hotel/menu?table=5 |
+| Admin dashboard | http://localhost:5173/admin/login |
 
-| App | URL | Purpose |
-|-----|-----|---------|
-| **Customer Menu** | http://localhost:5173/r/sobana-hotel | Public QR menu for guests |
-| **Admin Dashboard** | http://localhost:5173/admin/login | Staff-only management panel |
+In development, Vite proxies `/api` and `/media` to Django on port 8000.
 
-Customers never see admin routes. Admins use a completely separate entry point at `/admin`.
+## How ordering works
 
-## QR Code Workflow
+1. The admin creates tables under **Admin → Tables & QR**, then prints the QR codes and puts one on each table.
+2. A guest scans the code. The menu opens with that table already selected.
+3. The guest adds dishes and taps **Place order**. The server recalculates prices from the database, so the browser can't change them.
+4. The order appears on **Admin → Orders** with the table number, and a chime plays.
+5. Staff move the order to *Preparing*, *Ready*, *Served*, then *Paid*. The guest's status page follows along.
 
-1. Place a QR code on each dining table
-2. Customer scans with their phone camera
-3. Browser opens: `https://your-domain.com/r/your-restaurant-slug`
-4. Customer browses categories and menu items
-5. Customer views food details, prices (ETB), and availability
+If a restaurant has no tables configured, guests can type any table number. Once tables exist, an order must use one of them.
 
-Generate QR codes pointing to your restaurant URL using any QR generator.
+## API overview
+
+| Method & path | Who | Purpose |
+|---|---|---|
+| `GET /api/restaurants/<slug-or-id>/` | public | Restaurant info |
+| `GET /api/categories/?restaurant=` | public | Active categories |
+| `GET /api/menu-items/?restaurant=&category=&available=1&search=` | public | Menu (search works in both languages) |
+| `GET /api/tables/?restaurant=` | public | Active tables |
+| `POST /api/orders/` | public | Place an order `{restaurant_id, table_number, items:[{menu_item_id, quantity}], customer_name?, note?, language?}` |
+| `GET /api/orders/<id>/` | public (needs the order id) | Track an order |
+| `GET /api/orders/?restaurant=&active=1&today=1&table=` | staff | List orders |
+| `PATCH /api/orders/<id>/` | staff | `{status}` |
+| `POST /api/auth/login/` | — | `{email, password}` → `{token, user}` |
+| Categories, menu items, tables, reservations, messages, media | staff | Full create/update/delete |
+
+Staff accounts can only see and manage their own restaurant.
 
 ## Deployment
 
-Customer menu and admin dashboard deploy together as **one Vercel project** (separate URLs):
+- **Backend:** build `backend/Dockerfile` (it runs migrations and then gunicorn), or run `gunicorn config.wsgi` on any host with Python. Set `DJANGO_DEBUG=false`, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `DATABASE_URL`, `CORS_ALLOWED_ORIGINS` and `CSRF_TRUSTED_ORIGINS`. Keep `backend/media/` on a persistent volume.
+- **Frontend:** `npm run build` and serve `dist/` (the `vercel.json` rewrites still apply). Set `VITE_API_URL` to your API, for example `https://api.example.com/api`, and set `VITE_PUBLIC_SITE_URL` to the menu's domain so the QR codes point to production.
 
-| App | Path |
-|-----|------|
-| Customer (QR target) | `https://YOUR_DOMAIN/r/sobana-hotel` |
-| Admin login | `https://YOUR_DOMAIN/admin/login` |
-
-### Frontend (Vercel)
-
-1. Push this repo to GitHub
-2. Import the project in [Vercel](https://vercel.com)
-3. Set environment variables:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
-   - `VITE_DEFAULT_RESTAURANT_SLUG=sobana-hotel`
-   - `VITE_USE_DEMO=false` (after Supabase migrations)
-   - `VITE_PUBLIC_SITE_URL=https://YOUR_DOMAIN` (for QR codes)
-4. Deploy
-
-### QR codes for tables
-
-1. After deploy, open **Admin → QR & Settings**
-2. Download the PNG QR code
-3. Print and place on each table  
-   The QR opens only the **customer menu**, not the admin panel.
-
-### Backend (Supabase)
-
-Already hosted on Supabase Cloud after running migrations.
-
-## Project Structure
+## Project structure
 
 ```
+backend/
+├── config/               # Django settings & URLs
+└── menu/                 # Models, API views, serializers, tests
+    ├── fixtures/daros_menu.json            # Seed menu (English + Amharic)
+    └── management/commands/                # seed_menu, create_admin
 src/
-├── apps/
-│   ├── CustomerApp.tsx   # Public menu app (index.html)
-│   └── AdminApp.tsx      # Admin dashboard app (admin/index.html)
-├── admin/
-│   └── main.tsx          # Admin entry point
-├── components/
-│   ├── admin/          # Admin-specific components
-│   ├── customer/       # Customer-facing components
-│   └── ui/             # Shared UI components
-├── contexts/           # React contexts (Auth, Restaurant)
-├── hooks/              # Custom hooks
-├── layouts/            # Page layouts
-├── lib/                # Supabase client
-├── pages/
-│   ├── admin/          # Admin dashboard pages
-│   └── customer/       # Customer website pages
-├── services/           # API service layer
-├── types/              # TypeScript types
-└── utils/              # Utility functions
-supabase/
-└── migrations/         # SQL migration scripts
+├── apps/                 # CustomerApp (index.html) & AdminApp (admin/index.html)
+├── components/           # admin/, customer/, ui/
+├── contexts/             # Auth, Cart (+ table), Orders (live admin feed), Language
+├── i18n/translations.ts  # English & Amharic UI text
+├── lib/http.ts           # Fetch client for the Django API
+├── pages/                # admin/ & customer/ pages
+└── services/api.ts       # API functions
 ```
-
-## Color Palette
-
-| Token | Value | Usage |
-|-------|-------|-------|
-| Primary | `#F1B233` | Buttons, links, highlights |
-| Hover | `#D99A12` | Button hover states |
-| Text Primary | `#222222` | Headings, body text |
-| Text Secondary | `#666666` | Descriptions, labels |
-| Border | `#E5E7EB` | Cards, inputs |
-| Success | `#22C55E` | Available status |
-| Error | `#EF4444` | Unavailable status |
 
 ## License
 

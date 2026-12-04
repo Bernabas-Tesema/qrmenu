@@ -52,5 +52,11 @@ export default defineConfig({
   server: {
     // Ensure /admin is not swallowed by the customer SPA fallback
     fs: { strict: true },
+    // Forward API + uploaded media to Django during development
+    // (changeOrigin: false keeps the browser's host, so upload URLs point back through Vite)
+    proxy: {
+      '/api': { target: process.env.VITE_DEV_API_TARGET || 'http://127.0.0.1:8000', changeOrigin: false },
+      '/media': { target: process.env.VITE_DEV_API_TARGET || 'http://127.0.0.1:8000', changeOrigin: false },
+    },
   },
 })
