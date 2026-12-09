@@ -37,6 +37,9 @@ const ReservationsAdminPage = lazy(() =>
 const MessagesAdminPage = lazy(() =>
   import('@/pages/admin/MessagesPage').then((m) => ({ default: m.MessagesAdminPage }))
 );
+const OrdersAdminPage = lazy(() =>
+  import('@/pages/admin/OrdersPage').then((m) => ({ default: m.OrdersAdminPage }))
+);
 
 export default function AdminApp() {
   useEffect(() => {
@@ -52,6 +55,7 @@ export default function AdminApp() {
               <Route path="/login" element={<AdminLoginPage />} />
               <Route path="/" element={<AdminLayout />}>
                 <Route index element={<DashboardPage />} />
+                <Route path="orders" element={<OrdersAdminPage />} />
                 <Route path="reservations" element={<ReservationsAdminPage />} />
                 <Route path="messages" element={<MessagesAdminPage />} />
                 <Route path="categories" element={<CategoriesAdminPage />} />

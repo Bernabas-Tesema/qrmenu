@@ -48,13 +48,16 @@ export function CustomerNavbar() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to={basePath} className="flex items-center">
+        <Link to={basePath} className="flex items-center gap-2.5">
           <img
             src={DAROS_LOGO}
-            alt="Daros Hotel"
-            className="h-14 w-auto max-w-[160px] object-contain sm:h-16 sm:max-w-[180px]"
+            alt="Moon Light Bar & Restaurant"
+            className="h-11 w-11 rounded-full border border-primary/40 object-cover shadow-sm sm:h-12 sm:w-12"
             draggable={false}
           />
+          <span className="font-display text-base font-bold tracking-wide text-text-primary sm:text-lg">
+            Moon Light
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">

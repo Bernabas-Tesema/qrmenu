@@ -52,5 +52,15 @@ export default defineConfig({
   server: {
     // Ensure /admin is not swallowed by the customer SPA fallback
     fs: { strict: true },
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:8001',
+        changeOrigin: true,
+      },
+      '/media': {
+        target: 'http://127.0.0.1:8001',
+        changeOrigin: true,
+      },
+    },
   },
 })

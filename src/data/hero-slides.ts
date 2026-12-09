@@ -1,51 +1,44 @@
-/** Hero slideshow images — rotates every second for a video-like banner (desktop) */
+/** Hero slideshow images — rotates for a dynamic banner (desktop) */
 export const HERO_SLIDE_IMAGES = [
-  '/images/daros-banner.jpg',
-  'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&h=900&fit=crop',
-  'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=900&fit=crop',
-  'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1600&h=900&fit=crop',
-  'https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1600&h=900&fit=crop',
-  'https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1600&h=900&fit=crop',
+  '/images/moonlight-exterior.jpg',
+  '/images/moonlight-dishes.jpg',
+  '/images/moonlight-lake.jpg',
 ];
 
-/** Fixed hero banner on mobile (portrait hotel photo) */
-export const HERO_MOBILE_BANNER = '/images/daros-banner-mobile.jpg';
+/** Fixed hero banner on mobile */
+export const HERO_MOBILE_BANNER = '/images/moonlight-exterior.jpg';
 
-export const FOOTER_BG_IMAGE =
-  'https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1600&h=900&fit=crop';
+export const FOOTER_BG_IMAGE = '/images/moonlight-lake.jpg';
 
-export const HOTEL_WEBSITE_URL = 'https://darosinternationalhotel.com/';
+export const HOTEL_WEBSITE_URL = 'https://maps.google.com/?q=Moon+Light+Bar+and+Restaurant+Hawassa';
 
-/** About-company collage images (restaurant interiors) */
+/** About-company collage images */
 export const ABOUT_COLLAGE_IMAGES = [
-  'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=900&h=700&fit=crop',
-  'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700&h=500&fit=crop',
+  '/images/moonlight-dishes.jpg',
+  '/images/moonlight-exterior.jpg',
 ];
 
-export const ABOUT_COMPANY_HEADING = 'Daros International Hotel';
+export const ABOUT_COMPANY_HEADING = 'Moon Light Bar & Restaurant';
 
 export const ABOUT_COMPANY_TEXT =
-  'Welcome to Daros International Hotel, a luxurious haven located in the vibrant city of Arbaminch, Ethiopia. Nestled in the Southern Region of Ethiopia, Arbaminch is known for its stunning natural beauty and rich cultural heritage, serving as a gateway to some of the most breathtaking landscapes in the country. Our hotel is designed to provide an unparalleled experience of calm and elegance, making it the perfect retreat for discerning travelers.';
+  'Welcome to Moon Light Bar & Restaurant in Hawassa, Ethiopia. Enjoy freshly prepared traditional Ethiopian platters, grilled specialties, pizza, pasta, and signature drinks in a warm evening atmosphere.';
 
-/** Dining table images for reservation section (base + top-right overlay) */
+/** Dining table images for reservation section */
 export const RESERVATION_TABLE_IMAGES = {
-  base: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&h=900&fit=crop',
-  overlay:
-    'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=700&h=500&fit=crop',
+  base: '/images/moonlight-lake.jpg',
+  overlay: '/images/moonlight-dishes.jpg',
 };
 
-/** Book-a-table / reservation section background (Daros dining room photo) */
-export const RESERVATION_MOBILE_BG = '/images/daros-reservation-mobile.jpg?v=2';
+/** Book-a-table / reservation section background */
+export const RESERVATION_MOBILE_BG = '/images/moonlight-lake.jpg';
 export const RESERVATION_BG = RESERVATION_MOBILE_BG;
 
 /** Prefer these dish names for home recommendations */
 export const RECOMMENDED_DISH_NAMES = [
-  'Daros Special Mixed Grill',
-  'Daros Special Pizza',
-  'Daros Special Burger',
-  'Daros Special Salad',
-  'Daros Special Wrap',
   'Special Full',
   'Fettira Special',
   'Chicken Special Burger',
+  'Special Pizza',
+  'Special Salad',
+  'Special Wrap',
 ];

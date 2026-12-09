@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Grid3X3, UtensilsCrossed, CheckCircle, Activity, CalendarDays } from 'lucide-react';
+import { Grid3X3, UtensilsCrossed, CheckCircle, Activity, CalendarDays, ShoppingBag } from 'lucide-react';
 import { AdminHeader } from '@/components/admin/Sidebar';
 import { Card, CardBody } from '@/components/ui/Card';
 import { PageLoader } from '@/components/ui/Loading';
@@ -42,6 +42,13 @@ export function DashboardPage() {
     { label: 'Total Categories', value: stats?.totalCategories ?? 0, icon: Grid3X3, color: 'text-primary bg-primary/10' },
     { label: 'Total Menu Items', value: stats?.totalMenuItems ?? 0, icon: UtensilsCrossed, color: 'text-blue-600 bg-blue-50' },
     { label: 'Available Items', value: stats?.availableItems ?? 0, icon: CheckCircle, color: 'text-success bg-success/10' },
+    {
+      label: 'Pending Orders',
+      value: stats?.pendingOrders ?? 0,
+      icon: ShoppingBag,
+      color: 'text-primary bg-primary/10',
+      to: '/orders',
+    },
     {
       label: 'Pending Reservations',
       value: stats?.pendingReservations ?? 0,

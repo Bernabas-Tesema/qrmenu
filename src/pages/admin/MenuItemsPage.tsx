@@ -327,8 +327,8 @@ export function MenuItemsAdminPage() {
             folder="menu-items"
           />
           <p className="text-xs text-text-secondary">
-            Each item gets a photo by name automatically. Upload here to replace it — saved to
-            Supabase when you click Save.
+            Each item gets a photo by name automatically. Upload here to replace it — saved to the
+            backend when you click Save.
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="flex items-center gap-3 rounded-xl border border-border px-4 py-3">

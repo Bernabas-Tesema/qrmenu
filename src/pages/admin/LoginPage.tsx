@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { Lock, Mail } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
-import { isSupabaseConfigured } from '@/lib/supabase';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { DAROS_LOGO } from '@/constants/branding';
@@ -40,8 +39,8 @@ export function AdminLoginPage() {
     } catch (e) {
       const message = e instanceof Error ? e.message : 'Invalid credentials';
       setError(
-        message.includes('Invalid login credentials') || message.includes('Invalid credentials')
-          ? 'The email or password is incorrect. If this account is new, make sure it exists in Supabase Auth and that the password was set with the admin script.'
+        message.includes('Invalid') || message.includes('credentials')
+          ? 'The email or password is incorrect. Ensure your Django admin user exists (run seed_daros or createsuperuser).'
           : message
       );
     } finally {
@@ -55,27 +54,17 @@ export function AdminLoginPage() {
         <div className="text-center">
           <img
             src={DAROS_LOGO}
-            alt="Daros Hotel"
-            className="mx-auto h-36 w-auto max-w-[280px] object-contain"
+            alt="Moon Light Bar & Restaurant"
+            className="mx-auto h-32 w-32 rounded-full border-2 border-primary/40 object-cover shadow-md"
             draggable={false}
           />
           <h1 className="mt-4 font-display text-2xl font-bold text-text-primary">
-            Daros Admin Dashboard
+            Moon Light Admin Dashboard
           </h1>
           <p className="mt-1 text-sm text-text-secondary">
             Sign in to manage menu, categories, and restaurant settings
           </p>
         </div>
-
-        {!isSupabaseConfigured() && (
-          <div className="mt-8 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-            Supabase is not configured on this server. Add{' '}
-            <code className="rounded bg-amber-100 px-1">VITE_SUPABASE_URL</code> and{' '}
-            <code className="rounded bg-amber-100 px-1">VITE_SUPABASE_ANON_KEY</code> in Vercel
-            (or your <code className="rounded bg-amber-100 px-1">.env</code> file locally), then
-            redeploy.
-          </div>
-        )}
 
         <form
           onSubmit={handleSubmit(onSubmit)}

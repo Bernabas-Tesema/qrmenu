@@ -5,6 +5,7 @@ import { useRestaurant } from '@/contexts/RestaurantContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { PageLoader } from '@/components/ui/Loading';
 import { getImageUrl } from '@/utils';
+import { DAROS_LOGO } from '@/constants/branding';
 import {
   ABOUT_COLLAGE_IMAGES,
   ABOUT_COMPANY_HEADING,
@@ -16,7 +17,7 @@ import {
 
 /** Short home-page about blurb (full story is on About page) */
 const HOME_ABOUT_BLURB =
-  'A luxurious haven in Arbaminch, Ethiopia — calm hospitality and memorable dining.';
+  'A welcoming dining destination in Hawassa, Ethiopia — great food, drinks, and memorable hospitality.';
 
 function useIsMobile(breakpoint = 768) {
   const [isMobile, setIsMobile] = useState(() =>
@@ -47,7 +48,7 @@ export function HomePage() {
     ...HERO_SLIDE_IMAGES.filter((src) => src !== bannerFallback && src !== restaurant?.banner),
   ];
 
-  // Desktop only: rotate banner photos. Mobile keeps the first photo only.
+  // Desktop only: rotate banner photos every 4 seconds. Mobile keeps the primary photo.
   useEffect(() => {
     if (isMobile || slides.length < 2) {
       setSlideIndex(0);
@@ -55,19 +56,20 @@ export function HomePage() {
     }
     const id = window.setInterval(() => {
       setSlideIndex((i) => (i + 1) % slides.length);
-    }, 1000);
+    }, 4000);
     return () => window.clearInterval(id);
   }, [isMobile, slides.length]);
 
   if (!restaurant) return <PageLoader />;
 
   const collageMain = ABOUT_COLLAGE_IMAGES[0];
+  const collageSecondary = ABOUT_COLLAGE_IMAGES[1];
   const mobileBanner = HERO_MOBILE_BANNER;
 
   return (
     <div>
-      {/* Hero — mobile: hotel night photo; desktop: slideshow */}
-      <section className="relative h-[60vh] min-h-[380px] overflow-hidden bg-[#1a1510] sm:h-[70vh] sm:min-h-[480px]">
+      {/* Hero — Moon Light Bar & Restaurant */}
+      <section className="relative h-[68vh] min-h-[440px] overflow-hidden bg-[#1e1918] sm:h-[76vh] sm:min-h-[540px]">
         {isMobile ? (
           <img
             src={mobileBanner}
@@ -80,20 +82,26 @@ export function HomePage() {
               key={src}
               src={src}
               alt=""
-              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
                 i === slideIndex ? 'opacity-100' : 'opacity-0'
               }`}
             />
           ))
         )}
-        <div className="absolute inset-0 bg-black/55" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#1a1615]/75 via-[#1a1615]/55 to-[#1a1615]/85" />
         <div className="relative flex h-full items-center justify-center">
           <div className="mx-auto w-full max-w-3xl px-4 text-center sm:px-6 lg:px-8">
             <div className="animate-slide-up">
-              <p className="text-sm font-medium uppercase tracking-[0.2em] text-white sm:text-base">
-                {t('welcomeTo')}
+              <img
+                src={restaurant.logo || DAROS_LOGO}
+                alt={restaurant.name}
+                className="mx-auto mb-4 h-24 w-24 rounded-full border-2 border-[#C89B6E]/70 object-cover shadow-2xl sm:h-28 sm:w-28"
+                draggable={false}
+              />
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#E6C7A8] sm:text-sm">
+                {t('welcomeTo')} · Hawassa
               </p>
-              <h1 className="mt-2 whitespace-nowrap font-sans text-2xl font-bold uppercase tracking-wide text-white sm:text-4xl md:text-5xl lg:text-6xl">
+              <h1 className="mt-2 font-display text-3xl font-bold tracking-wide text-white sm:text-5xl md:text-6xl">
                 {restaurant.name}
               </h1>
               {restaurant.welcome_message && (
@@ -104,13 +112,13 @@ export function HomePage() {
               <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row sm:gap-4">
                 <Link
                   to={`${basePath}/menu`}
-                  className="inline-flex min-w-[160px] items-center justify-center bg-primary px-6 py-3 text-xs font-semibold uppercase tracking-wider text-text-primary transition-colors hover:bg-primary-hover"
+                  className="inline-flex min-w-[170px] items-center justify-center rounded-xl bg-primary px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-white shadow-lg transition-colors hover:bg-primary-hover"
                 >
                   {t('viewMenus')}
                 </Link>
                 <Link
                   to={`${basePath}/reservation`}
-                  className="inline-flex min-w-[160px] items-center justify-center border border-primary bg-transparent px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-primary/10"
+                  className="inline-flex min-w-[170px] items-center justify-center rounded-xl border border-[#E6C7A8] bg-[#1a1615]/40 px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm transition-colors hover:bg-primary/20"
                 >
                   {t('findATable')}
                 </Link>
@@ -120,39 +128,59 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* About — compact + centered (no image on mobile) */}
-      <section className="bg-white px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <div className="relative mx-auto mb-5 hidden w-full overflow-hidden sm:mb-6 sm:block">
-            <img
-              src={collageMain}
-              alt=""
-              className="h-auto w-full object-contain shadow-md lg:h-[60vh] lg:object-cover"
-            />
-            <div className="absolute bottom-3 left-3 bg-[#2a2a2a] px-3 py-2">
-              <p className="max-w-[9rem] text-left text-xs font-medium leading-snug text-white">
-                {t('vastExperience')}
+      {/* About & Signature Dishes */}
+      <section className="bg-[#FAF7F4] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <div className="mx-auto max-w-4xl">
+          <div className="grid items-center gap-8 md:grid-cols-2">
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-[#262120] shadow-lg">
+              <img
+                src={collageMain}
+                alt="Moon Light dishes"
+                className="h-72 w-full object-cover sm:h-96"
+              />
+              {collageSecondary && (
+                <img
+                  src={collageSecondary}
+                  alt="Moon Light Hawassa"
+                  className="absolute bottom-3 right-3 hidden h-24 w-32 rounded-xl border-2 border-[#C89B6E] object-cover shadow-xl sm:block"
+                />
+              )}
+              <div className="absolute bottom-3 left-3 rounded-lg bg-[#262120]/90 px-3 py-2 backdrop-blur-sm">
+                <p className="max-w-[9rem] text-left text-xs font-medium leading-snug text-[#E6C7A8]">
+                  {t('vastExperience')}
+                </p>
+              </div>
+            </div>
+
+            <div className="text-center md:text-left">
+              <p className="font-display text-sm italic text-primary sm:text-base">
+                {t('aboutOurCompany')}
               </p>
+              <h2 className="mt-1 font-display text-2xl font-bold text-text-primary sm:text-3xl">
+                {ABOUT_COMPANY_HEADING}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-text-secondary sm:text-base">
+                {HOME_ABOUT_BLURB}
+              </p>
+              <div className="mt-5 flex flex-wrap justify-center gap-3 md:justify-start">
+                <Link
+                  to={`${basePath}/menu`}
+                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-primary-hover"
+                >
+                  {t('viewMenus')}
+                </Link>
+                <a
+                  href={HOTEL_WEBSITE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-primary/50 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-text-primary transition-colors hover:bg-primary/10"
+                >
+                  {t('discoverMore')}
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </div>
           </div>
-          <p className="font-display text-sm italic text-primary sm:text-base">
-            {t('aboutOurCompany')}
-          </p>
-          <h2 className="mt-1 font-display text-2xl font-bold text-[#1e3a5f] sm:text-3xl">
-            {ABOUT_COMPANY_HEADING}
-          </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-text-secondary">
-            {HOME_ABOUT_BLURB}
-          </p>
-          <a
-            href={HOTEL_WEBSITE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-2 bg-primary px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-primary-hover"
-          >
-            {t('discoverMore')}
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
         </div>
       </section>
 

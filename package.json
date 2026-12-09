@@ -8,12 +8,10 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "lint": "tsc --noEmit",
-    "setup-admin": "node scripts/set-admin-password.mjs",
-    "setup-storage": "node scripts/setup-storage.mjs",
-    "seed-menu": "npx tsx scripts/seed-full-menu.ts"
+    "backend": "python backend/manage.py runserver 8001",
+    "backend:seed": "python backend/manage.py migrate && python backend/manage.py seed_daros"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.49.8",
     "clsx": "^2.1.1",
     "lucide-react": "^0.511.0",
     "react": "^19.1.0",

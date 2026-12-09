@@ -33,10 +33,10 @@ export function SettingsPage() {
           <section className="rounded-2xl border border-border bg-white p-6 shadow-sm">
             <h2 className="text-lg font-semibold text-text-primary">Environment</h2>
             <ul className="mt-4 space-y-2 text-sm text-text-secondary">
-              <li>Frontend: Vercel (customer + admin)</li>
-              <li>Backend: Supabase Cloud</li>
-              <li>Storage: Supabase Storage</li>
-              <li>Auth: Supabase Authentication</li>
+              <li>Frontend: React + Vite (customer + admin)</li>
+              <li>Backend: Django REST Framework</li>
+              <li>Storage: Django Media Storage</li>
+              <li>Auth: JWT (SimpleJWT)</li>
             </ul>
           </section>
         </div>

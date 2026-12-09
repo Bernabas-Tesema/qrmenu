@@ -14,17 +14,19 @@ import {
   ChevronLeft,
   ExternalLink,
   QrCode,
+  ShoppingBag,
 } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/utils';
 import { useAuth } from '@/contexts/AuthContext';
 import { getCustomerMenuUrl } from '@/components/admin/QrCodePanel';
 import { Badge } from '@/components/ui/Badge';
-import { useReservationNotifications } from '@/hooks';
+import { useOrderNotifications, useReservationNotifications } from '@/hooks';
 import { DAROS_LOGO } from '@/constants/branding';
 
 const navItems = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/orders', label: 'Orders', icon: ShoppingBag },
   { to: '/reservations', label: 'Reservations', icon: CalendarDays },
   { to: '/messages', label: 'Messages', icon: Mail },
   { to: '/categories', label: 'Categories', icon: Grid3X3 },
@@ -40,6 +42,9 @@ export function AdminSidebar() {
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pendingCount } = useReservationNotifications(profile?.restaurant_id ?? undefined);
+  const { pendingCount: pendingOrdersCount } = useOrderNotifications(
+    profile?.restaurant_id ?? undefined
+  );
 
   const handleLogout = async () => {
     await signOut();
@@ -51,12 +56,12 @@ export function AdminSidebar() {
       <div className="flex h-16 items-center gap-3 border-b border-border px-5">
         <img
           src={DAROS_LOGO}
-          alt="Daros Hotel"
-          className="h-11 w-auto max-w-[120px] shrink-0 object-contain"
+          alt="Moon Light Bar & Restaurant"
+          className="h-11 w-11 shrink-0 rounded-full border border-primary/30 object-cover"
           draggable={false}
         />
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-text-primary truncate">Daros Admin</p>
+          <p className="text-sm font-semibold text-text-primary truncate">Moon Light Admin</p>
           <p className="text-xs text-text-secondary truncate">
             {profile?.full_name || profile?.email || 'Administrator'}
           </p>
@@ -81,6 +86,11 @@ export function AdminSidebar() {
           >
             <Icon className="h-5 w-5" />
             <span className="flex-1">{label}</span>
+            {label === 'Orders' && pendingOrdersCount > 0 && (
+              <Badge variant="error" className="min-w-7 justify-center px-2 py-0.5 text-[11px]">
+                {pendingOrdersCount}
+              </Badge>
+            )}
             {label === 'Reservations' && pendingCount > 0 && (
               <Badge variant="error" className="min-w-7 justify-center px-2 py-0.5 text-[11px]">
                 {pendingCount}

@@ -93,6 +93,7 @@ export interface DashboardStats {
   availableItems: number;
   unavailableItems: number;
   pendingReservations?: number;
+  pendingOrders?: number;
 }
 
 export type ReservationStatus = 'pending' | 'confirmed' | 'cancelled' | 'completed';
@@ -177,4 +178,40 @@ export interface MenuItemFormData {
   category_id: string;
   availability: AvailabilityStatus;
   display_order: number;
+}
+
+export type OrderStatus = 'pending' | 'preparing' | 'ready' | 'completed' | 'cancelled';
+
+export interface OrderItem {
+  id: string;
+  menu_item_id: string | null;
+  item_name: string;
+  unit_price: number;
+  quantity: number;
+}
+
+export interface Order {
+  id: string;
+  restaurant_id: string;
+  table_number: string;
+  customer_name: string | null;
+  notes: string | null;
+  status: OrderStatus;
+  total_amount: number;
+  items: OrderItem[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OrderFormPayload {
+  restaurant_id: string;
+  table_number: string;
+  customer_name?: string;
+  notes?: string;
+  items: {
+    menu_item_id?: string;
+    item_name: string;
+    unit_price: number;
+    quantity: number;
+  }[];
 }

@@ -1,5 +1,6 @@
-/** Official Daros Hotel logo — use this path everywhere; do not restyle or overlay text */
-export const DAROS_LOGO = '/images/daros-logo.png?v=3';
+/** Official Moon Light Bar & Restaurant logo — use this path everywhere */
+export const DAROS_LOGO = '/images/moonlight-logo.jpg';
+export const MOONLIGHT_LOGO = '/images/moonlight-logo.jpg';
 
 export const DAROS_SOCIAL = {
   instagram: 'https://www.instagram.com/darosinternational?igsh=NGo5M2NzOHIzZnNo',

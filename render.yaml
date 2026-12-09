@@ -1,0 +1,26 @@
+databases:
+  - name: moonlight-db
+    plan: free
+    databaseName: moonlight_qrmenu
+    user: moonlight_user
+
+services:
+  - type: web
+    name: moonlight-qrmenu
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/restaurants/slug/daros-hotel/
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: moonlight-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_ADMIN_EMAIL
+        value: admin@daroshotel.et
+      - key: DJANGO_ADMIN_PASSWORD
+        value: admin123456

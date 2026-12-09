@@ -7,16 +7,16 @@ export const SOBANA_RESTAURANT_ID = 'b0000000-0000-0000-0000-000000000001';
 export const SOBANA_RESTAURANT: Restaurant = {
   id: SOBANA_RESTAURANT_ID,
   slug: 'daros-hotel',
-  name: 'Daros Hotel Service PLC',
-  logo: '/images/daros-logo.png?v=3',
-  banner: '/images/daros-banner.jpg',
+  name: 'Moon Light Bar & Restaurant',
+  logo: '/images/moonlight-logo.jpg',
+  banner: '/images/moonlight-exterior.jpg',
   description:
-    'Welcome to Daros Hotel Arba Minch — enjoy our full restaurant menu featuring traditional Ethiopian dishes, international cuisine, fresh seafood, pizza, pasta, and premium beverages.',
+    'Welcome to Moon Light Bar & Restaurant in Hawassa — enjoy our full menu featuring traditional Ethiopian dishes, international cuisine, fresh fish, pizza, pasta, and premium beverages.',
   phone: '+251 912 549 009',
-  email: 'info@daroshotel.et',
-  address: 'Arba Minch, Ethiopia',
+  email: 'info@moonlighthawassa.et',
+  address: 'Hawassa, Ethiopia',
   welcome_message:
-    'We serve traditional Ethiopian dishes, international cuisine, fresh seafood, pizza, pasta, and premium beverages with locally inspired hospitality. Come and indulge your senses',
+    'We serve traditional Ethiopian dishes, international cuisine, fresh seafood, pizza, pasta, and premium beverages in Hawassa. Come and indulge your senses.',
   opening_hours: {
     monday: '6:00 AM - 11:00 PM',
     tuesday: '6:00 AM - 11:00 PM',
@@ -30,7 +30,7 @@ export const SOBANA_RESTAURANT: Restaurant = {
     instagram: 'https://www.instagram.com/darosinternational?igsh=NGo5M2NzOHIzZnNo',
     tiktok: 'https://www.tiktok.com/@daros.internationalhotel?_r=1&_t=ZS-98er6BSSoz4',
   },
-  google_maps_url: 'https://maps.google.com/?q=Daros+International+Hotel+Arba+Minch',
+  google_maps_url: 'https://maps.google.com/?q=Moon+Light+Bar+and+Restaurant+Hawassa',
   created_at: new Date().toISOString(),
   updated_at: new Date().toISOString(),
 };
@@ -420,12 +420,7 @@ export const PRICE_NOTE =
   'All prices include 15% VAT and 10% service charge.';
 
 export function isDemoMode(): boolean {
-  const url = import.meta.env.VITE_SUPABASE_URL;
-  const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
-  if (import.meta.env.VITE_USE_DEMO === 'true') return true;
-  if (!url || !key) return true;
-  if (url.includes('placeholder') || key === 'placeholder-key') return true;
-  return false;
+  return import.meta.env.VITE_USE_DEMO === 'true';
 }
 
 export function getDemoRestaurantBySlug(slug: string): Restaurant | null {

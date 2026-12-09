@@ -1,17 +1,19 @@
-import { supabase, STORAGE_BUCKET } from '@/lib/supabase';
+import { apiFetch, getAccessToken, resolveMediaUrl } from '@/lib/apiClient';
 import type {
   Restaurant,
   Category,
   MenuItem,
   DashboardStats,
   ActivityLog,
-  OpeningHours,
-  SocialLinks,
+  Profile,
   Reservation,
   ReservationFormPayload,
   ReservationStatus,
   ContactMessage,
   ContactMessagePayload,
+  Order,
+  OrderFormPayload,
+  OrderStatus,
 } from '@/types';
 import { resolveCategoryImage } from '@/data/menu-images';
 import {
@@ -51,139 +53,71 @@ function useLocalData(): boolean {
   return isDemoMode();
 }
 
-function hasSupabaseConfig(): boolean {
-  const url = import.meta.env.VITE_SUPABASE_URL;
-  const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
+export { SOBANA_RESTAURANT_ID };
 
-  return Boolean(url && key && !url.includes('placeholder') && key !== 'placeholder-key');
+function normalizeCategory(category: Category): Category {
+  return {
+    ...category,
+    image: resolveCategoryImage(category.name, resolveMediaUrl(category.image)),
+  };
 }
 
-export { SOBANA_RESTAURANT_ID };
+function normalizeMenuItem(item: MenuItem): MenuItem {
+  return {
+    ...item,
+    image: resolveMediaUrl(item.image),
+    price: Number(item.price),
+    category: item.category ? normalizeCategory(item.category) : undefined,
+  };
+}
+
+function normalizeRestaurant(r: Restaurant): Restaurant {
+  return {
+    ...r,
+    logo: resolveMediaUrl(r.logo),
+    banner: resolveMediaUrl(r.banner),
+  };
+}
 
 // ─── Restaurant ───────────────────────────────────────────────
 
 export async function getRestaurantBySlug(slug: string): Promise<Restaurant | null> {
-  if (isDemoMode()) return getDemoRestaurantBySlug(slug);
+  if (useLocalData()) return getDemoRestaurantBySlug(slug);
 
-  const { data, error } = await supabase
-    .from('restaurants')
-    .select('*')
-    .eq('slug', slug)
-    .maybeSingle();
-
-  if (error || !data) return getDemoRestaurantBySlug(slug);
-  return mapRestaurant(data);
+  try {
+    const data = await apiFetch<Restaurant>(`/restaurants/slug/${encodeURIComponent(slug)}/`, {
+      skipAuth: true,
+    });
+    return normalizeRestaurant(data);
+  } catch {
+    return getDemoRestaurantBySlug(slug);
+  }
 }
 
 export async function getRestaurantById(id: string): Promise<Restaurant | null> {
-  if (isDemoMode()) return getDemoRestaurantById(id);
+  if (useLocalData()) return getDemoRestaurantById(id);
 
-  const { data, error } = await supabase
-    .from('restaurants')
-    .select('*')
-    .eq('id', id)
-    .maybeSingle();
-
-  if (error || !data) return getDemoRestaurantById(id);
-  return mapRestaurant(data);
+  try {
+    const data = await apiFetch<Restaurant>(`/restaurants/${encodeURIComponent(id)}/`, {
+      skipAuth: true,
+    });
+    return normalizeRestaurant(data);
+  } catch {
+    return getDemoRestaurantById(id);
+  }
 }
 
 export async function updateRestaurant(
   id: string,
   updates: Partial<Restaurant>
 ): Promise<Restaurant | null> {
-  if (isDemoMode()) return getDemoRestaurantById(id);
+  if (useLocalData()) return getDemoRestaurantById(id);
 
-  const { data, error } = await supabase
-    .from('restaurants')
-    .update({
-      ...updates,
-      opening_hours: updates.opening_hours as unknown as Record<string, string>,
-      social_links: updates.social_links as unknown as Record<string, string>,
-      updated_at: new Date().toISOString(),
-    })
-    .eq('id', id)
-    .select()
-    .single();
-
-  if (error) throw new Error(error.message);
-  return mapRestaurant(data);
-}
-
-function mapRestaurant(row: Record<string, unknown>): Restaurant {
-  return {
-    id: row.id as string,
-    slug: row.slug as string,
-    name: row.name as string,
-    logo: row.logo as string | null,
-    banner: row.banner as string | null,
-    description: row.description as string | null,
-    phone: row.phone as string | null,
-    email: row.email as string | null,
-    address: row.address as string | null,
-    opening_hours: (row.opening_hours as OpeningHours) || null,
-    social_links: (row.social_links as SocialLinks) || null,
-    google_maps_url: row.google_maps_url as string | null,
-    welcome_message: row.welcome_message as string | null,
-    created_at: row.created_at as string,
-    updated_at: row.updated_at as string,
-  };
-}
-
-function mapCategory(row: Record<string, unknown>): Category {
-  const name = row.name as string;
-  const storedImage = row.image as string | null;
-  return {
-    id: row.id as string,
-    restaurant_id: row.restaurant_id as string,
-    name,
-    image: resolveCategoryImage(name, storedImage),
-    display_order: Number(row.display_order ?? 0),
-    status: (row.status as Category['status']) || 'active',
-    created_at: row.created_at as string,
-  };
-}
-
-function isSupabaseMenuConsistent(categories: Category[], items: MenuItem[]): boolean {
-  if (categories.length === 0 || items.length === 0) return false;
-  const categoryIds = new Set(categories.map((category) => category.id));
-  return items.some((item) => categoryIds.has(item.category_id));
-}
-
-async function fetchSupabaseCategories(
-  restaurantId: string,
-  activeOnly: boolean
-): Promise<Category[]> {
-  let query = supabase
-    .from('categories')
-    .select('*')
-    .eq('restaurant_id', restaurantId)
-    .order('display_order', { ascending: true });
-
-  if (activeOnly) query = query.eq('status', 'active');
-
-  const { data, error } = await query;
-  if (error) throw error;
-  return (data || []).map((row) => mapCategory(row as Record<string, unknown>));
-}
-
-async function fetchSupabaseMenuItems(
-  restaurantId: string,
-  categoryId?: string,
-  availableOnly = false
-): Promise<MenuItem[]> {
-  let query = supabase
-    .from('menu_items')
-    .select('*, category:categories(*)')
-    .eq('restaurant_id', restaurantId)
-    .order('display_order', { ascending: true });
-
-  if (categoryId) query = query.eq('category_id', categoryId);
-  if (availableOnly) query = query.eq('availability', 'available');
-
-  const { data, error } = await query;
-  if (error) throw error;
-  return (data || []).map((row) => mapMenuItem(row as Record<string, unknown>));
+  const data = await apiFetch<Restaurant>(`/restaurants/${encodeURIComponent(id)}/`, {
+    method: 'PATCH',
+    body: JSON.stringify(updates),
+  });
+  return normalizeRestaurant(data);
 }
 
 function demoMenuItems(
@@ -201,14 +135,12 @@ export async function getCategories(restaurantId: string, activeOnly = false): P
   if (useLocalData()) return demoGetCategories(restaurantId, activeOnly);
 
   try {
-    const categories = await fetchSupabaseCategories(restaurantId, activeOnly);
-    const items = await fetchSupabaseMenuItems(restaurantId, undefined, false);
-
-    if (!isSupabaseMenuConsistent(categories, items)) {
-      return demoGetCategories(restaurantId, activeOnly);
-    }
-
-    return categories;
+    const params = new URLSearchParams({ restaurant_id: restaurantId });
+    if (activeOnly) params.set('active_only', 'true');
+    const data = await apiFetch<Category[]>(`/categories/?${params.toString()}`, {
+      skipAuth: true,
+    });
+    return data.map(normalizeCategory);
   } catch {
     return demoGetCategories(restaurantId, activeOnly);
   }
@@ -219,9 +151,14 @@ export async function getCategoryById(id: string): Promise<Category | null> {
     return demoGetCategories(SOBANA_RESTAURANT_ID).find((c) => c.id === id) || getDemoCategoryById(id);
   }
 
-  const { data, error } = await supabase.from('categories').select('*').eq('id', id).single();
-  if (error) return getDemoCategoryById(id);
-  return mapCategory(data);
+  try {
+    const data = await apiFetch<Category>(`/categories/${encodeURIComponent(id)}/`, {
+      skipAuth: true,
+    });
+    return normalizeCategory(data);
+  } catch {
+    return getDemoCategoryById(id);
+  }
 }
 
 export async function createCategory(
@@ -229,22 +166,21 @@ export async function createCategory(
 ): Promise<Category> {
   if (useLocalData()) return demoCreateCategory(category);
 
-  const { data, error } = await supabase.from('categories').insert(category).select().single();
-  if (error) throw new Error(error.message);
-  return mapCategory(data);
+  const data = await apiFetch<Category>('/categories/', {
+    method: 'POST',
+    body: JSON.stringify(category),
+  });
+  return normalizeCategory(data);
 }
 
 export async function updateCategory(id: string, updates: Partial<Category>): Promise<Category> {
   if (useLocalData()) return demoUpdateCategory(id, updates);
 
-  const { data, error } = await supabase
-    .from('categories')
-    .update(updates)
-    .eq('id', id)
-    .select()
-    .single();
-  if (error) throw new Error(error.message);
-  return mapCategory(data);
+  const data = await apiFetch<Category>(`/categories/${encodeURIComponent(id)}/`, {
+    method: 'PATCH',
+    body: JSON.stringify(updates),
+  });
+  return normalizeCategory(data);
 }
 
 export async function deleteCategory(id: string): Promise<void> {
@@ -252,17 +188,19 @@ export async function deleteCategory(id: string): Promise<void> {
     demoDeleteCategory(id);
     return;
   }
-  const { error } = await supabase.from('categories').delete().eq('id', id);
-  if (error) throw new Error(error.message);
+  await apiFetch<void>(`/categories/${encodeURIComponent(id)}/`, {
+    method: 'DELETE',
+  });
 }
 
 export async function reorderCategories(
   items: { id: string; display_order: number }[]
 ): Promise<void> {
-  const updates = items.map(({ id, display_order }) =>
-    supabase.from('categories').update({ display_order }).eq('id', id)
-  );
-  await Promise.all(updates);
+  if (useLocalData()) return;
+  await apiFetch('/categories/reorder/', {
+    method: 'POST',
+    body: JSON.stringify({ items }),
+  });
 }
 
 // ─── Menu Items ───────────────────────────────────────────────
@@ -279,14 +217,13 @@ export async function getMenuItems(
   }
 
   try {
-    const categories = await fetchSupabaseCategories(restaurantId, false);
-    const items = await fetchSupabaseMenuItems(restaurantId, categoryId, availableOnly);
-
-    if (!isSupabaseMenuConsistent(categories, items)) {
-      return demoMenuItems(restaurantId, categoryId, availableOnly);
-    }
-
-    return items;
+    const params = new URLSearchParams({ restaurant_id: restaurantId });
+    if (categoryId) params.set('category_id', categoryId);
+    if (availableOnly) params.set('available_only', 'true');
+    const data = await apiFetch<MenuItem[]>(`/menu-items/?${params.toString()}`, {
+      skipAuth: true,
+    });
+    return data.map(normalizeMenuItem);
   } catch {
     return demoMenuItems(restaurantId, categoryId, availableOnly);
   }
@@ -295,14 +232,14 @@ export async function getMenuItems(
 export async function getMenuItemById(id: string): Promise<MenuItem | null> {
   if (useLocalData()) return demoGetMenuItemById(id);
 
-  const { data, error } = await supabase
-    .from('menu_items')
-    .select('*, category:categories(*)')
-    .eq('id', id)
-    .single();
-
-  if (error) return demoGetMenuItemById(id);
-  return mapMenuItem(data);
+  try {
+    const data = await apiFetch<MenuItem>(`/menu-items/${encodeURIComponent(id)}/`, {
+      skipAuth: true,
+    });
+    return normalizeMenuItem(data);
+  } catch {
+    return demoGetMenuItemById(id);
+  }
 }
 
 export async function searchMenuItems(
@@ -313,18 +250,19 @@ export async function searchMenuItems(
     return searchDemoMenuItems(restaurantId, query).filter((i) => i.availability === 'available');
   }
 
-  const { data, error } = await supabase
-    .from('menu_items')
-    .select('*, category:categories(*)')
-    .eq('restaurant_id', restaurantId)
-    .eq('availability', 'available')
-    .or(`name.ilike.%${query}%,description.ilike.%${query}%`)
-    .order('name');
-
-  if (error) {
+  try {
+    const params = new URLSearchParams({
+      restaurant_id: restaurantId,
+      available_only: 'true',
+      q: query,
+    });
+    const data = await apiFetch<MenuItem[]>(`/menu-items/?${params.toString()}`, {
+      skipAuth: true,
+    });
+    return data.map(normalizeMenuItem);
+  } catch {
     return searchDemoMenuItems(restaurantId, query).filter((i) => i.availability === 'available');
   }
-  return (data || []).map(mapMenuItem);
 }
 
 export async function createMenuItem(
@@ -332,13 +270,11 @@ export async function createMenuItem(
 ): Promise<MenuItem> {
   if (useLocalData()) return demoCreateMenuItem(item);
 
-  const { data, error } = await supabase
-    .from('menu_items')
-    .insert(item)
-    .select('*, category:categories(*)')
-    .single();
-  if (error) throw new Error(error.message);
-  return mapMenuItem(data);
+  const data = await apiFetch<MenuItem>('/menu-items/', {
+    method: 'POST',
+    body: JSON.stringify(item),
+  });
+  return normalizeMenuItem(data);
 }
 
 export async function updateMenuItem(
@@ -350,22 +286,11 @@ export async function updateMenuItem(
 
   if (useLocalData()) return demoUpdateMenuItem(id, rest);
 
-  const { data, error } = await supabase
-    .from('menu_items')
-    .update({ ...rest, updated_at: new Date().toISOString() })
-    .eq('id', id)
-    .select('*, category:categories(*)')
-    .single();
-
-  if (error) {
-    if (/schema cache|could not find the table/i.test(error.message)) {
-      throw new Error(
-        'Database tables are missing. In Supabase SQL Editor run: 001_initial_schema.sql, then 002_rls_policies.sql, then 010_daros_restaurant.sql'
-      );
-    }
-    throw new Error(error.message);
-  }
-  return mapMenuItem(data);
+  const data = await apiFetch<MenuItem>(`/menu-items/${encodeURIComponent(id)}/`, {
+    method: 'PATCH',
+    body: JSON.stringify(rest),
+  });
+  return normalizeMenuItem(data);
 }
 
 export async function deleteMenuItem(id: string): Promise<void> {
@@ -373,8 +298,9 @@ export async function deleteMenuItem(id: string): Promise<void> {
     demoDeleteMenuItem(id);
     return;
   }
-  const { error } = await supabase.from('menu_items').delete().eq('id', id);
-  if (error) throw new Error(error.message);
+  await apiFetch<void>(`/menu-items/${encodeURIComponent(id)}/`, {
+    method: 'DELETE',
+  });
 }
 
 export async function getRelatedMenuItems(
@@ -382,48 +308,17 @@ export async function getRelatedMenuItems(
   categoryId: string,
   limit = 4
 ): Promise<MenuItem[]> {
-  if (isDemoMode()) return getDemoRelatedItems(itemId, categoryId, limit);
+  if (useLocalData()) return getDemoRelatedItems(itemId, categoryId, limit);
 
-  const { data, error } = await supabase
-    .from('menu_items')
-    .select('*, category:categories(*)')
-    .eq('category_id', categoryId)
-    .neq('id', itemId)
-    .eq('availability', 'available')
-    .limit(limit);
-
-  if (error) return getDemoRelatedItems(itemId, categoryId, limit);
-  return (data || []).map(mapMenuItem);
-}
-
-function mapMenuItem(row: Record<string, unknown>): MenuItem {
-  const category_id = row.category_id as string;
-  const name = row.name as string;
-  const storedImage = row.image as string | null;
-  const category = row.category ? mapCategory(row.category as Record<string, unknown>) : undefined;
-  const availabilityRaw = row.availability;
-  const legacyAvailable = row.available as boolean | undefined;
-  const availability: MenuItem['availability'] =
-    availabilityRaw === 'available' || availabilityRaw === 'unavailable'
-      ? availabilityRaw
-      : legacyAvailable === false
-        ? 'unavailable'
-        : 'available';
-
-  return {
-    id: row.id as string,
-    category_id,
-    restaurant_id: row.restaurant_id as string,
-    name,
-    description: row.description as string | null,
-    image: storedImage ?? null,
-    price: Number(row.price),
-    availability,
-    display_order: Number(row.display_order ?? 0),
-    created_at: row.created_at as string,
-    updated_at: row.updated_at as string,
-    category,
-  };
+  try {
+    const data = await apiFetch<MenuItem[]>(
+      `/menu-items/${encodeURIComponent(itemId)}/related/?limit=${limit}`,
+      { skipAuth: true }
+    );
+    return data.map(normalizeMenuItem);
+  } catch {
+    return getDemoRelatedItems(itemId, categoryId, limit);
+  }
 }
 
 // ─── Dashboard ───────────────────────────────────────────────
@@ -450,21 +345,8 @@ export async function getDashboardStats(restaurantId: string): Promise<Dashboard
   }
 
   try {
-    const [categories, items, pending] = await Promise.all([
-      getCategories(restaurantId),
-      getMenuItems(restaurantId),
-      countPendingReservations(restaurantId),
-    ]);
-
-    if (categories.length === 0 && items.length === 0) {
-      return buildStats(
-        demoGetCategories(restaurantId),
-        demoGetMenuItems(restaurantId),
-        demoPendingReservationCount(restaurantId)
-      );
-    }
-
-    return buildStats(categories, items, pending);
+    const params = new URLSearchParams({ restaurant_id: restaurantId });
+    return await apiFetch<DashboardStats>(`/dashboard/stats/?${params.toString()}`);
   } catch {
     return buildStats(
       demoGetCategories(restaurantId),
@@ -478,18 +360,14 @@ export async function getRecentActivity(
   restaurantId: string,
   limit = 10
 ): Promise<ActivityLog[]> {
-  if (useLocalData() || isDemoMode()) return [];
+  if (useLocalData()) return [];
 
   try {
-    const { data, error } = await supabase
-      .from('activity_logs')
-      .select('*')
-      .eq('restaurant_id', restaurantId)
-      .order('created_at', { ascending: false })
-      .limit(limit);
-
-    if (error) return [];
-    return (data || []) as ActivityLog[];
+    const params = new URLSearchParams({
+      restaurant_id: restaurantId,
+      limit: String(limit),
+    });
+    return await apiFetch<ActivityLog[]>(`/activity-logs/?${params.toString()}`);
   } catch {
     return [];
   }
@@ -502,237 +380,103 @@ export async function logActivity(
   entityId?: string,
   details?: string
 ): Promise<void> {
-  if (isDemoMode()) return;
+  if (useLocalData() || !getAccessToken()) return;
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  await supabase.from('activity_logs').insert({
-    restaurant_id: restaurantId,
-    user_id: user?.id || null,
-    action,
-    entity_type: entityType,
-    entity_id: entityId || null,
-    details: details || null,
-  });
-}
-
-// ─── Storage ──────────────────────────────────────────────────
-
-function resolveImageContentType(file: File): string {
-  const normalized = file.type?.toLowerCase();
-  if (normalized && normalized !== 'application/octet-stream') {
-    if (normalized === 'image/jpg' || normalized === 'image/pjpeg') return 'image/jpeg';
-    return normalized;
+  try {
+    await apiFetch('/activity-logs/', {
+      method: 'POST',
+      body: JSON.stringify({
+        restaurant_id: restaurantId,
+        action,
+        entity_type: entityType,
+        entity_id: entityId || null,
+        details: details || null,
+      }),
+    });
+  } catch {
+    /* non-blocking */
   }
-
-  const ext = file.name.split('.').pop()?.toLowerCase();
-  const byExt: Record<string, string> = {
-    jpg: 'image/jpeg',
-    jpeg: 'image/jpeg',
-    png: 'image/png',
-    webp: 'image/webp',
-    gif: 'image/gif',
-  };
-  return byExt[ext || ''] || 'image/jpeg';
 }
 
-function formatStorageError(error: { message: string; statusCode?: string; error?: string }): string {
-  const code = error.statusCode || error.error;
-  const base = error.message || 'Upload failed';
-  if (code) return `${base} (${code})`;
-  return base;
-}
+// ─── Storage / Media ──────────────────────────────────────────
 
 export async function uploadImage(file: File, folder: string): Promise<string> {
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
-
-  if (!session) {
+  if (!getAccessToken()) {
     throw new Error('You must be signed in to upload images. Sign out and sign in again.');
   }
 
-  const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
-  const safeExt = ['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(ext) ? ext : 'jpg';
-  const fileName = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2)}.${safeExt}`;
-  const contentType = resolveImageContentType(file);
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('folder', folder);
 
-  const { error } = await supabase.storage.from(STORAGE_BUCKET).upload(fileName, file, {
-    cacheControl: '3600',
-    upsert: true,
-    contentType,
+  const data = await apiFetch<{ url: string }>('/media/', {
+    method: 'POST',
+    body: formData,
   });
-
-  if (error) {
-    const message = formatStorageError(error);
-    if (message.toLowerCase().includes('bucket not found')) {
-      throw new Error(
-        'Storage bucket "menu-images" is missing. Run: npm run setup-storage from the project folder.'
-      );
-    }
-    if (message.toLowerCase().includes('mime') || message.toLowerCase().includes('invalid')) {
-      throw new Error(
-        `${message}. Use JPG, PNG, or WebP under 5MB, then run supabase/migrations/003_storage.sql in Supabase SQL Editor.`
-      );
-    }
-    if (message.includes('403') || message.toLowerCase().includes('policy')) {
-      throw new Error(
-        'Upload not allowed. Run supabase/migrations/003_storage.sql in Supabase SQL Editor, then sign in again.'
-      );
-    }
-    throw new Error(message);
-  }
-
-  const { data } = supabase.storage.from(STORAGE_BUCKET).getPublicUrl(fileName);
-  return data.publicUrl;
+  return resolveMediaUrl(data.url) || data.url;
 }
 
 export async function deleteImage(url: string): Promise<void> {
-  const path = extractStoragePath(url);
-  if (!path) return;
-  const { error } = await supabase.storage.from(STORAGE_BUCKET).remove([path]);
-  if (error) throw new Error(error.message);
+  await apiFetch('/media/', {
+    method: 'DELETE',
+    body: JSON.stringify({ url }),
+  });
 }
 
 export async function listImages(folder?: string): Promise<string[]> {
-  const { data, error } = await supabase.storage
-    .from(STORAGE_BUCKET)
-    .list(folder || '', { limit: 100, sortBy: { column: 'created_at', order: 'desc' } });
-
-  if (error) throw new Error(error.message);
-
-  return (data || [])
-    .filter((f) => f.name !== '.emptyFolderPlaceholder')
-    .map((f) => {
-      const path = folder ? `${folder}/${f.name}` : f.name;
-      const { data: urlData } = supabase.storage.from(STORAGE_BUCKET).getPublicUrl(path);
-      return urlData.publicUrl;
-    });
-}
-
-function extractStoragePath(url: string): string | null {
-  const marker = `/storage/v1/object/public/${STORAGE_BUCKET}/`;
-  const idx = url.indexOf(marker);
-  if (idx === -1) return null;
-  return url.slice(idx + marker.length);
+  const params = new URLSearchParams();
+  if (folder) params.set('folder', folder);
+  const query = params.toString();
+  const data = await apiFetch<{ urls: string[] }>(`/media/${query ? `?${query}` : ''}`);
+  return (data.urls || []).map((u) => resolveMediaUrl(u) || u);
 }
 
 // ─── Profile ──────────────────────────────────────────────────
 
-export async function getProfile(userId: string) {
-  const { data, error } = await supabase.from('profiles').select('*').eq('id', userId).single();
-  if (error) return null;
-  return data;
+export async function getProfile(_userId: string): Promise<Profile | null> {
+  try {
+    return await apiFetch<Profile>('/auth/me/');
+  } catch {
+    return null;
+  }
 }
 
 export async function updateProfile(
-  userId: string,
+  _userId: string,
   updates: { full_name?: string; avatar_url?: string }
-) {
-  const { data, error } = await supabase
-    .from('profiles')
-    .update(updates)
-    .eq('id', userId)
-    .select()
-    .single();
-  if (error) throw new Error(error.message);
-  return data;
+): Promise<Profile> {
+  return apiFetch<Profile>('/auth/me/', {
+    method: 'PATCH',
+    body: JSON.stringify(updates),
+  });
 }
 
 // ─── Reservations ─────────────────────────────────────────────
 
-function mapReservation(row: Record<string, unknown>): Reservation {
-  return {
-    id: row.id as string,
-    restaurant_id: row.restaurant_id as string,
-    guest_name: row.guest_name as string,
-    guest_email: row.guest_email as string,
-    guest_phone: row.guest_phone as string,
-    party_size: Number(row.party_size),
-    reservation_date: row.reservation_date as string,
-    reservation_time: row.reservation_time as string,
-    occasion: (row.occasion as string) || null,
-    message: (row.message as string) || null,
-    table_number: (row.table_number as string) || null,
-    status: row.status as ReservationStatus,
-    created_at: row.created_at as string,
-    updated_at: row.updated_at as string,
-  };
-}
-
 export async function createReservation(
   payload: ReservationFormPayload
 ): Promise<Reservation> {
-  if (!hasSupabaseConfig()) {
+  if (useLocalData()) {
     return demoCreateReservation(payload);
   }
 
-  const { error } = await supabase
-    .from('reservations')
-    .insert({
-      restaurant_id: payload.restaurant_id,
-      guest_name: payload.guest_name,
-      guest_email: payload.guest_email,
-      guest_phone: payload.guest_phone,
-      party_size: payload.party_size,
-      reservation_date: payload.reservation_date,
-      reservation_time: payload.reservation_time,
-      occasion: payload.occasion || null,
-      message: payload.message || null,
-      status: 'pending',
-    });
-
-  if (error) {
-    if (error.code === '23503') {
-      throw new Error('Restaurant is not configured in Supabase yet. Please run seed SQL first.');
-    }
-    if (error.code === '23505') {
-      throw new Error('A similar reservation already exists. Please use another time or contact support.');
-    }
-    throw new Error(error.message || 'Unable to save reservation');
-  }
-
-  // Customer flow only needs submit success. Build a local reservation object
-  // so the function contract remains stable without requiring SELECT permission.
-  const now = new Date().toISOString();
-  return {
-    id: `submitted-${Date.now()}`,
-    restaurant_id: payload.restaurant_id,
-    guest_name: payload.guest_name,
-    guest_email: payload.guest_email,
-    guest_phone: payload.guest_phone,
-    party_size: payload.party_size,
-    reservation_date: payload.reservation_date,
-    reservation_time: payload.reservation_time,
-    occasion: payload.occasion || null,
-    message: payload.message || null,
-    table_number: null,
-    status: 'pending',
-    created_at: now,
-    updated_at: now,
-  };
+  return apiFetch<Reservation>('/reservations/', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    skipAuth: true,
+  });
 }
 
 export async function getReservations(restaurantId: string): Promise<Reservation[]> {
-  if (!hasSupabaseConfig()) return demoGetReservations(restaurantId);
+  if (useLocalData()) return demoGetReservations(restaurantId);
+  if (!getAccessToken()) return [];
 
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
-  if (!session) return [];
-
-  const { data, error } = await supabase
-    .from('reservations')
-    .select('*')
-    .eq('restaurant_id', restaurantId)
-    .order('created_at', { ascending: false });
-
-  if (error) {
-    if (error.code === 'PGRST301' || /jwt|auth/i.test(error.message)) return [];
-    throw new Error(error.message);
+  try {
+    const params = new URLSearchParams({ restaurant_id: restaurantId });
+    return await apiFetch<Reservation[]>(`/reservations/?${params.toString()}`);
+  } catch {
+    return [];
   }
-  return (data || []).map((row: Record<string, unknown>) => mapReservation(row));
 }
 
 export async function updateReservationStatus(
@@ -740,106 +484,68 @@ export async function updateReservationStatus(
   status: ReservationStatus,
   extras?: { table_number?: string | null }
 ): Promise<Reservation | null> {
-  if (!hasSupabaseConfig()) return demoUpdateReservationStatus(id, status, extras);
+  if (useLocalData()) return demoUpdateReservationStatus(id, status, extras);
 
-  const payload: Record<string, unknown> = {
-    status,
-    updated_at: new Date().toISOString(),
-  };
+  const payload: Record<string, unknown> = { status };
   if (extras && 'table_number' in extras) {
     payload.table_number = extras.table_number?.trim() || null;
   }
 
-  const { data, error } = await supabase
-    .from('reservations')
-    .update(payload)
-    .eq('id', id)
-    .select()
-    .single();
-
-  if (error || !data) throw new Error(error?.message || 'Unable to update reservation');
-  return mapReservation(data as Record<string, unknown>);
+  return apiFetch<Reservation>(`/reservations/${encodeURIComponent(id)}/`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
 }
 
 export async function lookupReservationsByEmail(
   restaurantId: string,
   email: string
 ): Promise<Reservation[]> {
-  if (!hasSupabaseConfig()) return demoGetReservationsByEmail(restaurantId, email);
+  if (useLocalData()) return demoGetReservationsByEmail(restaurantId, email);
 
-  const { data, error } = await supabase.rpc('lookup_reservations_by_email', {
-    restaurant_uuid: restaurantId,
-    guest_email_input: email.trim(),
+  const params = new URLSearchParams({
+    restaurant_id: restaurantId,
+    email: email.trim(),
   });
-
-  if (error) throw new Error(error.message);
-  return (data || []).map((row: Record<string, unknown>) => mapReservation(row));
+  return apiFetch<Reservation[]>(`/reservations/lookup/?${params.toString()}`, {
+    skipAuth: true,
+  });
 }
 
 export async function deleteReservation(id: string): Promise<void> {
-  if (!hasSupabaseConfig()) {
+  if (useLocalData()) {
     demoDeleteReservation(id);
     return;
   }
 
-  const { error } = await supabase.from('reservations').delete().eq('id', id);
-  if (error) throw new Error(error.message);
+  await apiFetch<void>(`/reservations/${encodeURIComponent(id)}/`, {
+    method: 'DELETE',
+  });
 }
 
-// Real-time reservations subscription for live updates across devices
+// Polling subscription for reservation updates across devices
 export function subscribeToReservations(
   restaurantId: string,
   onChangeCallback: ReservationChangeCallback
 ): (() => void) | null {
-  if (!hasSupabaseConfig()) return null;
+  if (useLocalData()) return null;
 
-  // Initial load
-  getReservations(restaurantId)
-    .then((data) => onChangeCallback(data))
-    .catch((error) => console.error('Failed to load reservations', error));
-
-  // Subscribe to changes
-  const subscription = supabase
-    .channel(`reservations:${restaurantId}`)
-    .on(
-      'postgres_changes',
-      {
-        event: '*',
-        schema: 'public',
-        table: 'reservations',
-        filter: `restaurant_id=eq.${restaurantId}`,
-      },
-      async () => {
-        // Refetch all reservations when any change occurs
-        try {
-          const data = await getReservations(restaurantId);
-          onChangeCallback(data);
-        } catch (error) {
-          console.error('Failed to sync reservations', error);
-        }
-      }
-    )
-    .subscribe();
-
-  // Return unsubscribe function
-  return () => {
-    subscription.unsubscribe();
+  let active = true;
+  const load = () => {
+    getReservations(restaurantId)
+      .then((data) => {
+        if (active) onChangeCallback(data);
+      })
+      .catch((error) => console.error('Failed to load reservations', error));
   };
-}
 
-async function countPendingReservations(restaurantId: string): Promise<number> {
-  try {
-    const { count, error } = await supabase
-      .from('reservations')
-      .select('*', { count: 'exact', head: true })
-      .eq('restaurant_id', restaurantId)
-      .eq('status', 'pending');
+  load();
+  const timerId = window.setInterval(load, 10000);
 
-    if (error) return demoPendingReservationCount(restaurantId);
-    return count ?? 0;
-  } catch {
-    return demoPendingReservationCount(restaurantId);
-  }
+  return () => {
+    active = false;
+    window.clearInterval(timerId);
+  };
 }
 
 // ─── Contact messages ─────────────────────────────────────────
@@ -847,17 +553,99 @@ async function countPendingReservations(restaurantId: string): Promise<number> {
 export async function createContactMessage(
   payload: ContactMessagePayload
 ): Promise<ContactMessage> {
-  return demoCreateContactMessage(payload);
+  if (useLocalData()) return demoCreateContactMessage(payload);
+
+  return apiFetch<ContactMessage>('/contact-messages/', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    skipAuth: true,
+  });
 }
 
 export async function getContactMessages(restaurantId: string): Promise<ContactMessage[]> {
-  return demoGetContactMessages(restaurantId);
+  if (useLocalData()) return demoGetContactMessages(restaurantId);
+  if (!getAccessToken()) return [];
+
+  const params = new URLSearchParams({ restaurant_id: restaurantId });
+  return apiFetch<ContactMessage[]>(`/contact-messages/?${params.toString()}`);
 }
 
 export async function markContactMessageRead(id: string): Promise<ContactMessage | null> {
-  return demoMarkContactMessageRead(id);
+  if (useLocalData()) return demoMarkContactMessageRead(id);
+
+  return apiFetch<ContactMessage>(`/contact-messages/${encodeURIComponent(id)}/`, {
+    method: 'PATCH',
+    body: JSON.stringify({ status: 'read' }),
+  });
 }
 
 export async function deleteContactMessage(id: string): Promise<void> {
-  demoDeleteContactMessage(id);
+  if (useLocalData()) {
+    demoDeleteContactMessage(id);
+    return;
+  }
+
+  await apiFetch<void>(`/contact-messages/${encodeURIComponent(id)}/`, {
+    method: 'DELETE',
+  });
+}
+
+// ─── Orders ───────────────────────────────────────────────────
+
+type OrderChangeCallback = (orders: Order[]) => void;
+
+export async function createOrder(payload: OrderFormPayload): Promise<Order> {
+  return apiFetch<Order>('/orders/', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    skipAuth: true,
+  });
+}
+
+export async function getOrders(restaurantId: string): Promise<Order[]> {
+  if (!getAccessToken()) return [];
+  try {
+    const params = new URLSearchParams({ restaurant_id: restaurantId });
+    return await apiFetch<Order[]>(`/orders/?${params.toString()}`);
+  } catch {
+    return [];
+  }
+}
+
+export async function updateOrderStatus(
+  id: string,
+  status: OrderStatus
+): Promise<Order> {
+  return apiFetch<Order>(`/orders/${encodeURIComponent(id)}/`, {
+    method: 'PATCH',
+    body: JSON.stringify({ status }),
+  });
+}
+
+export async function deleteOrder(id: string): Promise<void> {
+  await apiFetch<void>(`/orders/${encodeURIComponent(id)}/`, {
+    method: 'DELETE',
+  });
+}
+
+export function subscribeToOrders(
+  restaurantId: string,
+  onChangeCallback: OrderChangeCallback
+): () => void {
+  let active = true;
+  const load = () => {
+    getOrders(restaurantId)
+      .then((data) => {
+        if (active) onChangeCallback(data);
+      })
+      .catch((error) => console.error('Failed to load orders', error));
+  };
+
+  load();
+  const timerId = window.setInterval(load, 8000);
+
+  return () => {
+    active = false;
+    window.clearInterval(timerId);
+  };
 }
