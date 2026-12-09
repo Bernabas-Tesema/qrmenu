@@ -49,6 +49,9 @@ export default defineConfig({
       },
     },
   },
+  preview: {
+    allowedHosts: true,
+  },
   server: {
     // Ensure /admin is not swallowed by the customer SPA fallback
     fs: { strict: true },
