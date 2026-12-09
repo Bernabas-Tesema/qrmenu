@@ -3,20 +3,25 @@ import { Download, QrCode } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
 const SLUG = import.meta.env.VITE_DEFAULT_RESTAURANT_SLUG || 'daros-hotel';
+const DEFAULT_FRONTEND_URL = 'https://qrmenu-1-93hc.onrender.com';
 
 export function getCustomerMenuUrl(): string {
-  const configured = import.meta.env.VITE_PUBLIC_SITE_URL as string | undefined;
+  const configured = (import.meta.env.VITE_PUBLIC_SITE_URL as string | undefined)?.trim();
   const origin =
     configured?.replace(/\/$/, '') ||
-    (typeof window !== 'undefined' ? window.location.origin : '');
+    (typeof window !== 'undefined' && window.location.hostname !== '127.0.0.1'
+      ? window.location.origin
+      : DEFAULT_FRONTEND_URL);
   return `${origin}/r/${SLUG}/menu`;
 }
 
 export function getAdminLoginUrl(): string {
-  const configured = import.meta.env.VITE_PUBLIC_SITE_URL as string | undefined;
+  const configured = (import.meta.env.VITE_PUBLIC_SITE_URL as string | undefined)?.trim();
   const origin =
     configured?.replace(/\/$/, '') ||
-    (typeof window !== 'undefined' ? window.location.origin : '');
+    (typeof window !== 'undefined' && window.location.hostname !== '127.0.0.1'
+      ? window.location.origin
+      : DEFAULT_FRONTEND_URL);
   return `${origin}/admin/login`;
 }
 

@@ -144,6 +144,11 @@ SIMPLE_JWT = {
     'AUTH_HEADER_TYPES': ('Bearer',),
 }
 
+_frontend_url = os.getenv(
+    'FRONTEND_URL',
+    'http://localhost:5173' if DEBUG else 'https://qrmenu-1-93hc.onrender.com',
+).rstrip('/')
+
 JAZZMIN_SETTINGS = {
     'site_title': 'Moon Light QR Menu Admin',
     'site_header': 'Moon Light Bar & Restaurant',
@@ -153,8 +158,8 @@ JAZZMIN_SETTINGS = {
     'search_model': ['menu.MenuItem', 'menu.Order', 'menu.Reservation'],
     'topmenu_links': [
         {'name': 'Home', 'url': 'admin:index', 'permissions': ['auth.view_user']},
-        {'name': 'Customer Menu', 'url': 'http://localhost:5173/r/daros-hotel/menu', 'new_window': True},
-        {'name': 'React Admin', 'url': 'http://localhost:5173/admin/login', 'new_window': True},
+        {'name': 'Customer Menu', 'url': f'{_frontend_url}/r/daros-hotel/menu', 'new_window': True},
+        {'name': 'React Admin', 'url': f'{_frontend_url}/admin/login', 'new_window': True},
     ],
     'show_sidebar': True,
     'navigation_expanded': True,

@@ -3,9 +3,9 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath, URL } from 'node:url'
 
-/** Serve admin/index.html for all /admin/* routes in dev & preview */
+/** Serve admin/index.html for /admin/* and index.html for customer SPA routes */
 function adminSpaFallback(): Plugin {
-  const rewrite = (req: { url?: string }) => {
+  const rewrite = (req: { url?: string }, includeCustomerFallback: boolean) => {
     const raw = req.url ?? ''
     const [pathname, query = ''] = raw.split('?')
     if (
@@ -14,6 +14,15 @@ function adminSpaFallback(): Plugin {
       (pathname.startsWith('/admin/') && !pathname.includes('.'))
     ) {
       req.url = '/admin/index.html' + (query ? `?${query}` : '')
+      return
+    }
+    if (
+      includeCustomerFallback &&
+      !pathname.startsWith('/api/') &&
+      !pathname.startsWith('/media/') &&
+      !pathname.includes('.')
+    ) {
+      req.url = '/index.html' + (query ? `?${query}` : '')
     }
   }
 
@@ -21,13 +30,13 @@ function adminSpaFallback(): Plugin {
     name: 'admin-spa-fallback',
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
-        rewrite(req)
+        rewrite(req, false)
         next()
       })
     },
     configurePreviewServer(server) {
       server.middlewares.use((req, _res, next) => {
-        rewrite(req)
+        rewrite(req, true)
         next()
       })
     },
