@@ -7,7 +7,7 @@ from django.views.static import serve
 
 
 def _serve_spa(relative_path: str):
-    dist_dir = settings.BASE_DIR.parent / 'dist'
+    dist_dir = settings.BASE_DIR.parent / 'frontend' / 'dist'
     target = dist_dir / relative_path
     if not target.exists():
         raise Http404('Frontend build not found.')
@@ -28,7 +28,7 @@ urlpatterns = [
     re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
 ]
 
-if (settings.BASE_DIR.parent / 'dist').exists():
+if (settings.BASE_DIR.parent / 'frontend' / 'dist').exists():
     urlpatterns += [
         re_path(r'^admin(?:/.*)?$', serve_admin_spa),
         re_path(r'^(?!api/|media/|static/|django-admin/).*$', serve_customer_spa),

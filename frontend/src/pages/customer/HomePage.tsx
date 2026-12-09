@@ -112,13 +112,13 @@ export function HomePage() {
               <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row sm:gap-4">
                 <Link
                   to={`${basePath}/menu`}
-                  className="inline-flex min-w-[170px] items-center justify-center rounded-xl bg-primary px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-white shadow-lg transition-colors hover:bg-primary-hover"
+                  className="inline-flex min-w-[170px] items-center justify-center rounded-xl bg-[#C89B6E] px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-[#1F1B1A] shadow-lg transition-colors hover:bg-[#D9B189]"
                 >
                   {t('viewMenus')}
                 </Link>
                 <Link
                   to={`${basePath}/reservation`}
-                  className="inline-flex min-w-[170px] items-center justify-center rounded-xl border border-[#E6C7A8] bg-[#1a1615]/40 px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm transition-colors hover:bg-primary/20"
+                  className="inline-flex min-w-[170px] items-center justify-center rounded-xl border border-[#C89B6E] bg-[#262120]/80 px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#E6C7A8] backdrop-blur-sm transition-colors hover:bg-[#C89B6E] hover:text-[#1F1B1A]"
                 >
                   {t('findATable')}
                 </Link>
@@ -165,7 +165,7 @@ export function HomePage() {
               <div className="mt-5 flex flex-wrap justify-center gap-3 md:justify-start">
                 <Link
                   to={`${basePath}/menu`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-primary-hover"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#262120] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#E6C7A8] border border-[#C89B6E]/60 transition-colors hover:bg-[#C89B6E] hover:text-[#1F1B1A]"
                 >
                   {t('viewMenus')}
                 </Link>
@@ -173,7 +173,7 @@ export function HomePage() {
                   href={HOTEL_WEBSITE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-primary/50 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-text-primary transition-colors hover:bg-primary/10"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#C89B6E]/70 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#262120] transition-colors hover:bg-[#262120] hover:text-[#E6C7A8]"
                 >
                   {t('discoverMore')}
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -217,7 +217,7 @@ export function HomePage() {
               </div>
               <Link
                 to={`${basePath}/reservation`}
-                className="mt-6 inline-flex min-w-[160px] items-center justify-center bg-primary px-7 py-3 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-primary-hover"
+                className="mt-6 inline-flex min-w-[160px] items-center justify-center rounded-xl bg-[#C89B6E] px-7 py-3 text-xs font-bold uppercase tracking-wider text-[#1F1B1A] shadow-lg transition-colors hover:bg-[#D9B189]"
               >
                 {t('findATable')}
               </Link>

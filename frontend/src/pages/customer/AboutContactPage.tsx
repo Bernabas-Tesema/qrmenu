@@ -33,24 +33,23 @@ export function AboutPage() {
 
   return (
     <div className="bg-gray-50">
-      {/* Page hero */}
-      <section className="relative overflow-hidden bg-[#1a1510] px-4 py-14 text-center sm:px-6 sm:py-16">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 20% 20%, rgba(241,178,51,0.35), transparent 45%), radial-gradient(circle at 80% 80%, rgba(241,178,51,0.2), transparent 40%)',
-          }}
+      {/* Page hero with dimmed header image */}
+      <section className="relative overflow-hidden bg-[#1a1615] px-4 py-16 text-center sm:px-6 sm:py-20">
+        <img
+          src="/images/moonlight-exterior.jpg"
+          alt=""
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30"
         />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#1a1615]/75 via-[#1a1615]/65 to-[#1a1615]/85" />
         <div className="relative mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-primary">
+          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#E6C7A8]">
             {t('about')}
           </p>
           <h1 className="mt-3 font-display text-3xl font-bold text-white sm:text-5xl">
             {t('about')}
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-sm text-white/70 sm:text-base">
-            {ABOUT_COMPANY_HEADING} — Arba Minch, Ethiopia
+          <p className="mx-auto mt-4 max-w-xl text-sm text-white/80 sm:text-base">
+            {ABOUT_COMPANY_HEADING} — Hawassa, Ethiopia
           </p>
         </div>
       </section>
@@ -89,7 +88,7 @@ export function AboutPage() {
             <p className="font-display text-base italic text-primary sm:text-lg">
               {t('aboutOurCompany')}
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-[#1e3a5f] sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-bold text-[#262120] sm:text-4xl">
               {ABOUT_COMPANY_HEADING}
             </h2>
             <p className="mt-5 text-base leading-relaxed text-text-secondary">{ABOUT_PAGE_INTRO}</p>
@@ -97,7 +96,7 @@ export function AboutPage() {
               href={HOTEL_WEBSITE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 bg-primary px-8 py-3 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-primary-hover"
+              className="mt-8 inline-flex items-center gap-2 rounded-xl border border-[#C89B6E]/60 bg-[#262120] px-8 py-3 text-xs font-semibold uppercase tracking-wider text-[#E6C7A8] transition-colors hover:bg-[#C89B6E] hover:text-[#1F1B1A]"
             >
               {t('discoverMore')}
               <ExternalLink className="h-3.5 w-3.5" />
@@ -112,7 +111,7 @@ export function AboutPage() {
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white">
             <Sparkles className="h-5 w-5" />
           </div>
-          <h2 className="font-display text-2xl font-bold text-[#1e3a5f] sm:text-3xl">
+          <h2 className="font-display text-2xl font-bold text-[#262120] sm:text-3xl">
             {t('arbaminchTitle')}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-text-secondary">{ABOUT_PAGE_CITY}</p>
@@ -178,13 +177,13 @@ export function AboutPage() {
           <div className="mt-6 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
             <Link
               to={`/r/${restaurant?.slug || 'daros-hotel'}/reservation`}
-              className="inline-flex bg-primary px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white hover:bg-primary-hover"
+              className="inline-flex rounded-xl bg-[#C89B6E] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#1F1B1A] transition-colors hover:bg-[#D9B189]"
             >
               {t('findATable')}
             </Link>
             <Link
               to={`/r/${restaurant?.slug || 'daros-hotel'}/menu`}
-              className="inline-flex border border-white/40 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white hover:bg-white/10"
+              className="inline-flex rounded-xl border border-[#C89B6E] bg-[#262120] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#E6C7A8] transition-colors hover:bg-[#C89B6E] hover:text-[#1F1B1A]"
             >
               {t('viewMenus')}
             </Link>

@@ -97,7 +97,7 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-_dist_dir = BASE_DIR.parent / 'dist'
+_dist_dir = BASE_DIR.parent / 'frontend' / 'dist'
 if _dist_dir.exists():
     WHITENOISE_ROOT = _dist_dir
 

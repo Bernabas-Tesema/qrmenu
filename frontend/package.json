@@ -8,8 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "lint": "tsc --noEmit",
-    "backend": "python backend/manage.py runserver 8001",
-    "backend:seed": "python backend/manage.py migrate && python backend/manage.py seed_daros"
+    "backend": "python ../backend/manage.py runserver 8001",
+    "backend:seed": "python ../backend/manage.py migrate && python ../backend/manage.py seed_daros"
   },
   "dependencies": {
     "clsx": "^2.1.1",

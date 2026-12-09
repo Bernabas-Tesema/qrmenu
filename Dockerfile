@@ -1,12 +1,9 @@
 # Stage 1: Build React + Vite frontend (customer + admin)
 FROM node:22-alpine AS frontend-builder
-WORKDIR /app
-COPY package.json package-lock.json ./
+WORKDIR /app/frontend
+COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
-COPY index.html tsconfig.json vite.config.ts ./
-COPY admin ./admin
-COPY public ./public
-COPY src ./src
+COPY frontend ./
 RUN npm run build
 
 # Stage 2: Python + Django backend serving API, Jazzmin, and built SPA
@@ -20,7 +17,7 @@ COPY backend/requirements.txt ./backend/requirements.txt
 RUN pip install --no-cache-dir -r backend/requirements.txt
 
 COPY backend ./backend
-COPY --from=frontend-builder /app/dist ./dist
+COPY --from=frontend-builder /app/frontend/dist ./frontend/dist
 
 WORKDIR /app/backend
 RUN python manage.py collectstatic --noinput
